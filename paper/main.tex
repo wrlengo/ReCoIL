@@ -1265,6 +1265,7 @@ scripts/make_paper_figures.py figures from merged result json
 scripts/make_cutpos_bars.py   App. D.1 bar chart, from data_results/cutpos/
 scripts/make_mip_paired.py    MiP paired dot plot, from eval_mip50_regrade.json
 scripts/make_cap_sweep.py     cap-sweep figure, from 768 and 2048 runs
+scripts/make_scale_mip.py     1.4B MiP outcome decomposition, from the 5-step and 120-step shards
 \end{verbatim}
 
 Both appendix figures are regenerated from the merged result files rather than
@@ -1273,6 +1274,21 @@ evaluations in \texttt{data\_results/cutpos/} and de-duplicates them on pair and
 variant, and \texttt{make\_mip\_paired.py} reads
 \texttt{eval\_mip50\_regrade.json}, the same adjudicated labels as
 Table~\ref{tab:mip}.
+
+\paragraph{Released artifacts.}
+The released material mirrors the evidence behind every table: ten LoRA adapter
+directories (inference weights only, no optimizer or trainer state), three
+full-parameter pilot checkpoints (two one-step smoke runs and the Phase-1f arm),
+the per-cell evaluation JSON for every table and figure, the scripts that
+compute them, and Slurm logs at \url{https://huggingface.co/wrlengo/ReCoIL};
+the paper source and the same records are at
+\url{https://github.com/wrlengo/ReCoIL}. Every number in this paper is recomputed
+from the per-cell records by the scripts above, with no hand-entered values. The
+records store a tail excerpt per rollout (last 100 characters for MiP, last 200
+for AbstentionBench) rather than the full trace; full traces are regenerable
+from the public base checkpoint and the scripts at the recorded seeds,
+temperatures, caps and depths. The 1.4B 120-step adapter is not released; its
+configuration and evaluation records are included with the 1.4B scale check.
 
 \paragraph{Generation budget.}
 Counted in generations at the 768-token cap: 200 for the MiP benchmark,
