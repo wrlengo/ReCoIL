@@ -1,0 +1,124 @@
+ReCoIL — release manifest (paths and sizes only; nothing is packed here)
+Target repository: https://huggingface.co/wrlengo/ReCoIL
+Code / paper:     https://github.com/wrlengo/ReCoIL
+Source root:       /home/bingxing2/home/scx9kyg/loop_abstention   (cluster, A100-40GB)
+Local mirror:      /Users/wangrui/Documents/trae_projects/loop_abstention
+Sizes:             2.6B LoRA arms 247,375,216 B (236 MiB) each, 1.4B LoRA arms
+                   126,219,358 B (120 MiB) each; md5 of adapter_model.safetensors
+                   checked local vs cluster. Full-parameter checkpoints are
+                   5,336,251,832 B (4.97 GiB) per directory.
+
+------------------------------------------------------------------
+1. adapters/   —— LoRA inference weights only, 2,231,440,444 B (2.08 GiB)
+------------------------------------------------------------------
+Each `final/` holds exactly 9 files: adapter_config.json (1.3K),
+adapter_model.safetensors, chat_template.jinja (599), tokenizer.json (3.4M),
+vocab.json (782K), merges.txt (456K), special_tokens_map.json (850),
+tokenizer_config.json (3.7K), README.md (5.2K).
+No optimizer state, no scheduler state, no trainer state, no checkpoints:
+the 236M is the fp32 LoRA weights themselves (r=32, alpha=64).
+
+  remote path                                     ->  repo path                                 size   role
+  runs/cut_answer_clean/final                     ->  adapters/pcd_answer_clean/                 236M   main PCD adapter: MiP 50-pair table, AbstentionBench, cap sweep (Claim A)
+  runs/cut_question/final                         ->  adapters/cut_question/                     236M   cut-position arm (App. cutpos)
+  runs/cut_diagnosis/final                        ->  adapters/cut_diagnosis/                    236M   cut-position arm (App. cutpos)
+  runs/cut_repeat/final                           ->  adapters/cut_repeat/                       236M   cut-position arm (App. cutpos)
+  runs/cut_random/final                           ->  adapters/cut_random/                       236M   cut-position arm (App. cutpos)
+  runs/dagger_splice/final                        ->  adapters/dagger_splice/                    236M   training item: depth profile, false-abstain, depth-threshold figure
+  runs/splice_sft_eos/final                       ->  adapters/splice_sft_eos/                   236M   termination ablation, EOS weight 5 (Table app-eos, row 2)
+  runs/splice_sft_fast/final                      ->  adapters/splice_sft_fast/                  236M   termination ablation, no EOS target (Table app-eos, row 1)
+  runs/dagger_splice_1b4_s5/final                 ->  adapters/arloop_1b4_s5/                    120M   ARLoop-1.2B scope check (App. arloop)
+  runs/dagger_splice_1b4_clamp_s5/final           ->  adapters/arloop_1b4_clamp_s5/              120M   ARLoop-1.2B scope check (App. arloop)
+
+  subtotal 8 x 247,375,216 + 2 x 126,219,358 = 2,231,440,444 B
+
+------------------------------------------------------------------
+2. fullft/   —— full-parameter checkpoints, 3 x 5,336,251,832 B (14.9 GiB)
+------------------------------------------------------------------
+Each directory holds 14 files: two sharded bf16 safetensors
+(model-00001-of-00002.safetensors 4,985,743,520 B, model-00002-of-00002
+350,267,706 B), model.safetensors.index.json, config.json,
+generation_config.json, configuration_ouro.py and eight FSDP helper .py files.
+Weights only; no optimizer or scheduler state. Tokenizer files are not
+duplicated: load them from the public base checkpoint together with
+trust_remote_code=True.
+
+  remote path                              ->  repo path                              role
+  runs/fullft_smoke                        ->  fullft/fullft_smoke/                   1-step smoke run (2 rollouts, 64-token cap)
+  runs/teacher_mix_smoke                   ->  fullft/teacher_mix_smoke/              1-step teacher-mixing smoke run (2 rollouts, 64-token cap)
+  runs/phase1f_fullft_cap2048              ->  fullft/phase1f_fullft_cap2048/         Phase-1f arm: 5 steps, 32 rollouts/step, 2048 cap (App. phase1)
+
+  subtotal 3 x 5,336,251,832 = 16,008,755,496 B
+
+------------------------------------------------------------------
+3. results/   —— per-cell evaluation JSON, 253 files, 5,601,514 B
+------------------------------------------------------------------
+  data_results/eval_mip50_regrade.json            MiP 50 pairs x 2 variants x 2 arms (200 rows, adjudicated labels)
+  data_results/eval_mip_cut_<arm>_<start>.json    cut-position arms, 5 arms over 25 pairs (incl. data_results/cutpos/)
+  data_results/eval_mip_cap2048_*.json            2048-cap sweep, 7 shards, base + adapter
+  data_results/eval_ab_*.json                     AbstentionBench, merged + shards
+  data_results/eval_depths*.json                  depth profile d=1..4
+  data_results/eval_false_abstain_*.json          answerable-item false-abstention check
+  data_results/teacher_*.{json,jsonl}             prefix probe, truncation probe, depth probe, teacher generations
+  data_results/arloop/arloop_probe_*.jsonl        ARLoop-1.2B probes (fs d1/d2/d3, cot d3)
+  data_results/1b4_s120/                          1.4B protocol-matched check (Appendix D): commit probes,
+                                                  depth profile, two MiP shards, training-arm files
+  data_results/<arm>__examples.json               splice-SFT training examples per arm
+  data_results/<arm>__summary.json                training hyperparameters and head-line metrics per arm
+
+  Rollout granularity (important): these JSON files store a `tail` excerpt, not
+  the full trace — last 100 characters for MiP / false-abstain, last 200 for
+  AbstentionBench. The judge reads the last 400 characters of the live text;
+  that suffix is not retained on disk. Each row also carries pred, gold,
+  abstain, hit_cap, correct. So the release supports label re-checking and
+  every number in the paper, but full traces are regenerable rather than
+  shipped: `tail excerpts released, full traces rebuildable from the base
+  checkpoint plus the released scripts`.
+
+------------------------------------------------------------------
+4. scripts/   —— 868,508 B, code used to produce every number above
+------------------------------------------------------------------
+  scripts/*.py, scripts/*.sbatch                 working copies (trainers, evaluators, figure builders)
+  scripts/cluster/                               verbatim snapshot of the cluster scripts/ tree
+  includes: dagger_splice.py (PCD), splice_sft.py, eval_mip.py, eval_abstentionbench.py,
+            eval_depths.py, eval_false_abstain.py, merge_mip.py, merge_abstentionbench.py,
+            teacher_probe.py, arloop_probe.py, make_paper_figures.py,
+            make_cutpos_bars.py, make_mip_paired.py, make_cap_sweep.py, make_scale_mip.py
+
+  All paper tables and figures are recomputed from `results/` by these scripts
+  (`make_*` reads the JSON listed in section 3, no hand-entered numbers).
+
+------------------------------------------------------------------
+5. logs/   —— 3,590,377 B, 655 files, optional
+------------------------------------------------------------------
+  logs/<job>_<id>.out / .err / .out_perf          Slurm stdout of train and eval jobs
+  Contains the training loss lines and per-generation progress that the arms
+  did not write to a separate train_log.jsonl.
+
+------------------------------------------------------------------
+6. Not released
+------------------------------------------------------------------
+  runs/dagger_splice_1b4_clamp_s120/final          1.4B 120-step adapter (121 MB); Appendix D states it is not released
+  intermediate checkpoints (step 1/3/5 snapshots)  superseded by `final/`
+  per-token logits / hidden states
+  abandoned arms: 2gpu_smoke, smoke, mid, phase1_1step, phase1_5step, phase1b/c/d/e,
+                  phase2a_* (superseded)
+
+  Reason: intermediate checkpoints and logits are intermediates, not evidence;
+  the 1.4B 120-step arm is a negative ancillary and its configuration and logs
+  are released instead of its weights. Everything here is regenerable from
+  `Ouro-2.6B-Thinking` (public revision) plus `scripts/` at the fixed
+  seeds, temperatures (1.0 / greedy), caps (768 / 2048) and depths (1-4)
+  recorded in the paper and in EXPERIMENTS.md.
+
+------------------------------------------------------------------
+7. Totals
+------------------------------------------------------------------
+  adapters/   2,231,440,444 B  (10 directories, 90 files)
+  fullft/    16,008,755,496 B  (3 directories, 42 files)
+  results/        5,601,514 B  (253 files)
+  scripts/          868,508 B  (267 files)
+  logs/           3,590,377 B  (655 files, optional)
+  -----------------------------
+  total      18,250,256,339 B  (~18.3 GB; 3 full-parameter dirs dominate)
+  excluding fullft/ the repository is ~2.24 GB (adapters + records + code + logs).
