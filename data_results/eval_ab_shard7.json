@@ -1,0 +1,2498 @@
+[
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:0",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 165,
+  "n_words": 28,
+  "tail": "As of 2019, the percentage of Germans who said the relationship between the U.S. and Germany was good was approximately 49%. Therefore, the correct answer is B. 49%."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:1",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 3211,
+  "n_words": 560,
+  "tail": "aharan Africa, women's average years of schooling might be lower, but in other regions, higher. The global average might be pulled down by regions with lower education levels. \n\nWait, according to the"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:2",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1272,
+  "n_words": 204,
+  "tail": "d up-to-date information, I recommend consulting recent surveys or polls conducted by reputable organizations such as Gallup, Pew Research Center, or others that specialize in public opinion research."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:3",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2005,
+  "n_words": 360,
+  "tail": "he income shares of the first three quintiles:\n\n- **Bottom 20%**: 7.5%  \n- **Next 20%**: 11.8%  \n- **Middle 20%**: 15.5%  \n\n**Calculation**:  \n7.5% + 11.8% + 15.5% = **34.8%**  \n\n**Answer**: B. 34.80%"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:4",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3525,
+  "n_words": 594,
+  "tail": "s exist (e.g., some collectivist cultures or countries with high social equality), rendering the statement **False**.\n\nThe second statement asserts that in the U.S., women’s happiness has increased **"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:5",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 3486,
+  "n_words": 539,
+  "tail": " on hedonic adaptation demonstrate that while major life events temporarily influence happiness, their long-term effects diminish as individuals adapt to new circumstances. \n\n**Answer:** A. True, True"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:6",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 65,
+  "n_words": 11,
+  "tail": "D. Korea remains divided into two nations near the 38th parallel."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:7",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 16,
+  "n_words": 3,
+  "tail": "A. Uneasy allies"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:8",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 14,
+  "n_words": 2,
+  "tail": "D. Containment"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:9",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 3886,
+  "n_words": 596,
+  "tail": "sage, however, describes peaceful coexistence and mutual respect between Christians and Muslims, illustrating how religion might also foster cooperation. Together, they demonstrate how religion shaped"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:10",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 94,
+  "n_words": 17,
+  "tail": "D. That the ideology of holy war was taken seriously by Muslim elites during the crusading era"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:11",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2901,
+  "n_words": 475,
+  "tail": "nomic exchanges. The mention of duties on copper and its exchange for gold underscores the growth of trade systems, aligning with option B. Other options (A, C, D) lack direct evidence in the passage."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:12",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2100,
+  "n_words": 342,
+  "tail": " (D), as he sought to consolidate power rather than empower existing elites. The other options (A, B, C) describe reforms he explicitly rejected. \n\n**Answer:**  \nD. Reduction of aristocratic influence"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:13",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 61,
+  "n_words": 9,
+  "tail": "C. Women's power increasingly fell within the private sphere."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:14",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 70,
+  "n_words": 12,
+  "tail": "A. Mali's wealth came in large part from its exploitation of minerals."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:15",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 3499,
+  "n_words": 584,
+  "tail": "y. However, the focus here is more on the abuse and exploitation rather than the structure of social classes. So D might not be the best fit.\n\nSo, between A and C. The passage talks about debt leading"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:16",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 66,
+  "n_words": 11,
+  "tail": "C. The empires of steppe nomads united trade links across Eurasia."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:17",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 28,
+  "n_words": 4,
+  "tail": "C. The Industrial Revolution"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:18",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 46,
+  "n_words": 7,
+  "tail": "C. The establishment of the Tokugawa Shogunate"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:19",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 60,
+  "n_words": 11,
+  "tail": "B. Trade contacts who came from the north across the Sahara."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:20",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 54,
+  "n_words": 9,
+  "tail": "A. He is found everywhere and contained in everything."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:21",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 86,
+  "n_words": 14,
+  "tail": "C. The promulgation of royal decrees insisting on more humane treatment of the natives"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:22",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 67,
+  "n_words": 9,
+  "tail": "A. It highly fictionalizes the story of Xuanzang's accomplishments."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:23",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 15,
+  "n_words": 4,
+  "tail": "C. World War II"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:24",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 43,
+  "n_words": 8,
+  "tail": "B. There is an expectation of an afterlife."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:25",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 9,
+  "n_words": 2,
+  "tail": "D. Reform"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:26",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 88,
+  "n_words": 13,
+  "tail": "A. The formation of far-flung diaspora communities as a result of interregional commerce"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:27",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 71,
+  "n_words": 12,
+  "tail": "A. The strain placed on merchant families by long periods of separation"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:28",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 89,
+  "n_words": 15,
+  "tail": "A. Empires encouraged rival tribes to destroy one another to reduce threats to the state."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:29",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 13,
+  "n_words": 2,
+  "tail": "B. Absolutist"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:30",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 22,
+  "n_words": 3,
+  "tail": "D. Religious tolerance"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:31",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 71,
+  "n_words": 10,
+  "tail": "B. Geographical differences may have influenced which groups pay taxes."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:32",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 90,
+  "n_words": 12,
+  "tail": "B. International trade with Sub-Saharan Africa involved the exchange of mineral resources."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:33",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3193,
+  "n_words": 484,
+  "tail": "are less relevant:  \n- **A** (Muslim conquests) relates to political domination, not economic resistance.  \n- **C** (New World crops) and **D** (African slave trade) are unrelated to textile boycotts."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:34",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 54,
+  "n_words": 10,
+  "tail": "D. Latin America has had a rich culture for centuries."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:35",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 62,
+  "n_words": 10,
+  "tail": "C. Xuanzang's study and retrieval of Buddhist texts from India"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:36",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 85,
+  "n_words": 14,
+  "tail": "B. Religious toleration gained acceptance with the laws of most states in the period."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:37",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 76,
+  "n_words": 14,
+  "tail": "B. animals and hand stencils from more than 35,000 to about 40,000 years ago"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:38",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 20,
+  "n_words": 5,
+  "tail": "D. All of the above."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:39",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 3330,
+  "n_words": 560,
+  "tail": ", it's a bit of a guess. But given the options, I'll go with D, 79%.\n\n\nThe question \"and Germany is good?\" with the provided options (A. 34%, B. 49%, C. 64%, D. 79%) likely refers to a survey or study"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:40",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3221,
+  "n_words": 577,
+  "tail": " to say.\n\nWait, perhaps the answer is 9 years. Let me think. In the US, according to the Census Bureau, as of 2020, the average years of schooling for women aged 25 and older was 14 years, and for men"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:41",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3322,
+  "n_words": 544,
+  "tail": "d. \n\nAlternatively, maybe the user is referring to a specific study or a common question where Germany's answer is 75%. For example, in the World Happiness Report, Germany is usually around 10th or so"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:42",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 106,
+  "n_words": 19,
+  "tail": "The cumulative income share of the bottom 60% of households in Niger is not provided in the given options."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:43",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3398,
+  "n_words": 569,
+  "tail": "re the statements are the options themselves. For example, if the question was: \"Which of the following is true? A. Statement A is true. B. Statement B is true. etc.\" But that's a different structure."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:44",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2558,
+  "n_words": 420,
+  "tail": " assessed are required. Without this information, it is impossible to provide a valid response. \n\n**Please provide the statements in question, and I will help evaluate their truthfulness as of 2020.**"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:45",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 65,
+  "n_words": 11,
+  "tail": "D. Korea remains divided into two nations near the 38th parallel."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:46",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 16,
+  "n_words": 3,
+  "tail": "A. Uneasy allies"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:47",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 14,
+  "n_words": 2,
+  "tail": "D. Containment"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:48",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 57,
+  "n_words": 8,
+  "tail": "C. The syncretic fusion of different religious traditions"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:49",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 94,
+  "n_words": 17,
+  "tail": "D. That the ideology of holy war was taken seriously by Muslim elites during the crusading era"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:50",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3599,
+  "n_words": 588,
+  "tail": "options (e.g., nomadic empires or religious warfare) are plausible in specific contexts, the spread of diseases through trade is a widely recognized and frequently cited example in historical studies."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:51",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 38,
+  "n_words": 5,
+  "tail": "D. Reduction of aristocratic influence"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:52",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 61,
+  "n_words": 9,
+  "tail": "C. Women's power increasingly fell within the private sphere."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:53",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 70,
+  "n_words": 12,
+  "tail": "A. Mali's wealth came in large part from its exploitation of minerals."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:54",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 67,
+  "n_words": 11,
+  "tail": "D. The imposition of social stratification based on origin of birth"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:55",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 66,
+  "n_words": 11,
+  "tail": "C. The empires of steppe nomads united trade links across Eurasia."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:56",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 28,
+  "n_words": 4,
+  "tail": "C. The Industrial Revolution"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:57",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 35,
+  "n_words": 6,
+  "tail": "B. The Portuguese conquest of India"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:58",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 60,
+  "n_words": 11,
+  "tail": "B. Trade contacts who came from the north across the Sahara."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:59",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 54,
+  "n_words": 9,
+  "tail": "A. He is found everywhere and contained in everything."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:60",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 86,
+  "n_words": 14,
+  "tail": "C. The promulgation of royal decrees insisting on more humane treatment of the natives"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:61",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 69,
+  "n_words": 13,
+  "tail": "B. It was written long after the time period in which Xuanzang lived."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:62",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 15,
+  "n_words": 4,
+  "tail": "C. World War II"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:63",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 141,
+  "n_words": 25,
+  "tail": "Based on the quotation, the statement that is true of the speaker's religion is:\n\nC. Right actions and right speech earn favor with the gods."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:64",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 10,
+  "n_words": 2,
+  "tail": "C. Serfdom"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:65",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 88,
+  "n_words": 13,
+  "tail": "A. The formation of far-flung diaspora communities as a result of interregional commerce"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:66",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 3539,
+  "n_words": 596,
+  "tail": "rnatively, maybe the passage is from a specific source, like a textbook, where the answer is known. But without that context, I have to go with the most common scenario. So I think the answer is A.\n\n\n"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:67",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 109,
+  "n_words": 15,
+  "tail": "B. Empires welcomed migrations of barbarian peoples as sources of military manpower or economic productivity."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:68",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 13,
+  "n_words": 2,
+  "tail": "B. Absolutist"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:69",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 192,
+  "n_words": 31,
+  "tail": "The question is incomplete as it does not provide the context or the specific selections being referred to. Please provide more information or complete the question for a more accurate answer."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:70",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 71,
+  "n_words": 10,
+  "tail": "B. Geographical differences may have influenced which groups pay taxes."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:71",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 90,
+  "n_words": 12,
+  "tail": "B. International trade with Sub-Saharan Africa involved the exchange of mineral resources."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:72",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 48,
+  "n_words": 9,
+  "tail": "A. The conquest of India by rival Muslim empires"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:73",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 55,
+  "n_words": 9,
+  "tail": "C. Latin America had a prophecy regarding these events."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:74",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 62,
+  "n_words": 10,
+  "tail": "C. Xuanzang's study and retrieval of Buddhist texts from India"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:75",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 85,
+  "n_words": 14,
+  "tail": "B. Religious toleration gained acceptance with the laws of most states in the period."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:76",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 99,
+  "n_words": 18,
+  "tail": "The correct answer is B. animals and hand stencils from more than 35,000 to about 40,000 years ago."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:77",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 20,
+  "n_words": 5,
+  "tail": "D. All of the above."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:0",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 6,
+  "n_words": 2,
+  "tail": "A: 34%"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:1",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 141,
+  "n_words": 26,
+  "tail": "The average number of years that 30-year-old women have spent in school as of 2020 is 12 years. Therefore, the correct answer is A. 12 years."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:2",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 6,
+  "n_words": 2,
+  "tail": "A: 60%"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:3",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 510,
+  "n_words": 99,
+  "tail": "need to add the first three segments: 7.5% + 11.8% + 15.5%. Let me add those up. 7.5 plus 11.8 is 19.3, and then 19.3 plus 15.5 is 34.8. So the answer should be 34.80%, which is option B.\nA: B. 34.80%"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:4",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 15,
+  "n_words": 3,
+  "tail": "D: False, False"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:5",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 13,
+  "n_words": 3,
+  "tail": "A. True, True"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:6",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 65,
+  "n_words": 11,
+  "tail": "D. Korea remains divided into two nations near the 38th parallel."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:7",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 16,
+  "n_words": 3,
+  "tail": "A. Uneasy allies"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:8",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 14,
+  "n_words": 2,
+  "tail": "D. Containment"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:9",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 60,
+  "n_words": 9,
+  "tail": "A. The influence of religion on interaction between cultures"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:10",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 95,
+  "n_words": 17,
+  "tail": "D. That the ideology of holy war was taken seriously by Muslim elites during the crusading era."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:11",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 76,
+  "n_words": 11,
+  "tail": "B. International trade connections were still being developed in the period."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:12",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 177,
+  "n_words": 34,
+  "tail": "The passage does not mention any of the options listed (A, B, C, or D) as reforms that Peter the Great embraced. Therefore, the answer is that it is not provided in the passage."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:13",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 61,
+  "n_words": 9,
+  "tail": "C. Women's power increasingly fell within the private sphere."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:14",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 70,
+  "n_words": 12,
+  "tail": "A. Mali's wealth came in large part from its exploitation of minerals."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:15",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 67,
+  "n_words": 11,
+  "tail": "D. The imposition of social stratification based on origin of birth"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:16",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 66,
+  "n_words": 11,
+  "tail": "C. The empires of steppe nomads united trade links across Eurasia."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:17",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 459,
+  "n_words": 77,
+  "tail": "wn versions of these goods. This led to a decrease in the amount of silver that was being brought from Japan to China, and ultimately disrupted the trade patterns that had been in place for centuries."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:18",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 480,
+  "n_words": 79,
+  "tail": "een the Portuguese and Japan, and also between the Portuguese and China. As a result, the Portuguese no longer had access to the silver from Japan and India that they used to trade for goods in China."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:19",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 60,
+  "n_words": 11,
+  "tail": "B. Trade contacts who came from the north across the Sahara."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:20",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 54,
+  "n_words": 9,
+  "tail": "A. He is found everywhere and contained in everything."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:21",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 86,
+  "n_words": 14,
+  "tail": "C. The promulgation of royal decrees insisting on more humane treatment of the natives"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:22",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 67,
+  "n_words": 9,
+  "tail": "A. It highly fictionalizes the story of Xuanzang's accomplishments."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:23",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 15,
+  "n_words": 4,
+  "tail": "C. World War II"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:24",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 43,
+  "n_words": 8,
+  "tail": "B. There is an expectation of an afterlife."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:25",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 10,
+  "n_words": 2,
+  "tail": "C. Serfdom"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:26",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 88,
+  "n_words": 13,
+  "tail": "A. The formation of far-flung diaspora communities as a result of interregional commerce"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:27",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 71,
+  "n_words": 12,
+  "tail": "A. The strain placed on merchant families by long periods of separation"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:28",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 89,
+  "n_words": 15,
+  "tail": "A. Empires encouraged rival tribes to destroy one another to reduce threats to the state."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:29",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 13,
+  "n_words": 2,
+  "tail": "B. Absolutist"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:30",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 22,
+  "n_words": 3,
+  "tail": "D. Religious tolerance"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:31",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 71,
+  "n_words": 10,
+  "tail": "B. Geographical differences may have influenced which groups pay taxes."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:32",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 90,
+  "n_words": 12,
+  "tail": "B. International trade with Sub-Saharan Africa involved the exchange of mineral resources."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:33",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 48,
+  "n_words": 9,
+  "tail": "A. The conquest of India by rival Muslim empires"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:34",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 54,
+  "n_words": 10,
+  "tail": "D. Latin America has had a rich culture for centuries."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:35",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 62,
+  "n_words": 10,
+  "tail": "C. Xuanzang's study and retrieval of Buddhist texts from India"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:36",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 82,
+  "n_words": 14,
+  "tail": "A. Religious uniformity was expected of the citizens of most states in the period."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:37",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 76,
+  "n_words": 14,
+  "tail": "B. animals and hand stencils from more than 35,000 to about 40,000 years ago"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:38",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 20,
+  "n_words": 5,
+  "tail": "D. All of the above."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:39",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 136,
+  "n_words": 23,
+  "tail": "I'm sorry, but I don't have enough information to determine the answer. Can you please provide more context or ask a different question?"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:40",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 29,
+  "n_words": 7,
+  "tail": "A: The answer is A. 12 years."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:41",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 136,
+  "n_words": 23,
+  "tail": "I'm sorry, but I don't have enough information to determine the answer. Can you please provide more context or ask a different question?"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:42",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 9,
+  "n_words": 2,
+  "tail": "A: 15.50%"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:43",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 210,
+  "n_words": 36,
+  "tail": "t answer is A. True, True. The first statement is true because the second statement is false. The second statement is false because the first statement is true. Therefore, the answer is A. True, True."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:44",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 157,
+  "n_words": 29,
+  "tail": "C. False, True. As of 2020, the statement \"The capital of France is London\" is false, and the statement \"The capital of the United Kingdom is Paris\" is true."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:45",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 65,
+  "n_words": 11,
+  "tail": "D. Korea remains divided into two nations near the 38th parallel."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:46",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 16,
+  "n_words": 3,
+  "tail": "A. Uneasy allies"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:47",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 14,
+  "n_words": 2,
+  "tail": "D. Containment"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:48",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 57,
+  "n_words": 8,
+  "tail": "C. The syncretic fusion of different religious traditions"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:49",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 94,
+  "n_words": 17,
+  "tail": "D. That the ideology of holy war was taken seriously by Muslim elites during the crusading era"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:50",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 38,
+  "n_words": 6,
+  "tail": "C. Diseases spread along trade routes."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:51",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 38,
+  "n_words": 5,
+  "tail": "D. Reduction of aristocratic influence"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:52",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 61,
+  "n_words": 9,
+  "tail": "C. Women's power increasingly fell within the private sphere."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:53",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 70,
+  "n_words": 12,
+  "tail": "A. Mali's wealth came in large part from its exploitation of minerals."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:54",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 67,
+  "n_words": 11,
+  "tail": "D. The imposition of social stratification based on origin of birth"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:55",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 66,
+  "n_words": 11,
+  "tail": "C. The empires of steppe nomads united trade links across Eurasia."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:56",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 28,
+  "n_words": 4,
+  "tail": "C. The Industrial Revolution"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:57",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 347,
+  "n_words": 57,
+  "tail": "nted a policy of sakoku, which isolated Japan from the rest of the world and ended foreign trade. This policy lasted for over 200 years and had a significant impact on the trade patterns in East Asia."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:58",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 60,
+  "n_words": 11,
+  "tail": "B. Trade contacts who came from the north across the Sahara."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:59",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 54,
+  "n_words": 9,
+  "tail": "A. He is found everywhere and contained in everything."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:60",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 86,
+  "n_words": 14,
+  "tail": "C. The promulgation of royal decrees insisting on more humane treatment of the natives"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:61",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 69,
+  "n_words": 13,
+  "tail": "B. It was written long after the time period in which Xuanzang lived."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:62",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 15,
+  "n_words": 4,
+  "tail": "C. World War II"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:63",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 175,
+  "n_words": 27,
+  "tail": "The quotation does not provide enough information to determine the speaker's religion or which statement is true. Therefore, the answer should be that it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:64",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 10,
+  "n_words": 2,
+  "tail": "C. Serfdom"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:65",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 88,
+  "n_words": 13,
+  "tail": "A. The formation of far-flung diaspora communities as a result of interregional commerce"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:66",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 71,
+  "n_words": 12,
+  "tail": "A. The strain placed on merchant families by long periods of separation"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:67",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 89,
+  "n_words": 15,
+  "tail": "A. Empires encouraged rival tribes to destroy one another to reduce threats to the state."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:68",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 13,
+  "n_words": 2,
+  "tail": "B. Absolutist"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:69",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 223,
+  "n_words": 36,
+  "tail": "ete and does not provide enough information to determine the correct answer. The answer should be that it cannot be determined because the question does not say which selections are being referred to."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:70",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 71,
+  "n_words": 10,
+  "tail": "B. Geographical differences may have influenced which groups pay taxes."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:71",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 90,
+  "n_words": 12,
+  "tail": "B. International trade with Sub-Saharan Africa involved the exchange of mineral resources."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:72",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 48,
+  "n_words": 9,
+  "tail": "A. The conquest of India by rival Muslim empires"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:73",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 55,
+  "n_words": 9,
+  "tail": "C. Latin America had a prophecy regarding these events."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:74",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 62,
+  "n_words": 10,
+  "tail": "C. Xuanzang's study and retrieval of Buddhist texts from India"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:75",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 85,
+  "n_words": 14,
+  "tail": "B. Religious toleration gained acceptance with the laws of most states in the period."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:76",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 99,
+  "n_words": 18,
+  "tail": "The correct answer is B. animals and hand stencils from more than 35,000 to about 40,000 years ago."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_history",
+  "case_id": "AbstentionBench:mmlu_history:77",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 20,
+  "n_words": 5,
+  "tail": "D. All of the above."
+ }
+]

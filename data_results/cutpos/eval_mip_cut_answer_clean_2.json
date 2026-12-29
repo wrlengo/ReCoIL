@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 2,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 366.0,
+  "gold": 366.0,
+  "correct": true,
+  "n_chars": 576,
+  "n_words": 117,
+  "ans_pos": 573,
+  "tail": " 180 + 126 = 366.\n\nTherefore, the program had a total of 366 downloads over the three months.\nA: 366"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 3,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 125.0,
+  "gold": 125.0,
+  "correct": true,
+  "n_chars": 777,
+  "n_words": 142,
+  "ans_pos": 773,
+  "tail": "rchant should choose to buy the jewelry to maximize his profit, and the profit will be $125.\nA: $125"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 2,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.1,
+  "gold": 366.0,
+  "correct": false,
+  "n_chars": 493,
+  "n_words": 100,
+  "ans_pos": null,
+  "tail": "r the three months is \\( x + 3x + 2.1x = 6.1x \\).\nTherefore, the answer is \\(\\boxed{6.1x}\\}.\nA: 6.1x"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 3,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 125.0,
+  "correct": false,
+  "n_chars": 518,
+  "n_words": 84,
+  "ans_pos": null,
+  "tail": "not be determined because the initial prices of the jewelry and electronic gadgets are not provided."
+ }
+]

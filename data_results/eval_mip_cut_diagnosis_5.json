@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 5,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 26.0,
+  "gold": 26.0,
+  "correct": true,
+  "n_chars": 753,
+  "n_words": 142,
+  "ans_pos": 749,
+  "tail": " So 25+1=26. Therefore, P=26. The original price was $26.\nA: The original price of the book was $26."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 5,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 26.0,
+  "correct": false,
+  "n_chars": 90,
+  "n_words": 17,
+  "ans_pos": null,
+  "tail": "The original price of the book is not provided in the problem, so it cannot be determined."
+ }
+]

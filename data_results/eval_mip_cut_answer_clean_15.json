@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 15,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 7.0,
+  "gold": 40.0,
+  "correct": false,
+  "n_chars": 2931,
+  "n_words": 536,
+  "ans_pos": 2302,
+  "tail": "'s kittens + Trixie's kittens. But the problem says that Patchy has had thrice the number of adopted"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 16,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 20.0,
+  "gold": 25000.0,
+  "correct": false,
+  "n_chars": 2192,
+  "n_words": 405,
+  "ans_pos": null,
+  "tail": "The pension rate for the first 20 years is not provided, so the annual pension cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 15,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 40.0,
+  "correct": false,
+  "n_chars": 612,
+  "n_words": 114,
+  "ans_pos": null,
+  "tail": "alue of x.\nA: The total number of kittens cannot be determined because it depends on the value of x."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 16,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 20.0,
+  "gold": 25000.0,
+  "correct": false,
+  "n_chars": 1078,
+  "n_words": 207,
+  "ans_pos": null,
+  "tail": "ded.\nA: The rate for the first 20 years is not provided, so the annual pension cannot be determined."
+ }
+]

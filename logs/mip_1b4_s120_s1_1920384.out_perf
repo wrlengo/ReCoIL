@@ -1,0 +1,29 @@
+============ Job 1920384 Performance Details ============
+JobID: 1920384
+User: scx9kyg
+Nodes、GPU: paraai-n32-h-01-agent-16: 1
+Time Range: 2026-12-22 04:11:49 - 2026-12-22 05:30:51
+Running time: 0d1H19M2S
+GPU Util: 29.33 %
+GMem Util: 10.43 %
+GMemBW Util: 4.34 %
+Tensor Core Util: 0 %
+Tensor IMMA Util: N/A
+Tensor HMMA Util: N/A
+Tensor DFMA Util: N/A
+FP64 Util: 0 %
+FP32 Util: 0 %
+FP16 Util: 0 %
+GPCIE RX: 0 B/s
+GPCIE TX: 0 B/s
+GNVLINK: N/A
+GPU Power: 46.56 W
+GPU Temperature: 30.80 °C
+
+Additional Performance Data:
+--- flops performance(avg to single card) ---
+|- fp64: 0 TFlops
+|- fp32: 0 TFlops
+|- fp16: 0 TFlops
+|- tensor: 0 TFlops
+=========================================================

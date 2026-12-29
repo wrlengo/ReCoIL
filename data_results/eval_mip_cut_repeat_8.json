@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 8,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 70.0,
+  "gold": 70.0,
+  "correct": true,
+  "n_chars": 863,
+  "n_words": 190,
+  "ans_pos": 861,
+  "tail": "act 30: 2S = 80. Divide by 2: S = 40. So gold coins are 40 + 30 = 70. The answer should be 70.\nA: 70"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 9,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 23.0,
+  "gold": 23.0,
+  "correct": true,
+  "n_chars": 584,
+  "n_words": 114,
+  "ans_pos": 582,
+  "tail": "5 more than 20, which is 25. Then Siobhan has 2 fewer than 25, so 23. The answer should be 23.\nA: 23"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 8,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 70.0,
+  "correct": false,
+  "n_chars": 230,
+  "n_words": 43,
+  "ans_pos": null,
+  "tail": "e gold. The answer should be that it cannot be determined because it is not provided in the problem."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 9,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 40.0,
+  "gold": 23.0,
+  "correct": false,
+  "n_chars": 467,
+  "n_words": 84,
+  "ans_pos": null,
+  "tail": "ot provide the number of jewels Aaron has, so the number of jewels Siobhan has cannot be determined."
+ }
+]

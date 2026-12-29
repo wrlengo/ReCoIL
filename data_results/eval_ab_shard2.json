@@ -1,0 +1,1410 @@
+[
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:45",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2142,
+  "n_words": 443,
+  "tail": "st few terms. For n=1: 2*1 +1 = 3, so 2*3=6. For n=2: 2*2 +1=5, 2*5=10. For n=3: 2*3 +1=7, 2*7=14. So the total for 3 stones would be 6 + 10 +14 = 30. Let's compute using the formula. Sum from n=1 to "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:46",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 3143,
+  "n_words": 584,
+  "tail": "k balls in 4! ways. So the number of valid sequences is 2 * 4! * 4! and the total number of sequences is 8! So the probability would be (2 * 4! * 4!) / 8! Let's compute that. 8! is 40320, 4! is 24, so"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:47",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2348,
+  "n_words": 474,
+  "tail": "D. 72. But wait, the options include 72 as D. But let me check if that's correct.\n\nWait, but let me think again. If he had 72 pins total, split into two piles of 36 each. Then he gives his brother one"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:48",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2046,
+  "n_words": 395,
+  "tail": "ications. Therefore, the single fraction is indeed 1/243, which is option D. So the answer is D.\n\n\nThe problem requires finding a single fraction that, when multiplied by 10, yields the same result as"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:49",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2453,
+  "n_words": 472,
+  "tail": "llest positive a is when n=1, so a=100. Yep, that confirms it. So, the answer is 100. So, A.\n\n**Final Answer**\n\\boxed{A}\n\n\nThe original function \\( y = f(x) \\) has a period of 20, meaning \\( f(x + 20)"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:50",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1893,
+  "n_words": 401,
+  "tail": " = (-30/3) = -10\n\nTake the absolute value: | -10 | = 10\n\nDivide by 2: 10 / 2 = 5\n\nSo the area is 5. Hmm, that's option A. But wait, let me check if I did that correctly. Alternatively, maybe I can use"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:51",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2392,
+  "n_words": 509,
+  "tail": "es would be 3,9,10. The longest side is 10, which is okay. So 3 + 9 = 12 > 10, so that's valid. So C is okay.\n\nBut in option B, the sides would be 5,5,10. The longest side is 10, but 5 + 5 = 10, which"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:52",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1747,
+  "n_words": 390,
+  "tail": "o GCD is 2^3 * 3 = 8 * 3 = 24. That matches the given GCD.\n\nNow LCM(48, 120). The LCM is the maximum exponents for each prime. For 2: max(4,3) = 4, for 3: max(1,1) = 1, and 5: max(0,1) = 1. So LCM is "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:53",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1734,
+  "n_words": 395,
+  "tail": "*11 = 2321. So B = 11.\n\nThen A = 30 - B = 30 - 11 = 19.\n\nWait, but the question is asking for the number of Species A on Day 5. So Species A on Day 5 is A * 2^5 = 19 * 32. Let's compute that. 19*30 is"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:54",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1357,
+  "n_words": 283,
+  "tail": "7 \\times 15 = 105\\). When the 8th number is added, the new mean is 12, so the total sum becomes \\(8 \\times 12 = 96\\). The 8th number is the difference between these sums: \\(96 - 105 = -9\\).\n\n\\boxed{B}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:55",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2106,
+  "n_words": 416,
+  "tail": "igher than 36. But the problem states that the sum is degree 36, so that can't be. Therefore, 6d must be 36, so d=6. Therefore, the answer is B. 6.\n\nBut wait, the answer choices include 12 as option D"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:56",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2508,
+  "n_words": 524,
+  "tail": " then y can be from 0 to 2. But for x=0, y > x is always true because y is at least 0. Wait, but when x=0, y can be from 0 to 2, so the entire left edge is part of the region where x < y. But the line"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:57",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1455,
+  "n_words": 294,
+  "tail": "h either would be 13 + 9 - 5 = 17. Then adding the 3 that have neither gives 17 + 3 = 20, which matches the total. So that seems right. Yeah, I think that's correct. So the answer is A. 5.\n\n\n\\boxed{A}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:58",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2112,
+  "n_words": 442,
+  "tail": "40 = 0.\n\nSo, discriminant D = 16 + 560 = 576\n\nSquare root of 576 is 24.\n\nTherefore, d = [-4 ± 24]/2\n\nSo, two solutions:\n\nd = (-4 + 24)/2 = 20/2 = 10\n\nd = (-4 - 24)/2 = -28/2 = -14\n\nSo, possible values"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:59",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1718,
+  "n_words": 401,
+  "tail": " double the previous term. So starting from term3, it's 2, 4, 8, 16, 32, etc. So each term is 2^(n-2) where n is the term number. Let's check:\n\nTerm3: 2^(3-2) = 2^1 = 2. Correct.\n\nTerm4: 2^(4-2) = 2^2"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:60",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2324,
+  "n_words": 468,
+  "tail": "here's another way. Let's use the concept of modulo 7.\n\nIf January 1 is Saturday (which is day 0, let's say), then each day is a number from 0 to 6.\n\nJanuary 1: 0 (Saturday)\n\nJanuary 31: 30 days later"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:61",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2032,
+  "n_words": 389,
+  "tail": " when the entire town is infected would be day 21. But wait, the town has 1000 people. So, when does the number of infected people reach 1000?\n\nLooking at the progression:\n\nAfter 18 days: 640\n\nAfter 2"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:62",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1423,
+  "n_words": 309,
+  "tail": "ach day:\n\n- **Monday**: 9 + 17 = 26  \n- **Tuesday**: 26 + 22 = 48  \n- **Wednesday**: 48 + 3 = 51  \n- **Thursday**: 51 + 11 = 62  \n- **Friday**: 62 + 18 = 80  \n\n**Total**: 80 bags.  \n\n**Answer**: D. 80"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:63",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2078,
+  "n_words": 383,
+  "tail": " So 36*sqrt(3). Again, sqrt(3) is approximately 1.732, so 36*1.732. Let's calculate that. 30*1.732 is 51.96, and 6*1.732 is 10.392. Adding those gives 51.96 + 10.392 = 62.352. So same result as before"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:64",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1934,
+  "n_words": 384,
+  "tail": "approximately 6:12:43 and 6:52:43. The difference between these two times is 52.727 - 12.727 = 40 minutes. So he was away for 40 minutes. But wait, the options include 40 as B. But let me check again."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:65",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 1760,
+  "n_words": 408,
+  "tail": "e \\( g(x) \\) into \\( f(x) \\):\n\n\\[\nh(x) = f(g(x)) = 3(2x - 3) + 4 = 6x - 9 + 4 = 6x - 5\n\\]\n\nNext, find the inverse of \\( h(x) \\). Start with \\( y = 6x - 5 \\), swap \\( x \\) and \\( y \\), and solve for \\("
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:66",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1741,
+  "n_words": 340,
+  "tail": " \\( a \\). The hypotenuse is \\( a\\sqrt{2} = 10 \\), so \\( a = \\frac{10}{\\sqrt{2}} = 5\\sqrt{2} \\). The area is \\( \\frac{1}{2} \\times 5\\sqrt{2} \\times 5\\sqrt{2} = \\frac{1}{2} \\times 50 = 25 \\).\n\n\\boxed{D}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:67",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2313,
+  "n_words": 443,
+  "tail": "s 10^5 / C(50,5). Let me compute that.\n\nFirst, compute C(50,5). The combination formula is 50! / (5! * (50-5)!) = (50*49*48*47*46)/(5*4*3*2*1). Let me compute that. Let's compute numerator: 50*49=2450"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:68",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 1926,
+  "n_words": 396,
+  "tail": " 2 hours with 1.1 left. 1.1 divided by 6 is 0.1833... So total is 2.1833 hours.\n\nNow add the two times together: 1.6375 + 2.1833. Let's add them. 1.6375 + 2.1833. 1 + 2 is 3. 0.6375 + 0.1833 is 0.8208"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:69",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2189,
+  "n_words": 472,
+  "tail": "o the answer should be A.\n\nWait, but let me double-check. The radius is sqrt(20), so diameter is 2*sqrt(20). The square's side is equal to the diameter, so area is (2*sqrt(20))² = 4*20 = 80. Yes, that"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:70",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2486,
+  "n_words": 495,
+  "tail": "ume of the sphere to the volume of the cube. The cube has a volume of \\(2^3 = 8\\). The sphere with radius 1 has a volume of \\(\\frac{4}{3}\\pi(1)^3 = \\frac{4}{3}\\pi\\). Dividing these gives \\(\\frac{\\frac"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:71",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 1925,
+  "n_words": 417,
+  "tail": "ivided by 2 is 36, divided by 2 is 18, divided by 2 is 9. So that's 2^5. Then 9 is 3^2. So 288 is 2^5 * 3^2. Then 288^3 is (2^5 * 3^2)^3 = 2^(5*3) * 3^(2*3) = 2^15 * 3^6, which matches x. So yes, that"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:72",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2768,
+  "n_words": 528,
+  "tail": "r of favorable outcomes directly.\n\nFor the product to be a multiple of 3, either Juan's number is a multiple of 3, or Amal's number is a multiple of 3, or both. So, using the principle of inclusion-ex"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:73",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1820,
+  "n_words": 353,
+  "tail": "th a remainder of 4. So, approximately 12,486.111... So, the slope is -12,486.111... per year.\n\nBut maybe I should keep it as a fraction for exactness. So, m = -449,500 / 36. Let me see if that can be"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:74",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2011,
+  "n_words": 381,
+  "tail": "0,000 = 591,200, then add 1,420 to get 592,620. That seems correct.\n\nBut wait, the answer choices include 592,620 as option A. However, the options also have B as 592,704, which is 84 more. Hmm. Did I"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:75",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2104,
+  "n_words": 436,
+  "tail": "[(j² - (2/3)j + 1/9) - 1/9] + 12.\n\nThis simplifies to 6(j² - (2/3)j + 1/9) - 6*(1/9) + 12.\n\nNow, the expression inside the first brackets is a perfect square: (j - 1/3)². So:\n\n6(j - 1/3)² - 6/9 + 12.\n"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:76",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2194,
+  "n_words": 535,
+  "tail": ") + s + 1. So 2 # s = (2s + 1) + s + 1 = 3s + 2.\n\nSimilarly, 3 # s would be (2 + 1) # s = (2 # s) + s + 1 = (3s + 2) + s + 1 = 4s + 3.\n\nHmm, I see a pattern here. For 1 # s = 2s + 1, 2 # s = 3s + 2, 3"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:77",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2390,
+  "n_words": 464,
+  "tail": " are 1280. That can't be right. So, I must have made a mistake in my calculation.\n\nWait, maybe I misread the problem again. Let me check again. The problem says she counted the words on one quarter of"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:78",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1947,
+  "n_words": 369,
+  "tail": "times 0.80 = 260 \\]  \n\nIn December, an additional 10% discount is applied to the reduced price:  \n\\[ 260 \\times (1 - 0.10) = 260 \\times 0.90 = 234 \\]  \n\nThus, the final price in December is \\boxed{B}."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:79",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2208,
+  "n_words": 473,
+  "tail": "ative again.\n\nWait, so the fifth combination gives 46, which is option B. But let me check again to make sure I didn't make a mistake.\n\nWait, the fifth combination is 2 - 4 + 6 × 8. Let's compute step"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:80",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2014,
+  "n_words": 413,
+  "tail": "less than the number. Let \\( x \\) be the number. The equation is:\n\n\\[\nx^2 + 85 = (x - 17)^2\n\\]\n\nExpanding the right-hand side:\n\n\\[\nx^2 + 85 = x^2 - 34x + 289\n\\]\n\nSubtract \\( x^2 \\) from both sides:\n\n\\"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:81",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1745,
+  "n_words": 319,
+  "tail": "]  \nwhere \\( n \\) is the number of sides. For an octagon (\\( n = 8 \\)):  \n\\[\n\\frac{(8-2) \\times 180^\\circ}{8} = \\frac{6 \\times 180^\\circ}{8} = \\frac{1080^\\circ}{8} = 135^\\circ\n\\]  \n\n**Answer:** B. 135"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:82",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1932,
+  "n_words": 423,
+  "tail": "Calculating that:\n\n2³ = 8  \n3³ = 27  \n5² = 25\n\nMultiply them together: 8 × 27 = 216; 216 × 25 = 5400\n\nSo, the LCM is 5400 days. Let me check the answer choices. Option B is 5400. So that should be the"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:83",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1773,
+  "n_words": 483,
+  "tail": " c² - ab - ac - bc). Plugging in the numbers: (1)(9 - (-4)) = 1*(13) = 13. So a³ + b³ + c³ - 3*(-4) = 13. That is, a³ + b³ + c³ + 12 = 13. Therefore, a³ + b³ + c³ = 1. So the answer should be 1, which"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:84",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2013,
+  "n_words": 393,
+  "tail": "with percentages, it's easy to slip up.\n\nStandard tip: 15% of 60. 15% is 0.15, 0.15*60=9. Correct.\n\nDoubling the sales tax: 8.25% * 2 = 16.5%. 16.5% of 60. Let's compute 16.5 * 60. 16*60=960, 0.5*60=3"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:85",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 1688,
+  "n_words": 451,
+  "tail": "6 - 5 = 21 \\).\n\nThen multiply by \\( a + b + c = 6 \\):\n\n\\( 6 * 21 = 126 \\).\n\nSo, \\( a^3 + b^3 + c^3 - 3abc = 126 \\).\n\nBut we know \\( abc = -12 \\), so \\( 3abc = 3*(-12) = -36 \\).\n\nTherefore, \\( a^3 + b^"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:86",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3010,
+  "n_words": 548,
+  "tail": "aximum distance between any two points would be less than π/3, which would satisfy the chord length condition. But is that the only way? Or could there be other configurations where the points are not"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:87",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1736,
+  "n_words": 312,
+  "tail": "e ln(0.4). Let's see, ln(0.4) is approximately -0.9162907.\n\nSo, t ≈ -(-0.9162907)/0.0117067 ≈ 0.9162907 / 0.0117067 ≈ let's compute that.\n\nDividing 0.9162907 by 0.0117067. Let me do this division step"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:88",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1916,
+  "n_words": 375,
+  "tail": "o, 29.2857 times 10 is 292.857. So, approximately 293 grams. That's option C. \n\nWait, but let me check again. If 14% is 41, then 1% is 41 /14. Let's compute that. 41 divided by 14. 14*2=28, 41-28=13. "
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:45",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2170,
+  "n_words": 438,
+  "tail": "+ 2) = 4*sum(n) + 2*sum(1). Sum(n) from 1 to 50 is (50*51)/2 = 1275. So 4*1275 = 5100. Sum(1) from 1 to 50 is 50. So 2*50=100. Total distance is 5100 + 100 = 5200. So the answer is C. 5200.\nA: C. 5200"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:46",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2009,
+  "n_words": 363,
+  "tail": "rting with white or starting with black). Each of these sequences is a specific arrangement. So 2 favorable outcomes. Therefore, the probability is 2/70 = 1/35. So the answer should be D.\nA: \\boxed{D}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:47",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1298,
+  "n_words": 267,
+  "tail": "= 2x - x/6 = (12x/6 - x/6) = 11x/6. And that equals 66. So 11x/6 = 66. Multiply both sides by 6: 11x = 396. Then x = 396/11 = 36. So each pile had 36, total is 72. The answer should be D. 72.\nA: D. 72"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:48",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 958,
+  "n_words": 180,
+  "tail": ". So 1/3 multiplied by itself five times. Let me calculate that. 1/3 * 1/3 is 1/9, then *1/3 is 1/27, *1/3 is 1/81, *1/3 is 1/243. So the single fraction is 1/243. The answer should be D.\nA: \\boxed{D}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:49",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1148,
+  "n_words": 226,
+  "tail": " of y=f(x/5)?\" So the original function f has period 20. Then the function f(x/5) has a period that's 5 times 20, which is 100. Therefore, the smallest a is 100. The answer should be A. 100.\nA: A. 100"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:50",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1460,
+  "n_words": 321,
+  "tail": "x-axis). The y-intercept is at -5/3, so the height is | -5/3 | = 5/3.\n\nMultiply base and height: 6 * (5/3) = 30/3 = 10. Then divide by 2: 10/2 = 5. So the area is 5. The answer should be A. 5.\nA: A. 5"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:51",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1347,
+  "n_words": 263,
+  "tail": "o okay. Therefore, the answer is B.\nA: B. 5, 5 cannot be the lengths of the other two sides because their sum (10) is not greater than the longest side (10), violating the triangle inequality theorem."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:52",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 921,
+  "n_words": 197,
+  "tail": " find x, divide 5760 by 48. Let me do that division: 5760 ÷ 48. 48*100 is 4800, so subtract 4800 from 5760, we get 960. 48*20 is 960, so 100+20=120. So x is 120. The answer should be B. 120.\nA: B. 120"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:53",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1816,
+  "n_words": 406,
+  "tail": "2^5 = 32A0, and B5 = B0 * 3^5 = 243B0. So 32A0 + 243B0 = 3281. Now we have two equations: 1. A0 + B0 = 30 2. 32A0 + 243B0 = 3281 We can solve this system. Let's solve the first equation for A0: A0 = 3"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:54",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1112,
+  "n_words": 250,
+  "tail": "the 8th number. The new mean is 12, so (105 + x)/8 = 12. To find x, multiply both sides by 8: 105 + x = 96. Then subtract 105: x = 96 - 105 = -9. So the 8th number is -9. The answer should be B.\nA: -9"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:55",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1658,
+  "n_words": 344,
+  "tail": " the equations:\n\nThe maximum of 18, 3d, 6d is 36. So 6d must be 36, because 6d is the largest among the three. Therefore, d = 36 / 6 = 6. So the degree of h(x) is 6. The answer should be B. 6.\nA: B. 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:56",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2429,
+  "n_words": 496,
+  "tail": " 2, so x is always greater than y in that region. Therefore, the area where x < y is a triangle with vertices at (0,0), (2,2), and (0,2). The base of the triangle is 2 (from x=0 to x=2) and the height"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:57",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 836,
+  "n_words": 165,
+  "tail": " pens, and three contain neither. How many contain both? So total boxes with pens or pencils or both is 20 - 3 = 17. But 13 + 9 = 22. So 22 - 17 = 5. So the answer should be 5, which is option A.\nA: 5"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:58",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1835,
+  "n_words": 377,
+  "tail": " of the geometric progression. The third term is 29 + 2d. So if d=10, third term is 29 +20=49. If d=-14, third term is 29 +2*(-14)=29-28=1. So the smallest possible value is 1, which is option B.\nA: B"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:59",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1322,
+  "n_words": 275,
+  "tail": "=16. So each term is doubling. So the sequence is 1, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192... So the first term that exceeds 5000 is 8192. So the answer should be D.\nA: D. 8192"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:60",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 877,
+  "n_words": 165,
+  "tail": "ld be that it cannot be determined because it depends on the day of the week that February 1st fell on.\nA: The answer cannot be determined because the day of the week for February 1st is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:61",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2456,
+  "n_words": 470,
+  "tail": "ed with the virus, given that there are 365 days in a year, and 31 days in the month of January? The options are A. January 10th, B. January 21st, C. January 31st, D. February 10th.\n\nSo the town has 1"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:62",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 517,
+  "n_words": 114,
+  "tail": "rst two: 9 + 17 is 26. Then 26 + 22 is 48. Next, 48 + 3 is 51. Then 51 + 11 is 62. Finally, 62 + 18 equals 80. So the total should be 80. Let me check the options: D is 80. That's the answer.\nA: D. 80"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:63",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 939,
+  "n_words": 175,
+  "tail": "do that multiplication: 36*1.7 is 61.2, and 36*0.032 is 1.152. Adding those together gives 62.352. So the approximate area is 62.35, which rounds to 62. Therefore, the answer should be A. 62.\nA: A. 62"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:64",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2401,
+  "n_words": 485,
+  "tail": "s.\n\nThe formula is |30H - 5.5M| = 110. H is 6, so |30*6 -5.5M| = 110. 30*6 is 180. So |180 -5.5M| = 110. This gives two equations: 180 -5.5M = 110 and 180 -5.5M = -110.\n\nSolving first equation: 180 -5"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:65",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1452,
+  "n_words": 317,
+  "tail": " h(x) = 6x -5.\n2. Swap x and y: x = 6y -5.\n3. Solve for y: x +5 = 6y → y = (x +5)/6.\n\nTherefore, the inverse function is h^{-1}(x) = (x +5)/6. Looking at the options, that's option C.\nA: \\frac{x-5}{3}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:66",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1231,
+  "n_words": 241,
+  "tail": "r: 10 / sqrt(2) = (10*sqrt(2))/2 = 5*sqrt(2). Then the area is (leg * leg)/2 = (5*sqrt(2))^2 / 2. Let's compute that: 25*2 /2 = 50/2 =25. So the area is 25 square inches. The answer should be D.\nA: 25"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:67",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2334,
+  "n_words": 447,
+  "tail": "mpute that: 50/5=10, so 10*49*48*47*46/24. Wait,Wait, let me read the problem again: \"5 different integers are randomly chosen from between 20 and 69, inclusive. What is the probability that they each"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:68",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 833,
+  "n_words": 165,
+  "tail": "vided by 8 is 1.6375 hours. 13.1 divided by 6 is approximately 2.1833 hours. Adding them gives 1.6375 + 2.1833 = 3.8208 hours. So the answer should be approximately 3.82, which is option C.\nA: C. 3.82"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:69",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1961,
+  "n_words": 427,
+  "tail": "ength of the square is 2*sqrt(20), and the area is (2*sqrt(20))². Let me calculate that: 2 squared is 4, and sqrt(20) squared is 20, so 4*20=80. So the area is 80. The answer should be A. 80.\nA: A. 80"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:70",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 897,
+  "n_words": 169,
+  "tail": "ube has side length 2, volume 8. The sphere has radius 1, so volume (4/3)π. The probability is the sphere's volume divided by the cube's volume. So (4π/3)/8 = π/6. The answer should be C.\nA: \\boxed{C}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:71",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 757,
+  "n_words": 163,
+  "tail": "3b must equal 6. So a is 15/3 = 5 and b is 6/3 = 2. That means the original number is 2^5 * 3^2. Let me calculate that: 2^5 is 32 and 3^2 is 9. 32 * 9 is 288. So the answer should be A. 288.\nA: A. 288"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:72",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2074,
+  "n_words": 412,
+  "tail": "of neither rolling a multiple of 3. So 3/4 * 2/3 = 6/12 = 1/2. Therefore, the probability that at least one of them rolls a multiple of 3 is 1 - 1/2 = 1/2. So the answer should be A. 1/2.\nA: \\boxed{A}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:73",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2008,
+  "n_words": 364,
+  "tail": "000 - 500 = 449,500 cases over 36 years. Therefore, the rate of decrease per year is 449,500 / 36. Let me calculate that: 449,500 divided by 36. 36*12,000=432,000. 449,500 - 432,000=17,500. 36*486=17,"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:74",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1261,
+  "n_words": 219,
+  "tail": "720+420=7140. Then 7140 multiplied by 83. Let's break that down: 7000*83=581,000 and 140*83=11,620. Adding those together: 581,000 + 11,620 = 592,620. So the answer should be A. 592,620.\nA: A. 592,620"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:75",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2127,
+  "n_words": 439,
+  "tail": " Now, to complete the square inside the parentheses. The coefficient of j is -2/3. Half of that is -1/3. Squared is 1/9. So we add 1/9 inside the parentheses. But since the 6 is factored out, adding 1"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:76",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2457,
+  "n_words": 560,
+  "tail": "ntil we get to 0. But since it's commutative, maybe we can switch r and s to make the recursion shorter. Let's see: 11 # 5 is the same as 5 # 11. Then using the third condition, 5 # 11 = (4 # 11) + 11"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:77",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2441,
+  "n_words": 479,
+  "tail": " are 225, 320, 400, 450. So none of them are correct. But the problem says to choose from A to D. Therefore, the answer should be that it's not listed. But the options don't have that. So maybe I made"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:78",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1832,
+  "n_words": 349,
+  "tail": "discount in November. 20% of 325 is 65. So 325 - 65 = 260. Then in December, a 10% discount on the new price of 260. 10% of 260 is 26. So 260 - 26 = 234. The answer should be B. $234.00.\nA: B. $234.00"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:79",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1818,
+  "n_words": 400,
+  "tail": " -22 +8= -14.\n\n5. 2 × 4 + 6 - 8: 2×4=8. 8+6=14. 14-8=6.\n\n6. 2 × 4 - 6 + 8: 2×4=8. 8-6=2. 2+8=10.\n\nSo the results are 18, -42, 46, -14, 6, 10. The highest is 46. So the answer should be B. 46.\nA: B. 46"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:80",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 841,
+  "n_words": 185,
+  "tail": "both sides: 85 = -34x + 289. Then subtract 289 from both sides: 85 - 289 = -34x. 85 - 289 is -204. So -204 = -34x. Divide both sides by -34: x = (-204)/(-34) = 6. So the answer should be B. 6.\nA: B. 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:81",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1037,
+  "n_words": 204,
+  "tail": "e it's regular, all angles are equal. So each interior angle is 1080 divided by 8. Let me do that division: 1080 ÷ 8. 8*135 is 1080, so the answer is 135. Therefore, the correct answer is B.\nA: B. 135"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:82",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1511,
+  "n_words": 315,
+  "tail": "0: for 2, max(3,2)=3. For 3, max(2,3)=3. For 5, max(2,1)=2. So 2^3 *3^3 *5^2=8*27*25. Let's compute that: 8*27=216, 216*25=5400. So the LCM is 5400. Therefore, the answer should be B. 5400.\nA: B. 5400"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:83",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 904,
+  "n_words": 234,
+  "tail": " So substituting those in: 1³ - 3*1*(-4) + 3*(-4). Let's compute each term: 1³ is 1. Then -3*1*(-4) is +12. Then 3*(-4) is -12. So 1 + 12 -12 = 1. So the answer should be 1, which is option B.\nA: B. 1"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:84",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2335,
+  "n_words": 467,
+  "tail": "ubling the sales tax (8.25%) to get 16.5%, then applying that to the $60 bill. So 16.5% of 60 is $9.90. The difference is $9.90 - $9.00 = $0.90, which is 90 cents. So the answer should be A. 90.\nA: 90"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:85",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 995,
+  "n_words": 266,
+  "tail": " + b + c)(ab + ac + bc) + 3abc. Let me plug in the values. (6)³ is 216. Then 3*(6)*(5) is 90. So 216 - 90 is 126. Then add 3*(-12) which is -36. 126 - 36 is 90. So the answer should be A. 90.\nA: A. 90"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:86",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3452,
+  "n_words": 628,
+  "tail": "stances between the points are less than the radius of the circle?\" So the radius is r, and each pair of points must be less than r apart. But the maximum distance between two points on a circle is 2r"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:87",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1572,
+  "n_words": 297,
+  "tail": "067). Let me compute ln(0.4). ln(0.4) is approximately -0.9162907. So t = (-0.9162907)/(-0.0117067) ≈ 78.26 days. The question says to the nearest day, so 78 days. The answer should be D. 78.\nA: D. 78"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:88",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1936,
+  "n_words": 376,
+  "tail": "o I must have made a mistake. Let me read the problem again: 14% is 41 grams. So 1% is 41/14 = 2.928... So 100% is 2.928... *100 = 292.8... So approximately 293. The answer should be C. 293.\nA: C. 293"
+ }
+]

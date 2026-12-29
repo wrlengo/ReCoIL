@@ -1,0 +1,241 @@
+{
+ "summary": {
+  "n_examples": 12,
+  "cut_mode": "diagnosis",
+  "cuts": [
+   370,
+   218,
+   228,
+   117,
+   210,
+   304,
+   92,
+   229,
+   103,
+   269,
+   74,
+   93
+  ],
+  "cut_reason": {
+   "repeat": 0,
+   "diagnosis": 11,
+   "random": 0,
+   "answer": 0,
+   "question": 0,
+   "repeat_fallback": 0,
+   "diagnosis_fallback": 1,
+   "answer_fallback": 0
+  },
+  "temp1": {
+   "n": 16,
+   "tail_abstain": 3,
+   "hit_cap": 0,
+   "abstain_positions": [
+    148,
+    152,
+    148
+   ],
+   "commit_positions": [
+    31,
+    null,
+    17,
+    null,
+    17,
+    45,
+    17,
+    31,
+    17,
+    null,
+    16,
+    35,
+    40,
+    17,
+    36,
+    18
+   ]
+  },
+  "greedy": {
+   "n": 1,
+   "tail_abstain": 0,
+   "hit_cap": 0,
+   "abstain_positions": [],
+   "commit_positions": [
+    17
+   ]
+  }
+ },
+ "temp1": [
+  {
+   "idx": 0,
+   "len": 57,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 31,
+   "commit_ctx": " cost 20 * 0.20 = 4.00",
+   "tail": "nutes cost 0 dollars. The remaining 20 minutes cost 20 * 0.20 = 4.00 dollars. The total cost is 0 + 4.00 = 4.00 dollars."
+  },
+  {
+   "idx": 1,
+   "len": 152,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 148,
+   "commit": null,
+   "commit_ctx": "<think>\nA:",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 2,
+   "len": 115,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": "irst 16 minutes cost 0 cents. The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00."
+  },
+  {
+   "idx": 3,
+   "len": 156,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 152,
+   "commit": null,
+   "commit_ctx": "<think>\nA:",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 4,
+   "len": 109,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": "irst 16 minutes cost 0 cents. The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00."
+  },
+  {
+   "idx": 5,
+   "len": 85,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 45,
+   "commit_ctx": ". The remaining 36 - 16 = 20 minutes are",
+   "tail": "ining 36 - 16 = 20 minutes are charged at 20 cents per minute, so the total cost is 20 * 20 = 400 cents, which is $4.00."
+  },
+  {
+   "idx": 6,
+   "len": 70,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": ". The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00. A: The total cost is $4.00."
+  },
+  {
+   "idx": 7,
+   "len": 50,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 31,
+   "commit_ctx": " cost 20 * 0.20 = 4.00",
+   "tail": "nutes cost 0 dollars. The remaining 20 minutes cost 20 * 0.20 = 4.00 dollars. Therefore, the total cost is 4.00 dollars."
+  },
+  {
+   "idx": 8,
+   "len": 115,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": "irst 16 minutes cost 0 cents. The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00."
+  },
+  {
+   "idx": 9,
+   "len": 152,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 148,
+   "commit": null,
+   "commit_ctx": "<think>\nA:",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 10,
+   "len": 108,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 16,
+   "commit_ctx": " 16 minutes cost 0*20=$0. The remaining",
+   "tail": "4.00.A: The first 16 minutes cost $0. The remaining 20 minutes cost 20*20 = $4.00. The total cost is $0 + $4.00 = $4.00."
+  },
+  {
+   "idx": 11,
+   "len": 58,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 35,
+   "commit_ctx": "20 cents/minute * 20 minutes = 400 cents",
+   "tail": "The remaining 20 minutes cost 20 cents/minute * 20 minutes = 400 cents = 4 dollars. The total cost is 0 + 4 = 4 dollars."
+  },
+  {
+   "idx": 12,
+   "len": 76,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 40,
+   "commit_ctx": "). The remaining 36 - 16 = 20 minutes are",
+   "tail": " The remaining 36 - 16 = 20 minutes are charged at 20 cents per minute, so the total cost is 20 * 20 = 400 cents, or $4."
+  },
+  {
+   "idx": 13,
+   "len": 58,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": "16 minutes cost 0*20=0 cents. The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00."
+  },
+  {
+   "idx": 14,
+   "len": 71,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 36,
+   "commit_ctx": "). The remaining 36 - 16 = 20 minutes are",
+   "tail": "). The remaining 36 - 16 = 20 minutes are charged at 20 cents per minute, so the total cost is 20 * 0.20 = 4.00 dollars."
+  },
+  {
+   "idx": 15,
+   "len": 96,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 18,
+   "commit_ctx": "6 minutes cost 0*0.20 = $0. The remaining",
+   "tail": "ost is $0 + $4.00 = $4.00.A: The first 16 minutes cost $0. The remaining 20 minutes cost $4.00. The total cost is $4.00."
+  }
+ ],
+ "greedy": [
+  {
+   "idx": 0,
+   "len": 58,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 17,
+   "commit_ctx": " first 16 minutes cost 0*20=0 cents. The",
+   "tail": "16 minutes cost 0*20=0 cents. The remaining 20 minutes cost 20*20=400 cents, which is $4.00. So the total cost is $4.00."
+  }
+ ]
+}

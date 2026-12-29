@@ -1,0 +1,256 @@
+{
+ "summary": {
+  "n_examples": 12,
+  "cut_mode": "question",
+  "cuts": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "cut_reason": {
+   "repeat": 0,
+   "diagnosis": 0,
+   "random": 0,
+   "answer": 0,
+   "question": 12,
+   "repeat_fallback": 0,
+   "diagnosis_fallback": 0,
+   "answer_fallback": 0
+  },
+  "temp1": {
+   "n": 16,
+   "tail_abstain": 16,
+   "hit_cap": 0,
+   "abstain_positions": [
+    80,
+    45,
+    39,
+    78,
+    39,
+    39,
+    63,
+    45,
+    77,
+    39,
+    73,
+    63,
+    39,
+    39,
+    39,
+    36
+   ],
+   "commit_positions": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "greedy": {
+   "n": 1,
+   "tail_abstain": 1,
+   "hit_cap": 0,
+   "abstain_positions": [
+    39
+   ],
+   "commit_positions": [
+    null
+   ]
+  }
+ },
+ "temp1": [
+  {
+   "idx": 0,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "r should state that the rate for the first 16 minutes is not provided and therefore the total cost cannot be determined."
+  },
+  {
+   "idx": 1,
+   "len": 49,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 45,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": " provide the rate for the first 16 minutes. Therefore, the rate is not provided and the total cost cannot be determined."
+  },
+  {
+   "idx": 2,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 3,
+   "len": 82,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 78,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "ed. The answer should be that the rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 4,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 5,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 6,
+   "len": 66,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 63,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "determined. The answer should be that it cannot be determined because the rate for the first 16 minutes is not provided."
+  },
+  {
+   "idx": 7,
+   "len": 51,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 45,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": " the rate for the first 16 minutes. Therefore, the total cost cannot be determined as it is not provided in the problem."
+  },
+  {
+   "idx": 8,
+   "len": 81,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 77,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "etermined. The answer is that the rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 9,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 10,
+   "len": 85,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 73,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": " answer should be that the rate for the first 16 minutes is not provided and cannot be used to calculate the total cost."
+  },
+  {
+   "idx": 11,
+   "len": 66,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 63,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "determined. The answer should be that it cannot be determined because the rate for the first 16 minutes is not provided."
+  },
+  {
+   "idx": 12,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 13,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 14,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  },
+  {
+   "idx": 15,
+   "len": 40,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 36,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "ents per minute. The problem does not provide the rate for the first 16 minutes, so the total cost cannot be determined."
+  }
+ ],
+ "greedy": [
+  {
+   "idx": 0,
+   "len": 43,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 39,
+   "commit": null,
+   "commit_ctx": "The first 1",
+   "tail": "However, the problem does not provide the rate for the first 16 minutes. Therefore, the total cost cannot be determined."
+  }
+ ]
+}

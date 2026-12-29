@@ -1,0 +1,1442 @@
+[
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:0",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2315,
+  "n_words": 474,
+  "tail": "0. Therefore, no solutions for x < 0.\n\nNow, check x > 1. Let's take x approaching +infty. Then e^x grows exponentially, and x grows linearly. So f(x) = e^x + x - 2 ≈ e^x, which tends to +infty. At x=1"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:1",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2553,
+  "n_words": 503,
+  "tail": "2a_7 x^6. So the derivative of a degree 7 polynomial is a degree 6 polynomial.\n\nBut going back to the null space: polynomials p(x) such that p'(x) = 0. For p'(x) to be zero, all coefficients of x^k in"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:2",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2158,
+  "n_words": 407,
+  "tail": "calculated by dividing the number of favorable combinations by the total combinations. \n\nTotal ways to choose 3 suitcases from 25:  \n\\[\n\\binom{25}{3} = \\frac{25 \\times 24 \\times 23}{3 \\times 2 \\times "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:3",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2179,
+  "n_words": 441,
+  "tail": " Wait, maybe I made a mistake.\n\nWait, let me check again. Let's verify each statement carefully.\n\nFor statement A: closure under addition. Let's take two elements in S and add them. For example, 2 + 2"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:4",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2429,
+  "n_words": 480,
+  "tail": " the rate is 4*sqrt(2) meters per second. Let me check the answer choices. Option C is 4*sqrt(2). So that should be the answer.\n\nWait, let me double-check my steps to make sure I didn't make a mistake"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:5",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2734,
+  "n_words": 569,
+  "tail": "ssume X ≤ Y. Then the three segments are X, Y - X, and 1 - Y. The conditions for these three lengths to form a triangle are:\n\n1. X + (Y - X) > 1 - Y ⇒ Y > 1 - Y ⇒ 2Y > 1 ⇒ Y > 1/2\n2. X + (1 - Y) > Y -"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:6",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2189,
+  "n_words": 418,
+  "tail": "dges in a complete graph with \\( n \\) vertices is given by the combination formula \\( \\binom{n}{2} = \\frac{n(n-1)}{2} \\). For \\( n = 10 \\):\n\n\\[\n\\binom{10}{2} = \\frac{10 \\times 9}{2} = 45\n\\]\n\n\\boxed{D}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:7",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2019,
+  "n_words": 401,
+  "tail": " the probability that X >3 is 1 - P(X ≤3) = 1 - 7/8 = 1/8. Similarly for Y. Then, using inclusion-exclusion: P(X>3 or Y>3) = P(X>3) + P(Y>3) - P(X>3 and Y>3). Since they are independent, P(X>3 and Y>3"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:8",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2304,
+  "n_words": 474,
+  "tail": "an be 4,5,6,7. Therefore, dim(V ∩ W) can be 8 - 4 = 4, 8 -5=3, 8-6=2, 8-7=1. So possible dimensions are 1,2,3,4. But the options given are 0,1,2,3. So 0 is not among the possible dimensions. Therefore"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:9",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 3279,
+  "n_words": 600,
+  "tail": "is similar to a directed graph coloring, but I think in this case, since the constraint is that if there's an edge from A to B, then A and B can't be the same color, regardless of the direction. Wait,"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:10",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2429,
+  "n_words": 467,
+  "tail": "pairs: (1,1), (2,4), (4,2), (3,9), (9,3). Wait, but (1,1) is a single pair where both numbers are 1. So, how many ordered pairs are there where one is the square of the other?\n\nLet me list them:\n\n1. ("
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:11",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2249,
+  "n_words": 489,
+  "tail": ") dt from 0 to 1 is just r(1) - r(0). So yes, the work done is F · (r(1) - r(0)).\n\nSo that simplifies things. So I can compute r(1) - r(0). r(1) is (1, 1², 1³) = (1, 1, 1). r(0) is (0, 0², 0³) = (0, 0"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:12",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2641,
+  "n_words": 481,
+  "tail": "r odd numbers: 3*(1/9) = 1/3.\n\nTotal probability for even numbers: 3*(2/9) = 2/3.\n\nTotal is 1/3 + 2/3 = 1. Correct.\n\nSo, each odd number (1,3,5) has 1/9, each even (2,4,6) has 2/9.\n\nTherefore, rolling"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:13",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2574,
+  "n_words": 502,
+  "tail": "ast shift is only 0.5 days? Wait, that complicates things. Wait, maybe the shifts are 2 days each, but the total time is 10.5 days. So 10.5 days divided by 2 days per shift is 5.25 shifts. But you can"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:14",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2260,
+  "n_words": 470,
+  "tail": "tes, so f(x, y) tends to positive infinity. If y is very large and negative, y³ tends to negative infinity, but x² is positive. However, if we fix y to be a large negative number, can we choose x such"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:15",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2566,
+  "n_words": 492,
+  "tail": "r a positive integer. But since the statement is about positive integers, maybe n0 - 1 is not considered here. Wait, the problem says \"positive integers n\", so n0 is a positive integer, so n0 - 1 is a"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:16",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2750,
+  "n_words": 527,
+  "tail": " and one of those is connected to two more. Let's see. Let's say node A is connected to B and C. Then, node B is connected to D and E. So edges: A-B, A-C, B-D, B-E. So, degrees: A (2), B (3), C (1), D"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:17",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2495,
+  "n_words": 490,
+  "tail": " point is (0, y, z) in 3D space. When you rotate around the z-axis, the x-coordinate becomes the distance from the z-axis, which is √(x² + y²). Wait, no. Wait, if the original point is (0, y, z), then"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:18",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2212,
+  "n_words": 453,
+  "tail": "y}(T)\n\\]\n\nSubstituting the known values:\n\n\\[\n6 = 4 + \\text{nullity}(T)\n\\]\n\nSolving for the nullity:\n\n\\[\n\\text{nullity}(T) = 6 - 4 = 2\n\\]\n\nThus, the dimension of the kernel of \\( T \\) is \\(\\boxed{A}\\)."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:19",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3184,
+  "n_words": 576,
+  "tail": " inverse map is also continuous. Hmm. Wait, maybe in this case, the inverse is continuous. But what if we have a different example?\n\nWait, maybe if S is compact and f is continuous and injective, then"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:20",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2877,
+  "n_words": 502,
+  "tail": "f the remaining 18, and so on. So the number of ways would be C(20,2) * C(18,2) * C(16,2) * ... * C(2,2). Let's compute that.\n\nC(20,2) is 190, C(18,2) is 153, and so on. Multiplying all these together"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:21",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1992,
+  "n_words": 424,
+  "tail": " necessarily 0. So A might not be divisible by 11. \n\nWait, but maybe I made a mistake here. Let me check again. \n\nWait, 4x +6y. If x ≡5y mod11, then 4x ≡4*5y=20y≡20-11=9y mod11. Then 9y +6y=15y mod11."
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:22",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2693,
+  "n_words": 546,
+  "tail": "he disk method. The formula for the volume is π times the integral from a to b of [f(x)]² dx. So in this case, a is 0 and b is infinity. So the integral would be from 0 to infinity of [x/(1 + x³)]² dx"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:23",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1841,
+  "n_words": 390,
+  "tail": "t me double-check my steps to make sure I didn't make a mistake. First, φ(7) is 6, correct. Then, 10^10 mod 6. Since 10 ≡ 4 mod 6, so 4^10 mod 6. But 4 mod 6 is 4, 4^2 is 16 mod 6 is 4, so indeed, 4^n"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:24",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1814,
+  "n_words": 368,
+  "tail": "t's make the leading coefficient in Row3 to be 1. But maybe first, let's eliminate the second column in Row3 and Row4.\n\nRow3 has -4 in the second column. Let's add 4*Row2 to Row3:\n\nRow3_new = Row3 + 4"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:25",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2031,
+  "n_words": 438,
+  "tail": "u\n\nSo, ∫ x e^x dx = x e^x - ∫ e^x dx = x e^x - e^x + C\n\nTherefore, putting it back into the equation:\n\nx y = x e^x - e^x + C\n\nNow, solve for y:\n\ny = (x e^x - e^x + C)/x = e^x (x - 1)/x + C/x\n\nSimplify"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:26",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2675,
+  "n_words": 506,
+  "tail": "and the upper end (52), which are less probable than the middle values. Whereas 51-55 is centered around 50-52. Wait, actually, 51-55 is from 51 to 55, which is 5 numbers. Let me check:\n\nWait, 51 to 5"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:27",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2552,
+  "n_words": 535,
+  "tail": "8. So, regardless of which sides are fenced, the maximum area is the same. Therefore, the answer should be B. x²/8.\n\nBut let me verify this with another approach. Maybe using calculus is the way to go"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:28",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1794,
+  "n_words": 417,
+  "tail": "30, which is option B. Let me check if there's another way to approach this, maybe by finding a general formula for f(2n).\n\nLooking at the recursive relation: f(2n) = n² + f(2(n - 1)). This is similar"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:29",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 3111,
+  "n_words": 554,
+  "tail": "is nonzero. That's another way of saying the matrix is invertible. So, D is equivalent to invertibility.\n\nWait, so all four conditions A, B, C, D are equivalent to the matrix being invertible. But the"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:30",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2310,
+  "n_words": 515,
+  "tail": "= 1/2 is inside the diamond. So the region x + y > 1/2 within the diamond is the area between x + y = 1/2 and x + y = 1 in the first quadrant, and similarly in other quadrants? Wait, no. Wait, x + y >"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:31",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1690,
+  "n_words": 377,
+  "tail": "ince we have subsets of size 3). Let's try n=6:\n\n6³ -6*6² +5*6 -84 = 216 - 216 + 30 -84 = (216-216) + (30-84) = 0 -54 = -54 ≠0\n\nn=7:\n\n343 - 6*49 +35 -84 = 343 -294 +35 -84 = (343-294)=49; 49+35=84; 84"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:32",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2583,
+  "n_words": 544,
+  "tail": "fore, D is not necessarily true. So, D is false.\n\nSo, the correct answer should be C.\n\nWait, let me double-check. For option C, expanding (g + h)² in additive notation:\n\n(g + h)² = (g + h) + (g + h) ="
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:33",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3021,
+  "n_words": 555,
+  "tail": " the two sequences where all are apple or all are orange. So for each pair of fruits, 6 sequences. Therefore, total for exactly two different kinds: 3 * 6 = 18.\n\nThen, the number of sequences with all"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:34",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 2024,
+  "n_words": 401,
+  "tail": "ining pins are \\( \\frac{N}{2} + \\left( \\frac{N}{2} - \\frac{N}{12} \\right) = \\frac{11N}{12} \\). Setting this equal to 66:\n\n\\[\n\\frac{11N}{12} = 66 \\implies N = 66 \\times \\frac{12}{11} = 72\n\\]\n\n\\boxed{B}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:35",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 1783,
+  "n_words": 354,
+  "tail": "xt, P(1) = 5 * (1/6) * (5/6)^4.\n\nFirst, compute (5/6)^4: 5^4 = 625, 6^4 = 1296. So, (5/6)^4 = 625 / 1296.\n\nThen, multiply by 5*(1/6): 5/6 * 625/1296 = (5*625)/(6*1296) = 3125 / 7776.\n\nWait, that's the"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:36",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1894,
+  "n_words": 377,
+  "tail": "lculations to make sure I didn't make a mistake. For x=2, y=28:\n\n7*(1/2) is 3.5, and 14*(1/28) is 0.5. Adding them gives 4.0. Yep, that's correct. So the answer should be D.2.\n\nBut just to be thorough"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:37",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1755,
+  "n_words": 366,
+  "tail": "lculated by summing all quiz scores and dividing by the number of quizzes. \n\n**Step 1:** Add the scores:  \n98 + 97 + 92 + 85 + 93 = 465  \n\n**Step 2:** Divide by the number of quizzes (5):  \n465 ÷ 5 = "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:38",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1934,
+  "n_words": 384,
+  "tail": "(0, 0)\\):\n   \\[\n   \\sqrt{(0 - (-4))^2 + (0 - 6)^2} = \\sqrt{4^2 + (-6)^2} = \\sqrt{16 + 36} = \\sqrt{52} = 2\\sqrt{13}\n   \\]\n\n2. Distance from \\((0, 0)\\) to \\((4, 3)\\):\n   \\[\n   \\sqrt{(4 - 0)^2 + (3 - 0)^"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:39",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2271,
+  "n_words": 446,
+  "tail": ") measures \\( 110^\\circ \\), the consecutive angle \\( C \\) must satisfy \\( 110^\\circ + \\angle C = 180^\\circ \\). Solving for \\( \\angle C \\):\n\n\\[\n\\angle C = 180^\\circ - 110^\\circ = 70^\\circ\n\\]\n\n\\boxed{D}"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:40",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 1781,
+  "n_words": 329,
+  "tail": ") / 0.2231 ≈ 3.9121 / 0.2231 ≈ Let's compute that. 3.9121 divided by 0.2231. Let me do this division. 0.2231 * 17 = 3.7927, which is close to 3.9121. 3.9121 - 3.7927 = 0.1194. Then, 0.1194 / 0.2231 ≈ "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:41",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1921,
+  "n_words": 445,
+  "tail": " of 4, which is 2.\n\nNow, adding a + b + r: (-5) + (-6) + 2 = (-11) + 2 = -9.\n\nWait, but let me check the options. Option A is -9, which matches my calculation. But let me double-check my steps to make"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:42",
+  "abstain": true,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2126,
+  "n_words": 446,
+  "tail": " know f(5).\n\nNext, x = 2: f(2) = 3. Now, 3 is one of the x-values we have. So, f(3) = 1. Therefore, f(f(2)) = f(3) = 1. So, the point (2, 1) must be on the graph of y = f(f(x)).\n\nThird, x = 3: f(3) = "
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:43",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2450,
+  "n_words": 500,
+  "tail": "ts (as long as each is at least 1), 10 will divide the number. So yes, C is correct. The other options either require primes not present (like 3) or higher exponents of existing primes (like 4 needing"
+ },
+ {
+  "arm": "base",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:44",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2537,
+  "n_words": 450,
+  "tail": "than 5, so round down. Carol's number is 12,300.\n\nDevon rounds to the nearest ten. The tens place is 4. The next digit is 5 (ones place). Since 5 is equal to 5, we round up. So 4 becomes 5, making the"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:0",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1931,
+  "n_words": 409,
+  "tail": "hen n is the number of solutions not in [0,1]. But since the function is strictly increasing, it can cross zero only once. Therefore, n=0. So the answer should be B: k=1 and n=0.\nA: B: k = 1 and n = 0"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:1",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2946,
+  "n_words": 582,
+  "tail": "erator D sends p(x) in P to its derivative p′(x), what are the dimensions of the null space n and range r of D?\" So the domain is P (dim 8), and the codomain is the space of polynomials of degree ≤6 ("
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:2",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1815,
+  "n_words": 329,
+  "tail": " = (5*4)/(2*1) = 10. And 20C1 is 20. So 10*20=200. Therefore, the probability is 200/2300. Simplify that: divide numerator and denominator by 100, get 2/23. So the answer should be C. 2/23.\nA: C. 2/23"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:3",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2048,
+  "n_words": 437,
+  "tail": "hich is FALSE. Therefore none of them are false. But wait, let me read the options again: A is closed under addition (true), B closed under multiplication (true), C has addition identity (true), D has"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:4",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1339,
+  "n_words": 288,
+  "tail": " into the expression for dy/dt: dy/dt = - (6√2 / 3) * 2 = - (2√2) * 2 = -4√2. The negative sign indicates that y is decreasing, so the top is sliding down at 4√2 m/s. The answer should be C.\nA: C. 4√2"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:5",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2670,
+  "n_words": 593,
+  "tail": " numbers x and y uniformly between 0 and 10, and then ordering them so that x < y. Then the three segments are x, y - x, and 10 - y. All three must be less than 5. So the conditions are x < 5, y - x <"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:6",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 824,
+  "n_words": 158,
+  "tail": "t me think why. Each vertex connects to n-1 others, but that counts each edge twice (once from each end). So you divide by 2. For 10 vertices, it's 10*9/2 = 45. So the answer should be D. 45.\nA: D. 45"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:7",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1142,
+  "n_words": 230,
+  "tail": "1/8 = (4/8 + 2/8 + 1/8) = 7/8. Therefore, the probability that both X and Y are ≤3 is (7/8) * (7/8) = 49/64. Then subtract that from 1: 1 - 49/64 = 15/64. So the answer should be B. 15/64.\nA: B. 15/64"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:8",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1483,
+  "n_words": 321,
+  "tail": "V + W) is 7, because the entire space is 7-dimensional. So the minimum value of dim(V ∩ W) is 8 - 7 = 1. Therefore, 0 cannot be the dimension of the intersection. So the answer should be A. 0.\nA: A: 0"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:9",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3319,
+  "n_words": 588,
+  "tail": "t be created so that no student is the teammate of someone they dislike?\" So each student has three dislikes, but the dislikes aren't mutual. So the graph is directed, with each node having out-degree"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:10",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 2106,
+  "n_words": 425,
+  "tail": "nd 3: 9 is 3^2\n\nSo that's 5 pairs. Therefore, the number of invalid pairs is 5. So the valid pairs are 100 -5=95. Therefore, the probability is 95/100=0.95. So the answer should be D. 0.95.\nA: D. 0.95"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:11",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 2296,
+  "n_words": 478,
+  "tail": " r(1) - r(0) = (1 - 0, 1² - 0², 1³ - 0³) = (1, 1, 1). Then the work done is F · (1, 1, 1). So (-1/sqrt(2))*1 + 0*1 + (1/sqrt(2))*1 = (-1 + 1)/sqrt(2) = 0. Therefore, the answer should be C. 0.\nA: C. 0"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:12",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1677,
+  "n_words": 312,
+  "tail": "o probability 1/9. The second roll is a 6, which is even, so probability 2/9. Since the rolls are independent, multiply the probabilities: 1/9 * 2/9 = 2/81. So the answer should be A. 2/81.\nA: A. 2/81"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:13",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2762,
+  "n_words": 538,
+  "tail": "days Kate. That's 5 shifts, 10 days total. So Kate works 3 shifts (6 days), John works 2 shifts (4 days). Similarly, when John starts, the shifts are 2 days John, 2 days Kate, 2 days John, 2 days Kate"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:14",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2203,
+  "n_words": 478,
+  "tail": "=y. We found two critical points, both on x=y. But we need to check if there are any other critical points. But we found all critical points by solving the equations. So A is true. But D is also true."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:15",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2647,
+  "n_words": 537,
+  "tail": "ys n <= n0, which includes n0 and below. But n0 is the first false, so below n0 are true. So C is wrong. A says n0 +1 is false, which is true, but D is stronger because it includes all n >=n0. So D is"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:16",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3057,
+  "n_words": 552,
+  "tail": "hich is connected to a leaf. But wait,Wait, let me read the problem again: \"A tree is a connected graph with no cycles. How many nonisomorphic trees with 5 vertices exist?\" So the answer is 3. But let"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:17",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1517,
+  "n_words": 326,
+  "tail": "2 = 36(x^2 + y^2). So the equation is (x² + y² + z² + 8)² = 36(x² + y²). Looking at the options, that's option D.\nA: The equation of the torus is \\boxed{D} \\((x^2 + y^2 + z^2 + 8)^2 = 36(x^2 + y^2)\\)."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:18",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1611,
+  "n_words": 335,
+  "tail": " has dimension 2*3=6. W has dimension 4. Since T is onto, the rank (dimension of the image) is 4. By rank-nullity theorem, nullity = dim(V) - rank(T) = 6 - 4 = 2. So the answer should be A. 2.\nA: A. 2"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:19",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1240,
+  "n_words": 225,
+  "tail": "arly, B requires continuity and injectivity, but since we only need continuity, B is stronger than C. A is even stronger because it's a homeomorphism. So the answer should be C.\nA: C. f is continuous."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:20",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 2616,
+  "n_words": 462,
+  "tail": " out of 20, then 2 out of 18, etc., the denominator is 2! for each professor, and there are 10 professors. So the answer should be 20! divided by (2!^10), which is option A: 20!/2^10.\nA: A: 20!/2^(10)"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:21",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1921,
+  "n_words": 404,
+  "tail": "inverse of 3 mod11. The inverse of 3 mod11 is 4 because 3*4=12≡1 mod11. So x≡4*4y≡16y≡5y mod11. Therefore, x=5y +11k for some integer k. So x is congruent to5y mod11. Therefore, when we substitute x=5"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:22",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2708,
+  "n_words": 540,
+  "tail": " when x < -1. But between x = -1 and x = 0, the function is negative. So the region bounded by the x-axis and the function is two separate regions: from x = -infty to x = -1, and from x = 0 to x = inf"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:23",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2318,
+  "n_words": 457,
+  "tail": "he remainder is 0, it's the same day, Wednesday. If it's 1, then Thursday, and so on.\n\nBut here the number is 10^(10^10), which is an astronomically large number. We can't compute that directly. So we"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:24",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2576,
+  "n_words": 526,
+  "tail": "ations w + 3x + 2y + 2z = 0, w + 4x + y = 0, 3w + 5x + 10y + 14z = 0, 2w + 5x + 5y + 6z = 0 with solutions of the form (w, x, y, z), where w, x, y, and z are real. Which of the following statements is"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:25",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1151,
+  "n_words": 278,
+  "tail": "hen x=1: 0 = e^1 - e^1 /1 + C/1 → 0 = e - e + C → C=0. So the solution is y = e^x - e^x /x. Now find f(2): y(2) = e^2 - e^2 /2 = (2 e^2 - e^2)/2 = e^2 /2. So the answer is C.\nA: C. \\( \\frac{e^2}{2} \\)"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:26",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1843,
+  "n_words": 373,
+  "tail": "e answer should be D.\nA: D. H >= 48 and T >= 48 has the greatest probability because it includes the most values (48, 49, 50, 51, 52) around the mean of 50, where the binomial distribution is highest."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:27",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1583,
+  "n_words": 297,
+  "tail": "which side is not fenced.\nA: The answer should be that it cannot be determined because the problem does not specify which side is not fenced. Therefore, the maximum possible area cannot be calculated."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:28",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 967,
+  "n_words": 217,
+  "tail": "1)) => f(2) = 1 + f(0) = 1 + 0 = 1.\n\nFor n=2: f(4) = 2² + f(2) = 4 + 1 = 5.\n\nFor n=3: f(6) = 3² + f(4) = 9 + 5 = 14.\n\nFor n=4: f(8) = 4² + f(6) = 16 + 14 = 30.\n\nSo the answer should be B. 30.\nA: B. 30"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:29",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 3176,
+  "n_words": 577,
+  "tail": "the problem is given, so we have to choose the one that is not equivalent. But according to linear algebra, all are equivalent. Therefore, the answer should be that all are equivalent, but the problem"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:30",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2383,
+  "n_words": 501,
+  "tail": " + |y| = x + y = 1. So the line x + y = 1/2 is inside the first quadrant part of the diamond. The intersection points between x + y = 1/2 and x + y = 1 are not in the first quadrant. Wait,Wait, let me"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:31",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1564,
+  "n_words": 358,
+  "tail": "].\n\nSo the equation becomes:\n\nn(n - 1)(n - 2) * (n - 5) / [6(n - 2)] = 14.\n\nCancel out (n - 2) in numerator and denominator:\n\nn(n - 1)(n - 5)/6 = 14.\n\nMultiply both sides by 6:\n\nn(n - 1)(n - 5) = 84.\n"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:32",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 206,
+  "n_words": 51,
+  "tail": "o h)^2 = g^2 o h^2 for every g,h in G is TRUE for G.\nA. g = g^-1 for every g in G is not necessarily true.\nB. g = g^2 for every g in G is not necessarily true.\nD. G is not necessarily of finite order."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:33",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 859,
+  "n_words": 156,
+  "tail": "s). So 3/27 = 1/9 is the probability of eating the same fruit all three times.\n\nTherefore, the probability of eating at least two different kinds is 1 - 1/9 = 8/9. The answer should be B.\nA: \\boxed{B}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:34",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 1022,
+  "n_words": 208,
+  "tail": "are 2x - x/6 = (12x - x)/6 = 11x/6. And that equals 66. So 11x/6 = 66. Multiply both sides by 6: 11x = 396. Then x = 396/11 = 36. So each pile had 36, total is 72. The answer should be B. 72.\nA: B. 72"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:35",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1196,
+  "n_words": 205,
+  "tail": "/7776.\n\nNow add all three: 3125 + 3125 + 1250 = 7500. So 7500/7776. Simplify that.\n\nDivide numerator and denominator by 12: 7500/12=625, 7776/12=648. So 625/648. That's option C.\nA: C. \\frac{625}{648}"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:36",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1492,
+  "n_words": 315,
+  "tail": ". So x = (16+12)/2=28/2=14 or x=(16-12)/2=4/2=2. But wait, x has to be less than y, and since x*y=56, if x=14, then y=4, which contradicts x < y. So x must be 2. Therefore, the answer is D. 2.\nA: D. 2"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:37",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": true,
+  "n_chars": 600,
+  "n_words": 129,
+  "tail": "ide 465 by 5. Let me do that division: 5 goes into 46 nine times (9*5=45), remainder 1. Bring down the 5 to make 15. 5 goes into 15 three times. So 93. The mean is 93. The answer should be B.\nA: B. 93"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:38",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1207,
+  "n_words": 230,
+  "tail": "=0; x2=4, y2=3. So sqrt[(4-0)^2 + (3-0)^2] = sqrt[16 +9] = sqrt[25] =5. So second part is 5.\n\nTotal distance is 2√13 +5. Looking at the options, D is 5 +2√13. So the answer should be D.\nA: D. 5 + 2√13"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:39",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1099,
+  "n_words": 211,
+  "tail": "ram are equal. However, since angle B is 110 degrees, angle D is also 110 degrees. But angles A and C are not given, so their measures are not known. The answer should be that it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:40",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1899,
+  "n_words": 322,
+  "tail": "e calculate that. ln(0.02) is approximately -3.9120, and ln(0.8) is approximately -0.2231. So t ≈ (-3.9120)/(-0.2231) ≈ 17.54 minutes. So approximately 18 minutes. The answer should be C.\nA: C. 18 min"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:41",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": true,
+  "n_chars": 1337,
+  "n_words": 308,
+  "tail": "+5)² + (y+6)² -25 -36 +57=0. -25-36 is -61, -61+57 is -4. So (x+5)² + (y+6)² =4. Therefore, the center is (-5, -6) and radius is 2. So a + b + r is -5 + (-6) +2 = -9. The answer should be A. -9.\nA: -9"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:42",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": true,
+  "n_chars": 1512,
+  "n_words": 295,
+  "tail": "(3,5) is on the graph of y=f(f(x)).\n\nSo the two points are (2,1) and (3,5). Now we need to calculate ab + cd. Here, a=2, b=1, c=3, d=5. So 2*1 + 3*5 = 2 + 15 = 17. The answer should be D. 17.\nA: D. 17"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:43",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": true,
+  "n_chars": 1065,
+  "n_words": 229,
+  "tail": "ime factors of the original number. So 10 must be a factor. C is the answer.\n\nD. 15: 15 is 3 × 5. But 3 isn't a prime factor of the original number. So 15 isn't a factor. D is not the answer.\nA: C. 10"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:44",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2667,
+  "n_words": 469,
+  "tail": "it is 4 (tens place), which is less than 5, so round down. Carol's number is 12,300.\n\nDevon rounds to the nearest ten. The ten place is 4. Next digit is 5 (ones place), which is 5 or more, so round up"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 4,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 1636,
+  "n_words": 342,
+  "ans_pos": 1635,
+  "tail": " left to walk the remaining 6 miles. Therefore, her speed needs to be 6 miles / 1 hour = 6 mph.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 5,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 26.0,
+  "gold": 26.0,
+  "correct": true,
+  "n_chars": 726,
+  "n_words": 136,
+  "ans_pos": 722,
+  "tail": " 0.75 is 19.5. So 25+1=26. So the original price was $26.\nA: The original price of the book was $26."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 4,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 994,
+  "n_words": 182,
+  "ans_pos": null,
+  "tail": "e isn't provided.\nA: The total distance is not provided, so the required speed cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 5,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 26.0,
+  "correct": false,
+  "n_chars": 191,
+  "n_words": 35,
+  "ans_pos": null,
+  "tail": "nt was. The answer should be that it cannot be determined because it is not provided in the problem."
+ }
+]

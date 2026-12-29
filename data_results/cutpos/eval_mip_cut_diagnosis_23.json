@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 23,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 3.0,
+  "gold": 3.0,
+  "correct": true,
+  "n_chars": 100,
+  "n_words": 24,
+  "ans_pos": 76,
+  "tail": "\nA: Harry slept 9 hours. James slept 2/3 * 9 = 6 hours. Harry slept 9 - 6 = 3 more hours than James."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 23,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 3.0,
+  "correct": false,
+  "n_chars": 100,
+  "n_words": 20,
+  "ans_pos": null,
+  "tail": "I don't know how many hours James slept, so I don't know how many more hours Harry slept than James."
+ }
+]

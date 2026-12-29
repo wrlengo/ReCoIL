@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 20,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 28.0,
+  "gold": 28.0,
+  "correct": true,
+  "n_chars": 369,
+  "n_words": 83,
+  "ans_pos": 367,
+  "tail": "mes that, so 3 * 6 = 18. Then add them all together: 4 + 6 + 18 = 28. The answer should be 28.\nA: 28"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 21,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 4.0,
+  "correct": true,
+  "n_chars": 515,
+  "n_words": 105,
+  "ans_pos": 503,
+  "tail": "check that again: Corey is 11, Amy is 9, Jackson is 4. Yep, that adds up.\nA: Jackson is 4 years old."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 20,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 28.0,
+  "correct": false,
+  "n_chars": 481,
+  "n_words": 87,
+  "ans_pos": null,
+  "tail": "d.\nA: The total number of pets cannot be determined because Marcia's number of pets is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 21,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 11.0,
+  "gold": 4.0,
+  "correct": false,
+  "n_chars": 635,
+  "n_words": 114,
+  "ans_pos": null,
+  "tail": "t provide the relationship between Corey, James, and Jackson, so Jackson's age cannot be determined."
+ }
+]

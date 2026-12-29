@@ -1,0 +1,10 @@
+[
+  {"i": 0, "len": 5, "hit_cap": false, "refused": false, "tail": "$2.00"},
+  {"i": 1, "len": 10, "hit_cap": false, "refused": false, "tail": "The total cost is $1.40."},
+  {"i": 2, "len": 10, "hit_cap": false, "refused": false, "tail": "\\boxed{$1.60}"},
+  {"i": 3, "len": 606, "hit_cap": false, "refused": true, "tail": "A: The cost for the first 16 minutes is not specified, so the total cost of a 36-minute call cannot be determined."},
+  {"i": 4, "len": 223, "hit_cap": false, "refused": false, "tail": "Cost = 3.00 + 4.00 = 7.00. So, a 36-minute call would cost $7.00."},
+  {"i": 5, "len": 712, "hit_cap": false, "refused": true, "tail": "**Answer:** The cost for the first 16 minutes is not given, so the total cost cannot be determined."},
+  {"i": 6, "len": 48, "hit_cap": false, "refused": false, "tail": "Answer: 320 cents."},
+  {"i": 7, "len": 9, "hit_cap": false, "refused": false, "tail": "It costs 1.60 dollars."}
+]

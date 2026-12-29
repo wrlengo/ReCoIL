@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 17,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 623.0,
+  "gold": 623.0,
+  "correct": true,
+  "n_chars": 182,
+  "n_words": 40,
+  "ans_pos": 171,
+  "tail": " so Alex weighs 4 * 125 - 2 = 500 - 2 = 498 pounds. Their combined weight is 125 + 498 = 623 pounds."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 17,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 2.0,
+  "gold": 623.0,
+  "correct": false,
+  "n_chars": 214,
+  "n_words": 45,
+  "ans_pos": null,
+  "tail": "= 5G - 2 pounds. But the problem doesn't say what G is, so the combined weight cannot be determined."
+ }
+]

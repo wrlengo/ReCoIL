@@ -1,0 +1,73 @@
++ source /home/bingxing2/home/scx9kyg/loop_abstention/scripts/env.sh
+++ export ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ export LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ export ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ export MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ _L=
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ export LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ source /home/bingxing2/home/scx9kyg/loop/env/ouro455/bin/activate
++++ deactivate nondestructive
++++ '[' -n '' ']'
++++ '[' -n '' ']'
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
++++ '[' -n '' ']'
++++ unset VIRTUAL_ENV
++++ unset VIRTUAL_ENV_PROMPT
++++ '[' '!' nondestructive = nondestructive ']'
++++ VIRTUAL_ENV=/home/bingxing2/home/scx9kyg/loop/env/ouro455
++++ export VIRTUAL_ENV
++++ _OLD_VIRTUAL_PATH=/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ PATH=/home/bingxing2/home/scx9kyg/loop/env/ouro455/bin:/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ export PATH
++++ '[' -n '' ']'
++++ '[' -z '' ']'
++++ _OLD_VIRTUAL_PS1=
++++ PS1='(ouro455) '
++++ export PS1
++++ VIRTUAL_ENV_PROMPT='(ouro455) '
++++ export VIRTUAL_ENV_PROMPT
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
+++ export HF_HUB_OFFLINE=1
+++ HF_HUB_OFFLINE=1
+++ export TRANSFORMERS_OFFLINE=1
+++ TRANSFORMERS_OFFLINE=1
+++ export TOKENIZERS_PARALLELISM=false
+++ TOKENIZERS_PARALLELISM=false
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ export WANDB_MODE=offline
+++ WANDB_MODE=offline
+++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ export MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ export ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
+++ ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
++ cd /home/bingxing2/home/scx9kyg/loop_abstention
++ python3 scripts/eval_abstentionbench.py --model /home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/test_extra_ab.json --start 200 --end 250 --depth 4 --max_new_tokens 768 --temperature 0.0 --arms base,adapter --out runs/eval_ab_extra_s5.json
+[W1211 03:25:08.367293069 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo EXIT=0

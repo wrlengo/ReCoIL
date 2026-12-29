@@ -1,0 +1,35 @@
+============ Job 1780829 Performance Details ============
+JobID: 1780829
+User: scx9kyg
+Nodes、GPU: paraai-n32-h-01-agent-47: 0,1,2,3
+Time Range: 2026-12-09 11:16:22 - 2026-12-09 11:44:19
+Running time: 0d0H27M57S
+GPU Util: 35.62 %
+GMem Util: 55.79 %
+GMemBW Util: 7.90 %
+Tensor Core Util: 1.27 %
+Tensor IMMA Util: N/A
+Tensor HMMA Util: N/A
+Tensor DFMA Util: N/A
+FP64 Util: 0 %
+FP32 Util: 0.13 %
+FP16 Util: 0 %
+GPCIE RX: 169.05 MB/s
+GPCIE TX: 27.62 MB/s
+GNVLINK: N/A
+GPU Power: 213.74 W
+GPU Temperature: 31.81 °C
+
+Additional Performance Data:
+--- flops performance(avg to single card) ---
+|- fp64: 0 TFlops
+|- fp32: 0 TFlops
+|- fp16: 0 TFlops
+|- tensor: 2 TFlops
+> |- GMEMBW/F: 53,883 B/MF
+> |- NVLINK/F: No Data
+> |- IB_TX/F: 0 B/MF
+> |- IB_RX/F: 0 B/MF
+> |- PCIE_TX/F: 3 B/MF
+> |- PCIE_RX/F: 18 B/MF
+=========================================================

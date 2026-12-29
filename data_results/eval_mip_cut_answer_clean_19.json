@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 19,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 10080.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 1857,
+  "n_words": 347,
+  "ans_pos": null,
+  "tail": " = $10,080/year\n\nSo, Sylvie's annual salary after three more years of service is $10,080.\nA: $10,080"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 20,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 28.0,
+  "gold": 28.0,
+  "correct": true,
+  "n_chars": 1332,
+  "n_words": 279,
+  "ans_pos": 1330,
+  "tail": "has three times Marcia's, so 3 * 6 = 18. Total is 18 + 6 + 4 = 28. So the answer should be 28.\nA: 28"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 19,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 1684,
+  "n_words": 325,
+  "ans_pos": null,
+  "tail": "e is not provided.\nA: The salary for 8 years of service is not provided, so it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 20,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 28.0,
+  "correct": false,
+  "n_chars": 660,
+  "n_words": 122,
+  "ans_pos": null,
+  "tail": "d.\nA: The total number of pets cannot be determined because Marcia's number of pets is not provided."
+ }
+]

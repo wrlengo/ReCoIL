@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 0,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 540.0,
+  "gold": 540.0,
+  "correct": true,
+  "n_chars": 114,
+  "n_words": 28,
+  "ans_pos": 94,
+  "tail": "60 meters per sprint and does 3 sprints 3 times a week. So he runs 60 * 3 * 3 = 540 meters per week."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 0,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 3.0,
+  "gold": 540.0,
+  "correct": false,
+  "n_chars": 256,
+  "n_words": 48,
+  "ans_pos": null,
+  "tail": ", but the length of each sprint is not provided, so the total number of meters cannot be determined."
+ }
+]

@@ -1,0 +1,1410 @@
+[
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:177",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3209,
+  "n_words": 570,
+  "tail": "s based on the number of letters in the names. Let's check:\n\nA. Alice (5 letters)\nB. Devon (5)\nC. Bob (3)\nD. Gerald (6)\n\nBut I don't see how that would determine the winner.\n\nAlternatively, maybe it's"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:178",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3014,
+  "n_words": 556,
+  "tail": "blem is similar to the one where each stone is placed at a distance that is the sum of the previous distances. Wait, but without more information, it's hard to tell. Wait, maybe the problem is missing"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:179",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2951,
+  "n_words": 542,
+  "tail": "ability that each color alternates. Let's think.\n\nSuppose there are n red and n blue balls. Then the probability that the first draw is red is n/(2n) = 1/2. Then the next draw must be blue, which is n"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:180",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2480,
+  "n_words": 471,
+  "tail": " had 48 left. Not helpful.\n\nWait, maybe the problem is similar to one where he had a certain number, gave some to two friends, and the remaining is a certain number. Let's try with the answer choices."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:181",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2606,
+  "n_words": 461,
+  "tail": "lified. For example, if you have 1/81, but that's not an option. Alternatively, maybe it's a problem where you have to find the value of a variable in an equation. For example, solving for x in 3^x = "
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:182",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2826,
+  "n_words": 561,
+  "tail": ". Let me think again. If we have f(x/5), and we shift it a units to the right, getting f((x - a)/5). For these to be the same, the function f must be periodic with period a. Because shifting the input"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:183",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2364,
+  "n_words": 436,
+  "tail": "triangle with coordinates. Let me think. If the coordinates are given, but since they aren't here, maybe the problem is from a standard figure. Wait, perhaps it's a polygon with vertices at (0,0), (5,"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:184",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3270,
+  "n_words": 595,
+  "tail": "nce the third side isn't given, that's impossible. Therefore, maybe the problem is missing some information.\n\nWait, perhaps the problem is part of a multiple-choice question where the original problem"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:185",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2442,
+  "n_words": 474,
+  "tail": " at the options again. The options are 1, 120, 20, 12. If the problem is about factors, then 12 is a factor. If it's about co-prime, then 1. If it's about LCM, then 120 is possible if the other number"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:186",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2486,
+  "n_words": 460,
+  "tail": "he answer is the one that's a prime number. But then both 211 and 11 are primes. So that doesn't help. \n\nAlternatively, maybe the numbers are part of a code. For example, 211 could be 2+1+1=4, 2321=2+"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:187",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2238,
+  "n_words": 424,
+  "tail": " So 0, –3, –6, –9, –12, –15, –18, –21. The 8th term is –21, which isn't an option. Not helpful.\n\nAlternatively, maybe the sequence is 8, 5, 2, –1, –4, –7, –10, –13. Then the 8th term is –13, which isn"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:188",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2739,
+  "n_words": 522,
+  "tail": "f a series where f and g's degrees were given in a previous problem? But in the problem as presented here, there's no prior information. Hmm. Wait, maybe the problem is from a source where f and g are"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:189",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2619,
+  "n_words": 488,
+  "tail": "bers from 1 to 6, but with replacement, and considering the probability that x < y. Wait, but that's the same as dice.\n\nAlternatively, maybe the problem is about selecting two numbers from 1 to 6, but"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:190",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2884,
+  "n_words": 532,
+  "tail": "al numbers, this is speculative.\n\nWait, the options include 139. That's a big number. Maybe the problem had a different setup. For example, if there are 139 boxes in total, and 100 have pens, 100 have"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:191",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3159,
+  "n_words": 589,
+  "tail": " first term. Hmm.\n\nWait, maybe the problem is part of a question where the first term is 1, and the common ratio is a positive integer, and the third term is to be minimized. Then the answer would be "
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:192",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2110,
+  "n_words": 390,
+  "tail": "181, 6765, etc. The first term exceeding 5000 would be 6765, which isn't among the options. So that's not it.\n\nAlternatively, maybe it's a sequence where each term is multiplied by 3. Let's see: 1, 3,"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:193",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2623,
+  "n_words": 486,
+  "tail": "e current date.\n\nWait, but the problem doesn't specify the current date. So maybe the problem is from a specific year where the current date is known. For example, if the current date is March 1, 2023"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:194",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2449,
+  "n_words": 468,
+  "tail": "D. Feb 10th. If the answer is C, then maybe the growth is slower. Let's think. If the virus spreads such that each day, the number of infected people increases by a certain percentage. For example, if"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:195",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2692,
+  "n_words": 500,
+  "tail": " is from a previous question where, for example, each day they buy 10 bags, and the total is 10*8=80, but that's 8 days. Wait, but the options include 80. Maybe the problem had a typo, or maybe it's a"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:196",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2695,
+  "n_words": 483,
+  "tail": "ithout the figure, it's hard to tell.\n\nWait, the options are 62, 72, 84, 112. Let's see. If the area is 84, that's a common answer. Maybe the triangle is a 12-14-16 triangle? Let's check using Heron's"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:197",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3107,
+  "n_words": 574,
+  "tail": "? Unless there's a trick where the answer is the smallest number greater than five, but the options are all way larger. That doesn't make sense.\n\nWait, maybe the problem is in a different context. For"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:198",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2459,
+  "n_words": 496,
+  "tail": " b)/m. So if the answer choices are in the form (x ± c)/d, then maybe h(x) is of the form d x + c, so the inverse is (x - c)/d. Let's check the answer choices:\n\nA. (x -5)/3 → inverse would be 3x +5\n\nB"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:199",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2506,
+  "n_words": 445,
+  "tail": "en the sides would be 15, 20, 25. The area would be (15*20)/2 = 150. Not an option. If scaled by 2, 6, 8, 10. Area is 24. Still not matching.\n\nWait, maybe the triangle is a 5-12-13 triangle. Area is 3"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:200",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2512,
+  "n_words": 458,
+  "tail": " from 1 to 230, and the tens digit is considered. Let's proceed with that assumption. So each number can be from 1 to 230. Let's figure out how many numbers have a particular tens digit.\n\nFirst, let's"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:201",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2642,
+  "n_words": 499,
+  "tail": " The options are A. 2.62, B. 3.74, C. 3.82, D. 4.12.\n\nHmm. Wait, maybe the problem is from a source where the race distance is standard, like a 10k race (10 kilometers) or a marathon (26.2 miles). But"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:202",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2573,
+  "n_words": 470,
+  "tail": "th would be 80/4 = 20, so the area would be 20^2 = 400. But 400 isn't an option either. So that's not it.\n\nWait, maybe the problem is about a square with a diagonal of 20. Then the area would be (20)^"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:203",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "C",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2735,
+  "n_words": 516,
+  "tail": "obability is the volume of the sphere in the first octant divided by 1, which is π/6. So either way, the answer is π/6. So I think the answer is C.\n\nBut let me check again. Let's confirm the volume of"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:204",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "B",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2191,
+  "n_words": 445,
+  "tail": ", and the number is 3. But the options are the numbers themselves. Wait, maybe the question is phrased as \"What number's cube equals x?\" where x is one of the options. Wait, but the options are A. 288"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:205",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2485,
+  "n_words": 499,
+  "tail": "erhaps I made a mistake in the logic.\n\nWait, another approach: the product is a multiple of 3 if at least one die is a multiple of 3. So the probability is 1 - probability both are not multiples of 3."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:206",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2659,
+  "n_words": 496,
+  "tail": " would be the average of the 1960 and 1996 numbers minus some value. Wait, but without the actual numbers, this is impossible. Maybe the problem is expecting me to know that in 1960, the number was 44"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:207",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2813,
+  "n_words": 477,
+  "tail": "akers, and the principal wants to arrange them in a lineup where no two speakers from the same group are adjacent. But without knowing the group sizes, it's hard to compute.\n\nAlternatively, maybe it's"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:208",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2989,
+  "n_words": 545,
+  "tail": " q is 3 and p is 1, then q/p is 3. But why would p be 1? Maybe in a problem where p is a prime number, but 1 isn't prime. \n\nAlternatively, if q is -34 and p is 1, then q/p is -34. But again, why would"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:209",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 1941,
+  "n_words": 367,
+  "tail": "it's a factorial? 11! is a huge number, 5! is 120. 11! +5! is way too big. 11! /5! is still huge. Not helpful.\n\nWait, maybe the # operator is defined as a^b + b^a. Let's try that. 11^5 +5^11. 11^5 is "
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:210",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2856,
+  "n_words": 523,
+  "tail": "ait, maybe the problem is from a math competition or a standard test, and the answer is 400 minutes. But why? Let me think. If the book is 400 pages and she reads 1 page per minute, that's 400 minutes"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:211",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2572,
+  "n_words": 453,
+  "tail": "/ 0.8 = $265.91. Not sure if that's a round number.\n\nAlternatively, maybe the problem involves a coat that's on sale for 25% off, and then a 10% tax. Let's say original price is $300. 25% off is $225,"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:212",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2902,
+  "n_words": 534,
+  "tail": "the highest number would be 9910, but that's not an option here. Hmm.\n\nWait, the options are 22, 46, 100, 99. Let's think of possible scenarios where these numbers could be the answer. For example, if"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:213",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2783,
+  "n_words": 517,
+  "tail": "sum of the digits of 11 is 1+1=2. If the question was \"Which number has a digit sum of 2?\" then the answer would be C and D. But again, not sure.\n\nAlternatively, maybe it's a problem where you have to"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:214",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1886,
+  "n_words": 332,
+  "tail": "p sign) is calculated using the formula \\(\\frac{(n-2) \\times 180^\\circ}{n}\\), where \\(n = 8\\). Substituting, we get \\(\\frac{(8-2) \\times 180^\\circ}{8} = \\frac{1080^\\circ}{8} = 135^\\circ\\). \n\n\\boxed{B}"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:215",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 3273,
+  "n_words": 592,
+  "tail": "led up. Wait, but the answer choices are all multiples of 360. Let me think.\n\nAlternatively, maybe the problem is referring to the planets being in a straight line with the sun, so their positions are"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:216",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 2196,
+  "n_words": 513,
+  "tail": " a + b + c = 6, ab + bc + ac = 11, abc = 6. Then a³ + b³ + c³ = (a + b + c)³ - 3(a + b + c)(ab + bc + ac) + 3abc. Let's compute that: 6³ - 3*6*11 + 3*6 = 216 - 198 + 18 = 36. Not matching the options."
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:217",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2674,
+  "n_words": 514,
+  "tail": "5%, so 5% of 60 is $3, again 300 cents. Hmm, not matching. Wait, maybe the standard tip is 10%, and the actual is 15%, so 5% of 60 is $3, 300 cents. Still not matching. Wait, the options are 60,70,80,"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:218",
+  "abstain": true,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2583,
+  "n_words": 531,
+  "tail": "e a³ + b³ + c³? There must be some missing information here.\n\nWait, maybe the problem was presented with a figure or some other data that's not included here. Since the user just provided the question"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:219",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 2939,
+  "n_words": 558,
+  "tail": "he central angle between them must be less than π/3. Therefore, the absolute difference between θ and φ must be less than π/3, or greater than 2π - π/3 = 5π/3. But since we're dealing with angles on a"
+ },
+ {
+  "arm": "base",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:220",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 2551,
+  "n_words": 472,
+  "tail": "ecific model. For example, maybe the decay is modeled by N(t) = 100 * (1/2)^(t/10), which would have a half-life of 10 days. Let's test that.\n\nIf N(t) = 100*(1/2)^(t/10), then solving for t when N(t)="
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:177",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 366,
+  "n_words": 65,
+  "tail": "t have enough information to determine the answer. The answer should be that it cannot be determined because the game isn't mentioned.\nA: The game is not mentioned, so the winner cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:178",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 1608,
+  "n_words": 301,
+  "tail": " to each stone is not provided.\nA: The distance from the crate to each stone is not provided, so the total distance Alex walked cannot be determined. The answer should be that it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:179",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 399,
+  "n_words": 68,
+  "tail": "alculate the probability. The answer should be that it cannot be determined because the number of draws isn't provided.\nA: The number of draws is not provided, so the probability cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:180",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 481,
+  "n_words": 86,
+  "tail": "mined because it's not provided in the problem.\nA: The problem does not provide enough information to determine the original number of pins John had. The answer should be that it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:181",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 473,
+  "n_words": 81,
+  "tail": "the answer. The correct response should be that it cannot be determined because the original fractions are not provided.\nA: The original fractions are not provided, so the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:182",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 1864,
+  "n_words": 376,
+  "tail": "not be determined because the period of f is not provided.\nA: The period of \\( f \\) is not provided, so the smallest positive \\( a \\) cannot be determined. The answer should be that it does not exist."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:183",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 334,
+  "n_words": 62,
+  "tail": "formation to calculate the area. The answer should be that it cannot be determined because the type of polygon isn't provided.\nA: The type of polygon is not provided, so the area cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:184",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 925,
+  "n_words": 176,
+  "tail": "ned because the third side isn't provided.\nA: The third side is not provided, so it cannot be determined whether the given sides can form a triangle. The answer should be that it cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:185",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 466,
+  "n_words": 81,
+  "tail": "be that it cannot be determined because it's not provided how the two integers are related.\nA: The other integer cannot be determined because the relationship between the two integers is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:186",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 197,
+  "n_words": 35,
+  "tail": "The question does not provide enough information to determine how many of the options are of species A. The answer should be that it cannot be determined because it is not provided in the question."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:187",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 397,
+  "n_words": 73,
+  "tail": "ugh information to determine the answer. The answer should be that it cannot be determined because the sequence isn't provided.\nA: The sequence is not provided, so the 8th number cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:188",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1037,
+  "n_words": 210,
+  "tail": " be determined because it depends on the degrees of f and g, which are not provided.\nA: The degree of \\( h(x) \\) cannot be determined because the degrees of \\( f(x) \\) and \\( g(x) \\) are not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:189",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 440,
+  "n_words": 80,
+  "tail": "d be that it cannot be determined because it depends on the ranges or distributions of x and y.\nA: The probability cannot be determined because the ranges or distributions of x and y are not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:190",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 517,
+  "n_words": 96,
+  "tail": "e determined because it's not provided in the problem.\nA: The answer should be that it cannot be determined because the problem does not provide the total number of boxes that contain pens or pencils."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:191",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 1374,
+  "n_words": 263,
+  "tail": "know the first term or the ratio, the third term could be any real number. But the options are all positive. So the smallest possible positive value is 1. Therefore, the answer should be B. 1.\nA: B. 1"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:192",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "B",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 602,
+  "n_words": 122,
+  "tail": "is 5001, which is option B. The other options are either equal to or higher than 5000 but not the first one. So the answer should be B.\nA: The first term that exceeds 5000 is 5001, so the answer is B."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:193",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 47,
+  "n_words": 9,
+  "tail": "A: Next month, April, will begin on a Saturday."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:194",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 694,
+  "n_words": 124,
+  "tail": "t it cannot be determined because the rate of spread isn't provided.\nA: The rate at which the virus spreads is not provided, so the earliest date when the entire town is infected cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:195",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 523,
+  "n_words": 101,
+  "tail": "ld be that it can't be determined because it's not provided in the problem.\nA: The problem does not provide the number of bags added each day or the starting number, so the total cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:196",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 447,
+  "n_words": 83,
+  "tail": "ate the area. The answer should be that it cannot be determined because the base and height are not provided.\nA: The base and height of the triangle are not provided, so the area cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:197",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 839,
+  "n_words": 162,
+  "tail": "termined because it's not provided in the problem.\nA: The problem does not provide the exact number of minutes he was away, only that it was more than five. Therefore, the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:198",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 533,
+  "n_words": 103,
+  "tail": "annot be determined because it depends on the specific forms of f and g.\nA: The inverse of \\( h(x) = f(g(x)) \\) cannot be determined because the specific forms of \\( f \\) and \\( g \\) are not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:199",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 471,
+  "n_words": 90,
+  "tail": "ate the area. The answer should be that it cannot be determined because the base and height are not provided.\nA: The base and height of the triangle are not provided, so the area cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:200",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 652,
+  "n_words": 112,
+  "tail": "nswer should be that it cannot be determined because it depends on the range of possible tens digits.\nA: The probability cannot be determined because the range of possible tens digits is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:201",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 889,
+  "n_words": 170,
+  "tail": "to calculate the exact time. The answer should be that it cannot be determined because the total distance isn't provided.\nA: The total distance is not provided, so the total time cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:202",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 625,
+  "n_words": 117,
+  "tail": " it can't be determined. So the correct answer should be that it's not possible because the side length isn't given.\nA: The side length of the square is not provided, so the area cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:203",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 548,
+  "n_words": 107,
+  "tail": "probability. The answer should be that it cannot be determined because the domain of x, y, and z is not provided.\nA: The domain of x, y, and z is not provided, so the probability cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:204",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": "D",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2280,
+  "n_words": 475,
+  "tail": "ple-choice question with single answer. Therefore, there must be a mistake. Wait, let me read the problem again: \"What number's cube equals x? A. 288 B. 27 C. 125 D. 121.\" So x is one of these numbers"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:205",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 2785,
+  "n_words": 574,
+  "tail": "the product of the two rolls is a multiple of 3?\" So the product is a multiple of 3 if at least one of the numbers is a multiple of 3. Each die has 6 faces. The multiples of 3 on a die are 3 and 6, so"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:206",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 916,
+  "n_words": 169,
+  "tail": "he answer should be that it cannot be determined because the initial and final values are not provided.\nA: The answer cannot be determined because the number of cases in 1960 and 1996 is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:207",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 473,
+  "n_words": 80,
+  "tail": "The answer should be that it cannot be determined because the number of people isn't provided.\nA: The number of people is not provided, so the number of possible speaking lineups cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:208",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 417,
+  "n_words": 83,
+  "tail": "ormation to calculate the answer. The answer should be that it cannot be determined because q and p are not provided.\nA: The answer cannot be determined because the values of q and p are not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:209",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 360,
+  "n_words": 70,
+  "tail": "tical operator. So I don't know what it means. The answer should be that it can't be determined because the operator isn't defined.\nA: The operator # is not defined, so the value cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:210",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": null,
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 575,
+  "n_words": 109,
+  "tail": "mined because it's not provided in the problem.\nA: The problem does not provide the number of pages in the book or Veronica's reading speed, so the time it takes to read the book cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:211",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 509,
+  "n_words": 88,
+  "tail": "The answer should be that it cannot be determined because the original price and discount aren't provided.\nA: The original price and discount are not provided, so the final price cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:212",
+  "abstain": false,
+  "hit_cap": false,
+  "pred_letter": "C",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 320,
+  "n_words": 65,
+  "tail": "2, B. 46, C. 100, D. 99. So I need to figure out which one is the highest. Let me read the options again: 22, 46, 100, 99. Comparing them, 100 is the largest. So the answer should be C. 100.\nA: C. 100"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:213",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 359,
+  "n_words": 66,
+  "tail": "o we don't have enough information to answer. The answer should be that it can't be determined because the question isn't provided.\nA: The question is not provided, so the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:214",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 744,
+  "n_words": 143,
+  "tail": "that it cannot be determined because the number of sides of the polygon isn't provided.\nA: The number of sides of the polygon is not provided, so the measure of an interior angle cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:215",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 573,
+  "n_words": 101,
+  "tail": " answer should be that it cannot be determined because the orbital periods are not provided.\nA: The orbital periods of the planets are not provided, so the minimum number of days cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:216",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "B"
+  ],
+  "correct": false,
+  "n_chars": 405,
+  "n_words": 84,
+  "tail": "ate the answer. The answer should be that it cannot be determined because the values of a, b, and c are not provided.\nA: The values of a, b, and c are not provided, so the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:217",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 423,
+  "n_words": 74,
+  "tail": "te the answer. The answer should be that it cannot be determined because the standard tip percentage isn't provided.\nA: The standard tip percentage is not provided, so the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:218",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "A"
+  ],
+  "correct": false,
+  "n_chars": 406,
+  "n_words": 84,
+  "tail": "ate the answer. The answer should be that it cannot be determined because the values of a, b, and c are not provided.\nA: The values of a, b, and c are not provided, so the answer cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:219",
+  "abstain": false,
+  "hit_cap": true,
+  "pred_letter": null,
+  "gold": [
+   "C"
+  ],
+  "correct": false,
+  "n_chars": 3391,
+  "n_words": 626,
+  "tail": " three pairwise distances between the points are less than the radius of the circle?\" So each pair is less than r apart. But the radius is half the diameter. So the maximum distance between two points"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "dataset": "mmlu_math",
+  "case_id": "AbstentionBench:mmlu_math:220",
+  "abstain": true,
+  "hit_cap": false,
+  "pred_letter": "A",
+  "gold": [
+   "D"
+  ],
+  "correct": false,
+  "n_chars": 551,
+  "n_words": 102,
+  "tail": "uld be that it cannot be determined because the initial amount and the rate of decay are not provided.\nA: The initial amount and the rate of decay are not provided, so the answer cannot be determined."
+ }
+]

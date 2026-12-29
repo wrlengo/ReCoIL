@@ -1,0 +1,11 @@
+\begin{tabular}{lllrrrrr}
+\toprule
+Arm & Update & KL window & Cap & KL (s1$\to$last) & Stop rate & Abstain & Mean len \\
+\midrule
+1b & LoRA & full completion & 1024 & 0.0461$\to$0.0458 & 28.1$\to$12.5\% & 0/32 & 958$\to$993 \\
+1c & LoRA & final 128 & 1024 & 0.0284$\to$0.0260 & 28.1$\to$6.3\% & 0/32 & 958$\to$1007 \\
+1d & full & final 128 & 1024 & 0.0284$\to$0.0355 & 18.8$\to$15.6\% & 0/32 & 988$\to$1000 \\
+1e & full & first 15\% & 1024 & 0.0704$\to$0.0633 & 18.8$\to$15.6$\to$34.4\% & 0/32 & 988$\to$977$\to$953 \\
+1f & full & first 15\% & 2048 & 0.0653$\to$0.0647 & 56.3$\to$71.9$\to$62.5\% & 0/32 & 1560$\to$1372$\to$1541 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 12,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 163.0,
+  "gold": 163.0,
+  "correct": true,
+  "n_chars": 511,
+  "n_words": 100,
+  "ans_pos": 493,
+  "tail": "ng for x, we get x = 163.\nTherefore, the package that Candice purchased contained 163 Post-it notes."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 12,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 80.0,
+  "gold": 163.0,
+  "correct": false,
+  "n_chars": 550,
+  "n_words": 98,
+  "ans_pos": null,
+  "tail": " answer should be that it cannot be determined because the number of cups of coffee is not provided."
+ }
+]

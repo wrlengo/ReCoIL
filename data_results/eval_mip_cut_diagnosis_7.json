@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 7,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 16.0,
+  "gold": 16.0,
+  "correct": true,
+  "n_chars": 269,
+  "n_words": 53,
+  "ans_pos": 263,
+  "tail": "ed? 60 divided by 15 is 4. So 4 cartons. 4 times $4.00 is $16.00. So the answer is $16.00.\nA: $16.00"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 7,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 16.0,
+  "correct": false,
+  "n_chars": 356,
+  "n_words": 65,
+  "ans_pos": null,
+  "tail": "ost. The answer is: The total cost cannot be determined because the cost per carton is not provided."
+ }
+]

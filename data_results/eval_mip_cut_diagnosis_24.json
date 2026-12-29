@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 24,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 783,
+  "n_words": 166,
+  "ans_pos": 782,
+  "tail": "es. So average per day is 24 divided by 4, which is 6. So the answer should be 6 pages per day.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 24,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 536,
+  "n_words": 100,
+  "ans_pos": null,
+  "tail": " is not provided.\nA: The total number of pages is not provided, so the average cannot be determined."
+ }
+]

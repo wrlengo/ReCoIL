@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 15,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 33.0,
+  "gold": 40.0,
+  "correct": false,
+  "n_chars": 219,
+  "n_words": 44,
+  "ans_pos": null,
+  "tail": "fore, the Doubtfire family now has 21 + 12 = 33 kittens.\nA: The Doubtfire family now has 33 kittens."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 15,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 28.0,
+  "gold": 40.0,
+  "correct": false,
+  "n_chars": 130,
+  "n_words": 30,
+  "ans_pos": null,
+  "tail": " number of adopted kittens, which is 3 * 7 = 21 kittens. The total number of kittens is 7 + 21 = 28."
+ }
+]

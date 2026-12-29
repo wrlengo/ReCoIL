@@ -1,0 +1,78 @@
++ source /home/bingxing2/home/scx9kyg/loop_abstention/scripts/env.sh
+++ export ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ export LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ export ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ export MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ _L=
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ export LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ source /home/bingxing2/home/scx9kyg/loop/env/ouro455/bin/activate
++++ deactivate nondestructive
++++ '[' -n '' ']'
++++ '[' -n '' ']'
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
++++ '[' -n '' ']'
++++ unset VIRTUAL_ENV
++++ unset VIRTUAL_ENV_PROMPT
++++ '[' '!' nondestructive = nondestructive ']'
++++ VIRTUAL_ENV=/home/bingxing2/home/scx9kyg/loop/env/ouro455
++++ export VIRTUAL_ENV
++++ _OLD_VIRTUAL_PATH=/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ PATH=/home/bingxing2/home/scx9kyg/loop/env/ouro455/bin:/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ export PATH
++++ '[' -n '' ']'
++++ '[' -z '' ']'
++++ _OLD_VIRTUAL_PS1=
++++ PS1='(ouro455) '
++++ export PS1
++++ VIRTUAL_ENV_PROMPT='(ouro455) '
++++ export VIRTUAL_ENV_PROMPT
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
+++ export HF_HUB_OFFLINE=1
+++ HF_HUB_OFFLINE=1
+++ export TRANSFORMERS_OFFLINE=1
+++ TRANSFORMERS_OFFLINE=1
+++ export TOKENIZERS_PARALLELISM=false
+++ TOKENIZERS_PARALLELISM=false
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ export WANDB_MODE=offline
+++ WANDB_MODE=offline
+++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ export MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ export ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
+++ ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
++ cd /home/bingxing2/home/scx9kyg/loop_abstention
++ python3 scripts/teacher_depth_abstain.py --model /home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking --data data/gsm8k_abstain_unans.jsonl --depths 1,2,3,4 --limit 32 --batch 8 --max_new_tokens 512 --teacher fewshot --out runs/teacher_depth_abstain_n32.jsonl
+slurmstepd: error: *** JOB 1782674 ON paraai-n32-h-01-agent-28 CANCELLED AT 2026-12-09T20:05:27 ***
+slurmstepd: error: container_p_join: open failed for /jobcontainer/1782674/.ns: No such file or directory
+slurmstepd: error: container_g_join(1782674): No such file or directory
+  0%|          | 0/11 [00:00<?, ?it/s]100%|██████████| 11/11 [00:00<00:00, 280.18it/s]
+无法写入日志 /tmp/task_epilog_prom.log: [Errno 13] Permission denied: '/tmp/task_epilog_prom.log'
+无法写入日志 /tmp/task_epilog_prom.log: [Errno 13] Permission denied: '/tmp/task_epilog_prom.log'
+无法写入日志 /tmp/task_epilog_prom.log: [Errno 13] Permission denied: '/tmp/task_epilog_prom.log'

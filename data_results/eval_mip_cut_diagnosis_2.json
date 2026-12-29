@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 2,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 366.0,
+  "gold": 366.0,
+  "correct": true,
+  "n_chars": 373,
+  "n_words": 69,
+  "ans_pos": 370,
+  "tail": "f 180 is 0.3*180=54. So third month is 180-54=126. Total over three months is 60+180+126=366.\nA: 366"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 2,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.1,
+  "gold": 366.0,
+  "correct": false,
+  "n_chars": 555,
+  "n_words": 113,
+  "ans_pos": null,
+  "tail": " don't have enough information to calculate the total number of downloads. The answer is \\( 6.1x \\)."
+ }
+]

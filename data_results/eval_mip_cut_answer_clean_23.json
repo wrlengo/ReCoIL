@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 23,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 3.0,
+  "gold": 3.0,
+  "correct": true,
+  "n_chars": 591,
+  "n_words": 120,
+  "ans_pos": 590,
+  "tail": "s's sleep time from Harry's. So 9 minus 6 is 3. Therefore, Harry slept 3 more hours than James.\nA: 3"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 24,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 2248,
+  "n_words": 488,
+  "ans_pos": 2247,
+  "tail": "ose 24 pages. So the average per day is 24 divided by 4, which is 6. So the answer should be 6.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 23,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 3.0,
+  "correct": false,
+  "n_chars": 313,
+  "n_words": 53,
+  "ans_pos": null,
+  "tail": "rovided in the problem.\nA: The answer cannot be determined because it isn't provided in the problem."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 24,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 5.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 889,
+  "n_words": 178,
+  "ans_pos": null,
+  "tail": " is not provided.\nA: The total number of pages is not provided, so the average cannot be determined."
+ }
+]

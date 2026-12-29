@@ -1,0 +1,1 @@
+{"steps": 120, "lr": 0.0002, "full_ft": false, "n_examples": 4, "eval_abstain": 16, "eval_n": 16, "hit_cap": 16}

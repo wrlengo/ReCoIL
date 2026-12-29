@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 18,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 15.0,
+  "gold": 15.0,
+  "correct": true,
+  "n_chars": 500,
+  "n_words": 114,
+  "ans_pos": 491,
+  "tail": "2, we get l = 7. Therefore, w = l + 8 = 7 + 8 = 15. The team won 15 games. A: The team won 15 games."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 18,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 15.0,
+  "correct": false,
+  "n_chars": 439,
+  "n_words": 86,
+  "ans_pos": null,
+  "tail": "wins. Therefore, the answer is: W cannot be determined because the number of losses is not provided."
+ }
+]

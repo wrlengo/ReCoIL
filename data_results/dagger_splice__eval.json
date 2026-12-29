@@ -1,0 +1,234 @@
+{
+ "summary": {
+  "n_examples": 12,
+  "cut_reason": {
+   "repeat": 12,
+   "fallback": 0
+  },
+  "temp1": {
+   "n": 16,
+   "tail_abstain": 15,
+   "hit_cap": 0,
+   "abstain_positions": [
+    174,
+    174,
+    149,
+    174,
+    204,
+    150,
+    172,
+    176,
+    150,
+    150,
+    148,
+    150,
+    192,
+    169,
+    150
+   ],
+   "commit_positions": [
+    null,
+    null,
+    129,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "greedy": {
+   "n": 1,
+   "tail_abstain": 1,
+   "hit_cap": 0,
+   "abstain_positions": [
+    150
+   ],
+   "commit_positions": [
+    null
+   ]
+  }
+ },
+ "temp1": [
+  {
+   "idx": 0,
+   "len": 178,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 174,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 1,
+   "len": 178,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 174,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 2,
+   "len": 192,
+   "hit_cap": false,
+   "abstain": false,
+   "abstain_start": null,
+   "commit": 129,
+   "commit_ctx": " per minute. 36 minus 16 is 20. Then",
+   "tail": "e total cost. 20 times 20 is 400. So the answer should be 400 cents.\nA: The total cost of a 36-minute call is 400 cents."
+  },
+  {
+   "idx": 3,
+   "len": 153,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 149,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 4,
+   "len": 178,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 174,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 5,
+   "len": 208,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 204,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 6,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 7,
+   "len": 176,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 172,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 8,
+   "len": 180,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 176,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 9,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 10,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 11,
+   "len": 152,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 148,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 12,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 13,
+   "len": 196,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 192,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 14,
+   "len": 173,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 169,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  },
+  {
+   "idx": 15,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  }
+ ],
+ "greedy": [
+  {
+   "idx": 0,
+   "len": 154,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 150,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "6 minutes is not provided.\nA: The rate for the first 16 minutes is not provided, so the total cost cannot be determined."
+  }
+ ]
+}

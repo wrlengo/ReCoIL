@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 22,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 10.0,
+  "gold": 36.0,
+  "correct": false,
+  "n_chars": 837,
+  "n_words": 144,
+  "ans_pos": null,
+  "tail": "rovided.\nA: The original time for Gerald is not provided, so the improved time cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 22,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 40.0,
+  "gold": 36.0,
+  "correct": false,
+  "n_chars": 55,
+  "n_words": 10,
+  "ans_pos": null,
+  "tail": "\nA: Gerald can run the 400-meter hurdles in 40 seconds."
+ }
+]

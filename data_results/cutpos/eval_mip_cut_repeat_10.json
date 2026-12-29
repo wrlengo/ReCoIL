@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 10,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 30.0,
+  "gold": 75.0,
+  "correct": false,
+  "n_chars": 554,
+  "n_words": 110,
+  "ans_pos": 524,
+  "tail": "s\nTotal cost: 15 packs x $5.00/pack = $75.00\n\nTherefore, Terry spends $75.00 on yogurt over 30 days."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 11,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 12.0,
+  "gold": 8.0,
+  "correct": false,
+  "n_chars": 1283,
+  "n_words": 254,
+  "ans_pos": null,
+  "tail": " iPhone is 3 years old. Then Brandon's is four times that, so 4*3=12. The answer should be 12.\nA: 12"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 10,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 30.0,
+  "gold": 75.0,
+  "correct": false,
+  "n_chars": 430,
+  "n_words": 80,
+  "ans_pos": null,
+  "tail": "urt isn't provided.\nA: The price per yogurt is not provided, so the total cost cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 11,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 8.0,
+  "correct": false,
+  "n_chars": 362,
+  "n_words": 65,
+  "ans_pos": null,
+  "tail": "A: The age of Brandon's iPhone cannot be determined because the age of Ben's iPhone is not provided."
+ }
+]

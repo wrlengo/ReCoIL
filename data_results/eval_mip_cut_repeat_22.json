@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 22,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 36.0,
+  "gold": 36.0,
+  "correct": true,
+  "n_chars": 1102,
+  "n_words": 210,
+  "ans_pos": 1091,
+  "tail": "0% less than 40. 10% of 40 is 4, so 40 - 4 = 36. So Gerald now runs it in 36 seconds.\nA: 36 seconds."
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 23,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 3.0,
+  "gold": 3.0,
+  "correct": true,
+  "n_chars": 337,
+  "n_words": 77,
+  "ans_pos": 336,
+  "tail": "ore hours Harry slept than James. So subtract 6 from 9. 9 minus 6 is 3. The answer should be 3.\nA: 3"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 22,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 40.0,
+  "gold": 36.0,
+  "correct": false,
+  "n_chars": 319,
+  "n_words": 64,
+  "ans_pos": null,
+  "tail": "nds, Gerald must take two seconds longer. So 38 plus 2 is 40. The answer should be 40 seconds.\nA: 40"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 23,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 3.0,
+  "correct": false,
+  "n_chars": 199,
+  "n_words": 36,
+  "ans_pos": null,
+  "tail": "n. The answer should be that it cannot be determined because James's sleep duration is not provided."
+ }
+]

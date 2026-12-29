@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 4,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 2290,
+  "n_words": 482,
+  "ans_pos": 2289,
+  "tail": "ng distance is 12 - 4 - 2 = 6 miles. Therefore, her speed needs to be 6 miles / 1 hour = 6 mph.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 5,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 0.75,
+  "gold": 26.0,
+  "correct": false,
+  "n_chars": 2336,
+  "n_words": 434,
+  "ans_pos": null,
+  "tail": " which is 0.75. So original price = 19.50 / 0.75.\n\nLet me calculate that. 19.50 divided by 0.75. Let"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 4,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 1527,
+  "n_words": 289,
+  "ans_pos": null,
+  "tail": "not provided.\nA: The remaining distance is not provided, so the required speed cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 5,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 26.0,
+  "correct": false,
+  "n_chars": 254,
+  "n_words": 45,
+  "ans_pos": null,
+  "tail": " original price is not given.\nA: The original price cannot be determined because it is not provided."
+ }
+]

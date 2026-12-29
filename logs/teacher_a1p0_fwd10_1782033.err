@@ -1,0 +1,361 @@
++ source /home/bingxing2/home/scx9kyg/loop_abstention/scripts/env.sh
+++ export ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ export LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ export ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ export MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ _L=
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ export LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ source /home/bingxing2/home/scx9kyg/loop/env/ouro455/bin/activate
++++ deactivate nondestructive
++++ '[' -n '' ']'
++++ '[' -n '' ']'
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
++++ '[' -n '' ']'
++++ unset VIRTUAL_ENV
++++ unset VIRTUAL_ENV_PROMPT
++++ '[' '!' nondestructive = nondestructive ']'
++++ VIRTUAL_ENV=/home/bingxing2/home/scx9kyg/loop/env/ouro455
++++ export VIRTUAL_ENV
++++ _OLD_VIRTUAL_PATH=/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ PATH=/home/bingxing2/home/scx9kyg/loop/env/ouro455/bin:/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ export PATH
++++ '[' -n '' ']'
++++ '[' -z '' ']'
++++ _OLD_VIRTUAL_PS1=
++++ PS1='(ouro455) '
++++ export PS1
++++ VIRTUAL_ENV_PROMPT='(ouro455) '
++++ export VIRTUAL_ENV_PROMPT
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
+++ export HF_HUB_OFFLINE=1
+++ HF_HUB_OFFLINE=1
+++ export TRANSFORMERS_OFFLINE=1
+++ TRANSFORMERS_OFFLINE=1
+++ export TOKENIZERS_PARALLELISM=false
+++ TOKENIZERS_PARALLELISM=false
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ export WANDB_MODE=offline
+++ WANDB_MODE=offline
+++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ export MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ export ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
+++ ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
++ export PYTHONFAULTHANDLER=1
++ PYTHONFAULTHANDLER=1
++ export TORCH_DISTRIBUTED_DEBUG=DETAIL
++ TORCH_DISTRIBUTED_DEBUG=DETAIL
++ export TORCH_DISTRIBUTED_TIMEOUT=1200
++ TORCH_DISTRIBUTED_TIMEOUT=1200
++ cd /home/bingxing2/home/scx9kyg/loop_abstention
++ rm -rf runs/teacher_a1p0_fwd10
++ mkdir -p runs/teacher_a1p0_fwd10
++ python3 -m torch.distributed.run --tee 3 --log-dir runs/teacher_a1p0_fwd10/rank_logs --redirects 3 --nproc_per_node=4 scripts/opsd_train.py --model /home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking --data data/payphone_unans.jsonl --out_dir runs/teacher_a1p0_fwd10 --steps 10 --rollouts 16 --batch_size 4 --max_new_tokens 2048 --lr 1e-6 --temperature 1.0 --depth 4 --seed 42 --teacher fewshot --grad_ckpt --full_ft --alpha 1.0 --teacher_rollouts 2 --teacher_kl forward --teacher_temperature 0.0 --teacher_candidates 2
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[default0]:[rank0]:[W1209 16:32:07.415261377 ProcessGroupNCCL.cpp:5072] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[default1]:[rank1]:W1209 16:46:57.283000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 37563 hash value: 13088692819604532606
+[default1]:[rank1]:W1209 16:46:57.299000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default1]:[rank1]:W1209 16:46:57.300000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default1]:[rank1]:W1209 16:46:57.301000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default1]:[rank1]:W1209 16:46:57.302000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default0]:[rank0]:W1209 16:46:57.283000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 37563 hash value: 13088692819604532606
+[default0]:[rank0]:W1209 16:46:57.299000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default0]:[rank0]:W1209 16:46:57.300000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default0]:[rank0]:W1209 16:46:57.301000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default0]:[rank0]:W1209 16:46:57.302000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default2]:[rank2]:W1209 16:46:57.282000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 37563 hash value: 13088692819604532606
+[default2]:[rank2]:W1209 16:46:57.299000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default2]:[rank2]:W1209 16:46:57.300000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default2]:[rank2]:W1209 16:46:57.301000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default2]:[rank2]:W1209 16:46:57.302000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default3]:[rank3]:W1209 16:46:57.283000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 37563 hash value: 13088692819604532606
+[default3]:[rank3]:W1209 16:46:57.299000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default3]:[rank3]:W1209 16:46:57.300000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default3]:[rank3]:W1209 16:46:57.301000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default3]:[rank3]:W1209 16:46:57.302000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 37563 hash value: 18046835230390056251
+[default3]:[rank3]:W1209 16:59:14.237000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30918 hash value: 4627740644541673643
+[default3]:[rank3]:W1209 16:59:14.243000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default2]:[rank2]:W1209 16:59:14.236000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30918 hash value: 4627740644541673643
+[default3]:[rank3]:W1209 16:59:14.244000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default3]:[rank3]:W1209 16:59:14.245000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default2]:[rank2]:W1209 16:59:14.243000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default2]:[rank2]:W1209 16:59:14.244000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default0]:[rank0]:W1209 16:59:14.236000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30918 hash value: 4627740644541673643
+[default3]:[rank3]:W1209 16:59:14.246000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default1]:[rank1]:W1209 16:59:14.236000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30918 hash value: 4627740644541673643
+[default2]:[rank2]:W1209 16:59:14.245000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default0]:[rank0]:W1209 16:59:14.243000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default1]:[rank1]:W1209 16:59:14.243000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default2]:[rank2]:W1209 16:59:14.246000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default0]:[rank0]:W1209 16:59:14.244000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default1]:[rank1]:W1209 16:59:14.244000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default0]:[rank0]:W1209 16:59:14.245000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default1]:[rank1]:W1209 16:59:14.245000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default0]:[rank0]:W1209 16:59:14.246000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default1]:[rank1]:W1209 16:59:14.246000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30918 hash value: 4593919553138934986
+[default3]:[rank3]:W1209 17:11:13.093000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 26521 hash value: 15553359541958357027
+[default0]:[rank0]:W1209 17:11:13.093000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 26521 hash value: 15553359541958357027
+[default1]:[rank1]:W1209 17:11:13.093000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 26521 hash value: 15553359541958357027
+[default1]:[rank1]:W1209 17:11:13.101000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default1]:[rank1]:W1209 17:11:13.102000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default1]:[rank1]:W1209 17:11:13.103000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default1]:[rank1]:W1209 17:11:13.104000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default2]:[rank2]:W1209 17:11:13.093000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 26521 hash value: 15553359541958357027
+[default2]:[rank2]:W1209 17:11:13.101000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default2]:[rank2]:W1209 17:11:13.102000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default2]:[rank2]:W1209 17:11:13.103000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default2]:[rank2]:W1209 17:11:13.104000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default3]:[rank3]:W1209 17:11:13.101000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default3]:[rank3]:W1209 17:11:13.102000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default3]:[rank3]:W1209 17:11:13.103000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default3]:[rank3]:W1209 17:11:13.104000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default0]:[rank0]:W1209 17:11:13.101000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default0]:[rank0]:W1209 17:11:13.102000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default0]:[rank0]:W1209 17:11:13.103000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default0]:[rank0]:W1209 17:11:13.104000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 26521 hash value: 104705932186624135
+[default2]:[rank2]:W1209 17:23:08.891000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30962 hash value: 11696941574542789381
+[default1]:[rank1]:W1209 17:23:08.891000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30962 hash value: 11696941574542789381
+[default2]:[rank2]:W1209 17:23:08.898000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default3]:[rank3]:W1209 17:23:08.890000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30962 hash value: 11696941574542789381
+[default1]:[rank1]:W1209 17:23:08.898000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default2]:[rank2]:W1209 17:23:08.899000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default3]:[rank3]:W1209 17:23:08.897000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default1]:[rank1]:W1209 17:23:08.899000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default2]:[rank2]:W1209 17:23:08.900000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default3]:[rank3]:W1209 17:23:08.899000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default1]:[rank1]:W1209 17:23:08.900000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default2]:[rank2]:W1209 17:23:08.900000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default3]:[rank3]:W1209 17:23:08.899000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default1]:[rank1]:W1209 17:23:08.901000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default3]:[rank3]:W1209 17:23:08.900000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default0]:[rank0]:W1209 17:23:08.890000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 30962 hash value: 11696941574542789381
+[default0]:[rank0]:W1209 17:23:08.898000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default0]:[rank0]:W1209 17:23:08.899000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default0]:[rank0]:W1209 17:23:08.900000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default0]:[rank0]:W1209 17:23:08.901000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 30962 hash value: 4160532668820775124
+[default0]:[rank0]:W1209 17:35:15.243000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 38652 hash value: 261833091410896228
+[default0]:[rank0]:W1209 17:35:15.251000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default0]:[rank0]:W1209 17:35:15.252000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default0]:[rank0]:W1209 17:35:15.253000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default0]:[rank0]:W1209 17:35:15.254000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default1]:[rank1]:W1209 17:35:15.243000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 38652 hash value: 261833091410896228
+[default2]:[rank2]:W1209 17:35:15.243000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 38652 hash value: 261833091410896228
+[default3]:[rank3]:W1209 17:35:15.243000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 38652 hash value: 261833091410896228
+[default2]:[rank2]:W1209 17:35:15.251000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default1]:[rank1]:W1209 17:35:15.251000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default3]:[rank3]:W1209 17:35:15.251000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default2]:[rank2]:W1209 17:35:15.252000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default3]:[rank3]:W1209 17:35:15.252000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default1]:[rank1]:W1209 17:35:15.252000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default2]:[rank2]:W1209 17:35:15.253000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default3]:[rank3]:W1209 17:35:15.253000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default1]:[rank1]:W1209 17:35:15.253000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default2]:[rank2]:W1209 17:35:15.254000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default3]:[rank3]:W1209 17:35:15.254000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default1]:[rank1]:W1209 17:35:15.254000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 38652 hash value: 3343919951146644766
+[default2]:[rank2]:W1209 17:47:12.191000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 45342 hash value: 15444673706226188753
+[default2]:[rank2]:W1209 17:47:12.206000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default2]:[rank2]:W1209 17:47:12.207000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default2]:[rank2]:W1209 17:47:12.208000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default2]:[rank2]:W1209 17:47:12.209000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default1]:[rank1]:W1209 17:47:12.190000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 45342 hash value: 15444673706226188753
+[default3]:[rank3]:W1209 17:47:12.193000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 45342 hash value: 15444673706226188753
+[default1]:[rank1]:W1209 17:47:12.206000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default3]:[rank3]:W1209 17:47:12.206000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default1]:[rank1]:W1209 17:47:12.207000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default3]:[rank3]:W1209 17:47:12.208000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default1]:[rank1]:W1209 17:47:12.209000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default3]:[rank3]:W1209 17:47:12.209000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default1]:[rank1]:W1209 17:47:12.210000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default3]:[rank3]:W1209 17:47:12.210000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default0]:[rank0]:W1209 17:47:12.190000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 45342 hash value: 15444673706226188753
+[default0]:[rank0]:W1209 17:47:12.206000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default0]:[rank0]:W1209 17:47:12.207000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default0]:[rank0]:W1209 17:47:12.209000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default0]:[rank0]:W1209 17:47:12.210000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 45342 hash value: 7237667087105063498
+[default2]:[rank2]:W1209 17:59:08.967000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36894 hash value: 2594939243911664974
+[default3]:[rank3]:W1209 17:59:08.967000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36894 hash value: 2594939243911664974
+[default1]:[rank1]:W1209 17:59:08.966000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36894 hash value: 2594939243911664974
+[default2]:[rank2]:W1209 17:59:08.974000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default3]:[rank3]:W1209 17:59:08.974000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default1]:[rank1]:W1209 17:59:08.974000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default2]:[rank2]:W1209 17:59:08.975000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default3]:[rank3]:W1209 17:59:08.976000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default1]:[rank1]:W1209 17:59:08.976000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default2]:[rank2]:W1209 17:59:08.976000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default3]:[rank3]:W1209 17:59:08.977000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default1]:[rank1]:W1209 17:59:08.977000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default2]:[rank2]:W1209 17:59:08.977000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default3]:[rank3]:W1209 17:59:08.978000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default1]:[rank1]:W1209 17:59:08.978000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default0]:[rank0]:W1209 17:59:08.966000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36894 hash value: 2594939243911664974
+[default0]:[rank0]:W1209 17:59:08.974000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default0]:[rank0]:W1209 17:59:08.976000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default0]:[rank0]:W1209 17:59:08.977000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default0]:[rank0]:W1209 17:59:08.978000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36894 hash value: 15784124627556778873
+[default2]:[rank2]:W1209 18:10:58.948000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 50908 hash value: 7126804536528895863
+[default3]:[rank3]:W1209 18:10:58.948000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 50908 hash value: 7126804536528895863
+[default1]:[rank1]:W1209 18:10:58.948000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 50908 hash value: 7126804536528895863
+[default1]:[rank1]:W1209 18:10:58.955000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default1]:[rank1]:W1209 18:10:58.957000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default1]:[rank1]:W1209 18:10:58.958000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default1]:[rank1]:W1209 18:10:58.959000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default0]:[rank0]:W1209 18:10:58.948000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 50908 hash value: 7126804536528895863
+[default0]:[rank0]:W1209 18:10:58.955000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default0]:[rank0]:W1209 18:10:58.957000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default0]:[rank0]:W1209 18:10:58.958000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default0]:[rank0]:W1209 18:10:58.959000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default3]:[rank3]:W1209 18:10:58.955000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default2]:[rank2]:W1209 18:10:58.955000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default3]:[rank3]:W1209 18:10:58.957000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default2]:[rank2]:W1209 18:10:58.957000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default3]:[rank3]:W1209 18:10:58.958000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default2]:[rank2]:W1209 18:10:58.958000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default3]:[rank3]:W1209 18:10:58.959000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default2]:[rank2]:W1209 18:10:58.959000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 50908 hash value: 12656905713672114421
+[default3]:[rank3]:W1209 18:23:03.829000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 46223 hash value: 16536556703003721479
+[default2]:[rank2]:W1209 18:23:03.829000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 46223 hash value: 16536556703003721479
+[default3]:[rank3]:W1209 18:23:03.836000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default2]:[rank2]:W1209 18:23:03.836000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default3]:[rank3]:W1209 18:23:03.837000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default2]:[rank2]:W1209 18:23:03.837000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default3]:[rank3]:W1209 18:23:03.838000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default2]:[rank2]:W1209 18:23:03.838000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default3]:[rank3]:W1209 18:23:03.840000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default2]:[rank2]:W1209 18:23:03.840000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default1]:[rank1]:W1209 18:23:03.829000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 46223 hash value: 16536556703003721479
+[default1]:[rank1]:W1209 18:23:03.836000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default1]:[rank1]:W1209 18:23:03.837000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default1]:[rank1]:W1209 18:23:03.838000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default1]:[rank1]:W1209 18:23:03.840000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default0]:[rank0]:W1209 18:23:03.829000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 46223 hash value: 16536556703003721479
+[default0]:[rank0]:W1209 18:23:03.836000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default0]:[rank0]:W1209 18:23:03.837000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default0]:[rank0]:W1209 18:23:03.838000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default0]:[rank0]:W1209 18:23:03.840000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 46223 hash value: 6356308455369461667
+[default2]:[rank2]:W1209 18:34:58.501000 1260841 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36388 hash value: 18127313504788202898
+[default3]:[rank3]:W1209 18:34:58.501000 1260842 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36388 hash value: 18127313504788202898
+[default2]:[rank2]:W1209 18:34:58.508000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default3]:[rank3]:W1209 18:34:58.508000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default1]:[rank1]:W1209 18:34:58.501000 1260840 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36388 hash value: 18127313504788202898
+[default2]:[rank2]:W1209 18:34:58.509000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default3]:[rank3]:W1209 18:34:58.509000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default1]:[rank1]:W1209 18:34:58.508000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default2]:[rank2]:W1209 18:34:58.510000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default3]:[rank3]:W1209 18:34:58.510000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default2]:[rank2]:W1209 18:34:58.511000 1260841 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default3]:[rank3]:W1209 18:34:58.511000 1260842 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default1]:[rank1]:W1209 18:34:58.509000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default1]:[rank1]:W1209 18:34:58.510000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default1]:[rank1]:W1209 18:34:58.511000 1260840 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default0]:[rank0]:W1209 18:34:58.501000 1260839 site-packages/torch/distributed/distributed_c10d.py:3081] _object_to_tensor size: 36388 hash value: 18127313504788202898
+[default0]:[rank0]:W1209 18:34:58.508000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default0]:[rank0]:W1209 18:34:58.509000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default0]:[rank0]:W1209 18:34:58.510000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default0]:[rank0]:W1209 18:34:58.511000 1260839 site-packages/torch/distributed/distributed_c10d.py:3096] _tensor_to_object size: 36388 hash value: 614276339030350834
+[default2]:[rank2]: Traceback (most recent call last):
+[default2]:[rank2]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 589, in <module>
+[default2]:[rank2]:     main()
+[default2]:[rank2]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 575, in main
+[default2]:[rank2]:     with raw.state_dict_type("full", "unshard"):
+[default2]:[rank2]:   File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1964, in __getattr__
+[default2]:[rank2]:     raise AttributeError(
+[default2]:[rank2]: AttributeError: 'FSDPOuroForCausalLM' object has no attribute 'state_dict_type'
+[default3]:[rank3]: Traceback (most recent call last):
+[default3]:[rank3]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 589, in <module>
+[default3]:[rank3]:     main()
+[default3]:[rank3]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 575, in main
+[default3]:[rank3]:     with raw.state_dict_type("full", "unshard"):
+[default3]:[rank3]:   File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1964, in __getattr__
+[default3]:[rank3]:     raise AttributeError(
+[default3]:[rank3]: AttributeError: 'FSDPOuroForCausalLM' object has no attribute 'state_dict_type'
+[default1]:[rank1]: Traceback (most recent call last):
+[default1]:[rank1]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 589, in <module>
+[default1]:[rank1]:     main()
+[default1]:[rank1]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 575, in main
+[default1]:[rank1]:     with raw.state_dict_type("full", "unshard"):
+[default1]:[rank1]:   File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1964, in __getattr__
+[default1]:[rank1]:     raise AttributeError(
+[default1]:[rank1]: AttributeError: 'FSDPOuroForCausalLM' object has no attribute 'state_dict_type'
+[default0]:[rank0]: Traceback (most recent call last):
+[default0]:[rank0]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 589, in <module>
+[default0]:[rank0]:     main()
+[default0]:[rank0]:   File "/home/bingxing2/home/scx9kyg/loop_abstention/scripts/opsd_train.py", line 575, in main
+[default0]:[rank0]:     with raw.state_dict_type("full", "unshard"):
+[default0]:[rank0]:   File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1964, in __getattr__
+[default0]:[rank0]:     raise AttributeError(
+[default0]:[rank0]: AttributeError: 'FSDPOuroForCausalLM' object has no attribute 'state_dict_type'
+[default3]:[rank3]:[W1209 18:35:27.876118665 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[default1]:[rank1]:[W1209 18:35:27.894651793 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[default2]:[rank2]:[W1209 18:35:27.995471287 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[default0]:[rank0]:[W1209 18:35:27.215318439 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+W1209 18:35:27.634000 1260706 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 1260839 closing signal SIGTERM
+W1209 18:35:27.638000 1260706 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 1260840 closing signal SIGTERM
+W1209 18:35:27.639000 1260706 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 1260841 closing signal SIGTERM
+E1209 18:35:27.992000 1260706 site-packages/torch/distributed/elastic/multiprocessing/api.py:882] failed (exitcode: 1) local_rank: 3 (pid: 1260842) of binary: /home/bingxing2/home/scx9kyg/loop/env/ouro455/bin/python3
+Traceback (most recent call last):
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/run.py", line 940, in <module>
+    main()
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/run.py", line 936, in main
+    run(args)
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/run.py", line 927, in run
+    elastic_launch(
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 156, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/bingxing2/apps/ai/envs/torch291/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 293, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+scripts/opsd_train.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-09_18:35:27
+  host      : paraai-n32-h-01-agent-241.paraai-n32-h-01.com
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1260842)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+[W1209 18:35:28.950405356 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo EXIT=1

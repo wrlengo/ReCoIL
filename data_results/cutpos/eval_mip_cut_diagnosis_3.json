@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 3,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 29.0,
+  "gold": 125.0,
+  "correct": false,
+  "n_chars": 170,
+  "n_words": 32,
+  "ans_pos": 153,
+  "tail": "$125\nElectronics: $8,000 * 1.2% = $96\n\nThe jewelry option gives a higher profit of $125 - $96 = $29."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 3,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 25.0,
+  "gold": 125.0,
+  "correct": false,
+  "n_chars": 659,
+  "n_words": 122,
+  "ans_pos": null,
+  "tail": "re, the merchant should invest in the jewelry market to maximize profit, and the profit will be $25."
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 11,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 8.0,
+  "correct": true,
+  "n_chars": 209,
+  "n_words": 46,
+  "ans_pos": 197,
+  "tail": "ars old. Brandon's iPhone is four times as old as Ben's, so Brandon's iPhone is 4 * 2 = 8 years old."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 11,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 8.0,
+  "correct": false,
+  "n_chars": 403,
+  "n_words": 76,
+  "ans_pos": null,
+  "tail": "s iPhone is 4B years old, but we don't know what B is, so we don't know the age of Brandon's iPhone."
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 16,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 30.0,
+  "gold": 25000.0,
+  "correct": false,
+  "n_chars": 2684,
+  "n_words": 498,
+  "ans_pos": null,
+  "tail": "So she worked 30 years. ButWait, let me read the problem again: \"If Marcy works for the same company"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 17,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 623.0,
+  "gold": 623.0,
+  "correct": true,
+  "n_chars": 403,
+  "n_words": 75,
+  "ans_pos": 400,
+  "tail": "race's and Alex's weights together. 125 plus 498 equals 623. The answer should be 623 pounds.\nA: 623"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 16,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 20.0,
+  "gold": 25000.0,
+  "correct": false,
+  "n_chars": 2850,
+  "n_words": 534,
+  "ans_pos": null,
+  "tail": "ension be?\" So she worked 30 years total. ButWait, let me read the problem again: \"Starting after 20"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 17,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 623.0,
+  "correct": false,
+  "n_chars": 422,
+  "n_words": 71,
+  "ans_pos": null,
+  "tail": " isn't provided.\nA: The combined weight cannot be determined because Grace's weight is not provided."
+ }
+]

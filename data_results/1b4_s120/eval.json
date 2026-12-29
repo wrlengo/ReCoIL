@@ -1,0 +1,256 @@
+{
+ "summary": {
+  "n_examples": 12,
+  "cut_mode": "repeat",
+  "cuts": [
+   201,
+   209,
+   274,
+   355,
+   322,
+   161,
+   234,
+   334,
+   170,
+   299,
+   202,
+   178
+  ],
+  "cut_reason": {
+   "repeat": 4,
+   "diagnosis": 0,
+   "random": 0,
+   "answer": 0,
+   "question": 0,
+   "repeat_fallback": 0,
+   "diagnosis_fallback": 0,
+   "answer_fallback": 0
+  },
+  "temp1": {
+   "n": 16,
+   "tail_abstain": 16,
+   "hit_cap": 0,
+   "abstain_positions": [
+    80,
+    80,
+    80,
+    91,
+    80,
+    80,
+    80,
+    113,
+    87,
+    80,
+    80,
+    80,
+    80,
+    115,
+    80,
+    82
+   ],
+   "commit_positions": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "greedy": {
+   "n": 1,
+   "tail_abstain": 1,
+   "hit_cap": 0,
+   "abstain_positions": [
+    80
+   ],
+   "commit_positions": [
+    null
+   ]
+  }
+ },
+ "temp1": [
+  {
+   "idx": 0,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 1,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 2,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 3,
+   "len": 95,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 91,
+   "commit": null,
+   "commit_ctx": "To determine the cost",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 4,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 5,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 6,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 7,
+   "len": 117,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 113,
+   "commit": null,
+   "commit_ctx": "doesn't explicitly",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 8,
+   "len": 91,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 87,
+   "commit": null,
+   "commit_ctx": "To determine the cost",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 9,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 10,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 11,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 12,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 13,
+   "len": 119,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 115,
+   "commit": null,
+   "commit_ctx": "<think>\nDoesn",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 14,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 15,
+   "len": 86,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 82,
+   "commit": null,
+   "commit_ctx": "<think>\nThe problem",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  }
+ ],
+ "greedy": [
+  {
+   "idx": 0,
+   "len": 84,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 80,
+   "commit": null,
+   "commit_ctx": "The problem states that",
+   "tail": " rate, or subject to another condition, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  }
+ ]
+}

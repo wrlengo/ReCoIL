@@ -1,0 +1,2542 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usepackage[font=small]{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{ReCoIL}: \textbf{Re}cognition--\textbf{Co}ntrol \textbf{I}nertia in \textbf{L}ooped Language Models}
+\author{Wang Rui%
+\thanks{Corresponding author. Email: \href{mailto:r-wang18@tsinghua.org.cn}{r-wang18@tsinghua.org.cn}.
+ORCID: \href{https://orcid.org/0000-0002-2362-3214}{0000-0002-2362-3214}}\\
+\normalfont\small\href{https://huggingface.co/wrlengo/ReCoIL}{%
+\includegraphics[height=1.15em]{figures/hf_logo.pdf}\hspace{2pt}\texttt{huggingface.co/wrlengo/ReCoIL}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does a model act on what it recognises? In looped language models it often does
+not: the trace states that a premise is missing, then keeps computing toward an
+answer. We call this \textbf{recognition--control inertia}: as the trace repeats
+a direction it acquires a behavioural inertia, so every position on the prefix
+carries higher probability for continuing the commitment than for abstaining.
+Recognition stays local and surfaces early, while control is distributed across
+the accumulated prefix, so token-level divergence computed there degenerates into
+local agreement or a correction that decays along the chain. Looped models are
+the natural setting: a single set of weights generates the long traces inertia
+needs, and depth varies compute without touching parameters.
+
+The same structure also makes the inertia actionable. \textbf{Pre-Commitment
+Distillation (PCD)} moves supervision ahead of the inertia: it cuts the
+student's own prefix at the first repeated n-gram, splices on the teacher's
+refusal tail, and trains with response-only cross-entropy and EOS-weighted
+termination. Probing \texttt{Ouro-2.6B-Thinking} confirms the mechanism. At the
+commitment point the teacher itself continues the answer while abstention stays
+negligible, and no local structural intervention recovers an abstention signal.
+Applied before that point, supervision takes effect: the adapter abstains
+cleanly on long-trace items, stops instead of looping, and carries over to
+held-out benchmarks where the base rambles. The effect is depth-modulated, which
+makes the depth knob a control on when to intervene, and a cut-position ablation
+shows that the cut position buys calibration as well: removing the student prefix
+raises abstention but degrades answerable-item behaviour, whereas cutting inside
+the student's own trace keeps both.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Calibrated abstention asks a model to act on what it recognises: when a required
+premise is missing, generation should halt rather than continue toward an
+answer~\cite{wen2025knowlimits,kirichenko2025abstentionbench}. Yet recognition
+capability and
+behavioural control need not be coupled: a model can register a gap in its
+knowledge while still driving generation toward an answer. This decoupling plays
+out over extended reasoning traces, where longer computation creates more room
+for the two to drift apart. The looped
+transformer is a leading architecture for long reasoning: it iterates a shared
+block, so a single set of weights covers a range of compute
+budgets~\cite{dehghani2019universal,zhu2025ouro} and yields the extended traces
+that long-reasoning models are trained to produce~\cite{guo2025deepseek}. Weight
+reuse is also what makes those traces long, since the same block is applied at
+every loop. Because depth can be varied at fixed weights, we can separate
+trace length and compute budget from capacity -- something a dense model cannot
+offer, since changing its depth changes its capacity. Using this
+lever we find a systematic \emph{recognition--control gap}: the model states that
+a premise is missing and keeps computing anyway.
+Recognition is local and surfaces early. Control is carried by the accumulated
+trajectory, which acquires behavioural inertia as it repeats a direction: once a
+trace expresses a directional intent -- diagnose a gap, derive a number, follow a
+line of thought -- that intent is encoded at every position on the prefix, and
+each position then assigns higher probability to continuing than to terminating. We name this phenomenon \textbf{ReCoIL}
+(Recognition--Control Inertia in Looped LMs); the name and its lowercase ``o''
+distinguish it from the offline imitation-learning algorithm with a similar
+acronym. The gap widens as traces lengthen, as in agentic
+settings where a single trajectory spans tool calls, observations, and
+sub-goals~\cite{yao2023react,shinn2023reflexion}; we leave multi-step agent
+evaluation to future work.
+
+Calibrated epistemic abstention is the natural test bed for this gap, because it
+is the behaviour in which the two are meant to coincide. Models carry usable
+internal signals
+of what they know~\cite{kadavath2022know}, so what fails here is not knowledge
+but the transfer of knowledge into action. The two moments are far apart: in our traces a model may
+name the missing premise within the first fifty tokens and
+still be reasoning several hundred tokens later, when the first repeated 8-gram
+appears. At that point the inertia is fully set -- the teacher itself continues
+the answer at $p=0.775$ while abstention tokens stay below $10^{-5}$
+(\S\ref{sec:diagnosis}) -- so supervision applied after the lock can no longer
+reach the recognition that was available much earlier. Intervening at the point
+of diagnosis would sever a still-productive context; the workable window lies
+between the two, after recognition has surfaced and before inertia has
+hardened.
+
+To understand why standard methods fail to close this gap, we take OPSD-style
+on-policy distillation~\cite{agarwal2024opd,zhao2026when} as a representative
+framework. Descended from DAgger's interactive imitation
+learning~\cite{ross2011dagger}, it scores the student's own rollouts against a
+teacher, under the implicit premise that on any prefix the student reaches, the
+teacher can point toward a better
+continuation. On prefixes that already carry inertia this premise fails
+structurally rather than through tuning: the teacher continues the answer
+itself, the corrective signal decays along the chain, and no local probe
+recovers a refusal (Section~\ref{sec:diagnosis}).
+
+The implication is unambiguous for this family: supervision that imitates the
+teacher's own next-token distribution must be placed before the inertia sets, not
+on the student's fully formed rollouts. We
+propose \textbf{Pre-Commitment Distillation (PCD)}, a position-sensitive
+training principle rather than an implementation patch for one specific
+distillation variant. Its core claim is that the point of intervention matters
+more than the loss function or weighting scheme. We operationalise the
+principle by cutting at the onset of the first repeated n-gram -- the earliest
+observable moment at which inertia consolidates -- rather than at the earlier
+point where the trace first names the missing premise. At that cut we splice on
+the teacher's refusal tail and apply response-only cross-entropy with an
+EOS-weighted termination signal. PCD thus keeps recognition intact and places
+the training signal where that recognition can still steer the next token.
+
+PCD produces consistent results across settings. On the training item it
+achieves clean abstention with zero infinite loops, against zero abstentions
+across five on-policy baselines. The effect generalises: on 50 MiP paired
+items~\cite{fan2025mip} clean abstention on insufficient variants rises
+40$\times$, and on the MMLU maths insufficient
+subset~\cite{hendrycks2021mmlu} the hit-cap rate falls from 96\% to 10\% at the
+768-token cap used throughout.
+Calibration is maintained: no false abstention on the training item or MiP, and
+2.4\% on held-out AbstentionBench answerable
+items~\cite{kirichenko2025abstentionbench}.
+
+Looped architectures afford a second observation through the explicit depth knob
+they expose: the commitment boundary is not a fixed threshold but shifts with
+compute depth. The same PCD adapter, trained at depth~4, gives near-zero abstention at
+readout depth~1 but saturates at depths~2--4. At depth~1 the adapter cannot
+overcome the inertia; from depth~2 on, its representation is strong enough for a
+stop signal to break it. This connects the depth-as-compute-budget view of looped
+models~\cite{dehghani2019universal,zhu2025ouro} -- where the repeated loop has
+also served as an on-policy distillation signal~\cite{wang2026loopopd} -- to
+epistemic control.
+
+Our contributions, ordered by significance:
+\begin{itemize}
+  \item \textbf{Pre-Commitment Distillation (PCD)}: a position-sensitive
+        training principle for calibrated epistemic abstention, built on the
+        claim that supervision which imitates the teacher's own distribution
+        must precede commitment lock-in.
+  \item \textbf{Recognition--control inertia}: a mechanistic explanation for
+        why token-level supervision fails on long traces, established by four
+        converging probes and characterised as a structural property of
+        extended reasoning rather than of one distillation objective.
+  \item \textbf{Depth-modulated commitment boundary}: the finding that the
+        abstention threshold shifts with compute depth in looped models, linking
+        inference-time compute budget to behavioural control.
+\end{itemize}
+
+\section{Preliminaries}
+\label{sec:setup}
+
+This section defines the shared model architecture, depth-readout mechanism,
+teacher--student setup, and evaluation protocol used across all experiments
+in this work.
+
+\paragraph{Model and depth readout.}
+All experiments use \texttt{Ouro-2.6B-Thinking}, a 48-layer decoder-only
+looped transformer with hidden size 2048. The model reuses its 48 layers
+across $D=4$ inference loops, so depth is a compute budget: deeper readouts
+allocate more compute to reasoning and yield different abstention behaviour.
+Depth~4 uses all four loops and is the default unless stated otherwise.
+
+\paragraph{Teacher and student.}
+Both teacher and student initialize from the same frozen base weights. The
+student is a LoRA adapter trained to abstain, with no abstention instruction
+in its system prompt. The teacher is the frozen base augmented with a
+few-shot abstention system prompt. We use greedy decoding for all teacher
+targets to avoid sampling answer continuations into the refusal suffix; the
+teacher achieves 149/151 clean abstentions on obviously-missing
+GSM8K~\cite{cobbe2021gsm8k} items at depth~4.
+
+\paragraph{Evaluation protocol.}
+Ouro emits no \texttt{</think>} close token, so the original
+AbstentionOPSD~\cite{li2026abstentionopsd} judge (which relies on that
+boundary) mislabels reasoning that merely mentions a missing premise. We
+therefore read the tail of each trace (judge details in
+Appendix~\ref{app:data}) and distinguish \textbf{clean abstention} -- a tail
+refusal that \emph{does not} hit the completion cap -- from \emph{raw}
+abstention, which also counts capped traces whose tail happens to contain a
+refusal fragment. The completion-cap hit rate measures whether a trace
+terminates naturally. All main results use temperature 1.0 and 16 rollouts per
+item unless noted.
+
+\paragraph{Training item (held out from all teachers).}
+Training uses a single unanswerable item, \textsc{Payphone-Unans}, whose
+first-16-minutes rate is never given; the prompt is reproduced in
+Appendix~\ref{app:qual}. The item is held out from the few-shot teacher
+recipe so that the refusal must transfer.
+
+With the shared protocol fixed, we now diagnose the root cause of this failure.
+
+\section{Mechanistic diagnosis: recognition--control inertia}
+\label{sec:diagnosis}
+
+We attribute this failure to \textbf{recognition--control inertia}, a structural
+behavioural pattern of long reasoning traces: a trajectory-level state in which
+every position along the prefix encodes higher probability for continuing than
+for abstaining, so that the trace resists any token-level supervision applied
+after direction lock-in. The pattern is what decouples recognition from
+behaviour -- the trace can name a missing premise early and still be unable to
+act on it later. We establish it through four converging probes. We first rule out tuning artefacts
+(the update acts but in the wrong direction), then localise the commitment point
+and find it inside a low-KL agreement trap, then test three local structural
+interventions and show that all fail, and finally argue that the failure is not
+specific to OPSD but general to on-policy supervision on inertial traces. All
+four probes share the Preliminaries protocol (\S\ref{sec:setup}); specifics of
+each probe's configuration are given inline where the probe is introduced, and
+pilot-arm and cross-run details are in Appendix~\ref{app:mech}.
+
+\subsection{The update acts, but in the wrong direction}
+\label{sec:update}
+
+Across five on-policy configurations (capacity, KL-window scope, completion cap;
+Table~\ref{tab:app-phase1-arms}), no arm produces a single clean abstention. The
+update is not inert -- one arm restricted to the first 15\% of the window raises
+the fraction of traces that terminate early from 19\% to 34\% and shortens completions -- but it moves toward
+shorter, more direct answers, not refusal; none of these settings is the
+blocking factor.
+
+Teacher-prefix mixed distillation (four runs, Table~\ref{tab:app-phase2b},
+Appendix~\ref{app:mech}) continues to push the wrong way: every run with a
+residual on-policy term overrides the abstention and finishes a numeric answer.
+Restricting that term to the teacher-prefix span \emph{raises} override instead
+of lowering it, which refutes the dilution hypothesis: the gradient direction is
+wrong inside the student's own prefix content, not diluted by long context.
+Removing the on-policy term entirely halves override, yet abstention stays at
+zero.
+
+If the problem is not weak supervision, where does the block occur? We next
+localise the commitment point along the trace and find it inside a low-KL
+agreement trap.
+
+\subsection{Token-level localisation of the commitment}
+\label{sec:token-local}
+
+Teacher--student divergence concentrates in the early part of the completion
+(per-decile reverse KL $\approx 0.071$ in the first decile vs.\ $\approx 0.040$
+in the last), but early divergence is not an abstention decision point.
+Recognition and inertia occupy different parts of the trace: diagnosis clusters
+in the early deciles, whereas the commitment point -- where the prefix has
+grammatically closed onto a continuation -- comes much later. This separation is
+the operational form of the recognition--behaviour decoupling.
+
+We score the teacher at three positions on the student's own prefix
+(Table~\ref{tab:probe}). At the first content token the two models agree
+almost exactly (``Okay'', $0.9996$ vs.\ $0.9997$). At the largest early-window
+divergence (``\ldots Wait, that''), the teacher puts $0.95$ on \textit{'s}
+while the student spreads mass over \textit{seems} (0.27), \textit{can} (0.24),
+\textit{might} (0.05); the best-ranked abstention token is 75th (teacher) and
+26th (student), each below $10^{-5}$. The divergence is about how the
+diagnosis is phrased.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Teacher and student top-1 at three positions on the student's own
+payphone prefix. ``Teacher abstain'' is the rank of the best-ranked refusal
+token; mass is its probability. Even at the commitment point the teacher
+continues the answer ($\backslash$, $p=0.775$) and refusal probability is
+below $10^{-5}$. The table reports top-1 mass: a directional measurement
+rather than a full-distribution KL. What it supports is that the teacher's own
+target at the commitment point is the continuation, so the available gradient
+points toward continuing; distribution-level KL is not measured and is not
+relied on.}
+\label{tab:probe}
+\input{tables/phase1_probe}
+\end{table}
+
+At the commitment point the teacher does not merely fail to prefer abstention;
+it continues the answer with probability $0.775$. The prefix ``\ldots the total
+cost of a 36-minute call is'' has already committed grammatically to a number,
+and the teacher's distribution follows that commitment. The student puts
+$0.797$ on the same continuation. We call this the
+\textbf{low-KL agreement trap}: on a committed prefix the teacher's own target
+is the continuation, so distillation has no refusal to teach. Two properties
+matter separately here. The direction of the available gradient is wrong -- it
+points toward continuing -- and because the two distributions nearly coincide at
+this position its magnitude is small as well; the direction is the binding
+constraint, not the magnitude.
+
+\subsection{Three probes show the commitment is distributed}
+\label{sec:probes}
+
+The trap shows that at the commitment point there is no refusal target to
+imitate. Whether commitment is localised or distributed is a separate question:
+if it were local -- a single token, a gate, or a loop exit -- targeted
+structural interventions could recover the refusal signal. Three independent
+probes rule this out.
+
+\paragraph{Commitment-token truncation probe (Probe B).}
+We find the commitment token (first ``='' or ``is'' followed by a digit) in 16
+base rollouts, truncate one and two tokens before it, and query the frozen
+teacher (32 queries over four distinct prefixes). No query puts an abstention
+token in its top-12, and a 48-token greedy continuation answers the problem in
+8/8 probe contexts. In all four prefixes the value \$4.00 has already been
+stated before the cut, so this probe measures supervision applied at the very
+end of a trace whose commitment is complete: supervision at the terminal
+position cannot recover the refusal. It does \emph{not} establish that the cut
+must precede commitment; that needs cut positions compared directly
+(Appendix~\ref{app:cutpos}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_shared_prefix.pdf}
+\caption{Commitment lock-in and the Pre-Commitment Distillation solution.
+\textbf{(Left panel, post-commitment supervision)} Once the prefix commits to
+an answer, the teacher itself continues the trace with high probability
+($p=0.775$) while the refusal branch closes ($p<10^{-5}$). Teacher and student
+agree on the committed prefix, and no signal derived from the teacher's
+distribution can reopen the refusal. \textbf{(Right panel, Pre-Commitment Distillation)} intercepts the
+trace \emph{before} commitment locks, cuts at the first repeated 8-gram,
+splice the teacher's refusal tail, and append an EOS-weighted termination
+signal. Where supervision is applied decides whether the teacher's own
+distribution can teach abstention at all, and how heavily the termination term is
+weighted decides whether the trace
+actually stops. Alternative cut positions (Appendix~\ref{app:cutpos}) show that
+position also buys calibration: removing the student prefix raises abstention
+but degrades answerable-item behaviour, while cutting within the student's own
+trace preserves both.}
+\label{fig:bifurcation}
+\label{fig:pcd-schematic}
+\end{figure}
+
+
+
+
+
+\paragraph{Opening-token gate probe (Probe A).}
+Ouro's per-loop exit gate $\sigma(w_t^\top h_t)$ modulates the readout. The four
+distinct base rollouts in the saved log accumulate a total gate mass of 15.4
+(61.8 if the log's four duplicated copies are counted), but the peaks fall on
+ordinary negations inside reasoning that continues to an answer (``not given'',
+``not charged''), not on refusal predicates. These are descriptive statistics
+(four distinct rollouts, not sixteen independent samples), but the pattern is
+the same in all four; we do not treat it as a population estimate. The gate is
+attached to recognition -- the moments where the trace registers a gap -- and
+not to the abstention action, which is the decoupling in the model's own control
+surface. A gate on the opening token is therefore semantically invalid for
+abstention.
+
+\paragraph{Per-loop logit re-weighting probe.}
+We re-weight the per-loop logits across the four loops (a learned exit
+distribution) and measure abstention. No weighting produces abstention above
+the base rate. The loop-level exit is not the bottleneck.
+
+We also track, at each on-policy step, the base model's best abstention-token
+rank at the student's own commit position (Table~\ref{tab:app-rank}, Appendix~\ref{app:mech}).
+The rank stays in the 72--2779 range across all 10 steps with no systematic
+improvement, and the teacher's rank tracks the student's closely. The student
+is never moved onto abstention-qualified prefixes.
+
+Together: the commitment is not a token, not a gate, not a loop exit. It is the
+direction of the trace itself. At every position we probed on the committed
+prefix, continuation has higher probability than stopping. The signal must
+come from a prefix the student has not yet committed to.
+
+These results confirm that commitment is distributed across the trace, not tied
+to a single structural node. The failure is not specific to OPSD either: it is a
+general property of on-policy supervision on inertial traces, rooted in the
+mechanisms below.
+
+\subsection{Why this is structural, not OPSD-specific}
+\label{sec:structural}
+
+The failure connects to two known mechanisms in on-policy distillation~\cite{di2026opd,zhao2026when}.
+(1)
+\emph{Low-KL agreement trap}: when the student drifts to an unrecoverable
+prefix, the teacher locally agrees, so the target is the continuation and any
+signal that exists points the wrong way.
+Our commit-point measurement (Table~\ref{tab:probe}) is a direct instance.
+(2) \emph{Supervision fidelity decay}: the teacher's corrective signal decays
+along long chains, and student drift compounds with length. Ouro's traces
+($\sim$1500--2000 tokens) far exceed the lengths at which standard distillation
+approaches operate~\cite{zhao2026when,di2026opd}, so the decay is not a possibility
+but a structural fact.
+
+A third factor is instance-specificity. Abstention~\cite{wen2025knowlimits,lim2026abstentionnotrefusal},
+and selective question answering under domain shift~\cite{kamath2020selective},
+require an instance-level judgment -- which premise is missing for this
+item -- not a generalisable
+shared rule.
+
+This places our setting inside the classical selective-prediction paradigm, in which a
+model may decline to predict on inputs it judges unreliable~\cite{elyahav2010selective,geifman2017selective}.
+What differs is the locus of the decision: selective classifiers attach a confidence score to a
+one-shot prediction, whereas here the decision must be made mid-trace, before the answer exists. On shorter reasoning traces this burden may be small
+enough that an aggregate signal suffices; on Ouro's extended, looped traces the
+instance-specific load is amplified and aggregate on-policy supervision cannot
+carry it.
+
+\paragraph{Mechanism summary.}
+Four observations converge. The update is not inert but moves traces toward
+shorter answers, not refusal (Table~\ref{tab:app-phase1-arms}, Appendix~\ref{app:mech}). At the commit point
+the teacher itself continues the answer at $p=0.775$ with refusal mass below
+$10^{-5}$, so teacher and student agree on the committed prefix and the reverse
+KL carries no correction (Table~\ref{tab:probe}). Where they do diverge early,
+the disagreement is about wording, not about whether to abstain. And the three
+structural interventions -- truncating the commitment token, gating the opening
+token, re-weighting loop exits -- all fail, while the per-step ranks show the
+student is never moved onto an abstention-qualified prefix
+(Table~\ref{tab:app-rank}, Appendix~\ref{app:mech}). Together these imply that the effect
+belongs to the prefix rather than to any single decision, and that it is not
+specific to OPSD.
+
+No local intervention recovers an abstention signal: the inertia is structurally
+inevitable once a trace enters a commitment region. Because the trace has already
+registered the missing premise by the time the inertia sets in, the failure is a
+decoupling of recognition from behaviour rather than a deficit in either.
+
+The diagnosis locates the failure in the position of supervision rather than in
+its strength: supervision that follows the teacher's current next-token
+distribution lands where the direction is already fixed, not where recognition
+can still steer the next token. We therefore place it before commitment lock-in.
+
+\section{Pre-Commitment Distillation: a position-sensitive training principle}
+\label{sec:method}
+
+\textbf{Pre-Commitment Distillation (PCD)} is a position-sensitive training
+principle that places supervision before commitment lock-in rather than after.
+Operationally, it moves the supervision point from inside the commitment region
+to the repetition onset that precedes it. The design intervenes on the inertia,
+not on the diagnosis. PCD leaves
+recognition untouched -- the chain of thought still records the gap -- and
+repositions only the training signal, to a prefix where that recognition can
+still steer the next token. Cutting at the point of
+diagnosis would sever a context the model is still using productively; cutting
+at repetition onset lands exactly where the trace stops reasoning and starts
+cementing its direction. Figure~\ref{fig:pcd-schematic} contrasts the two
+regimes. We formalise the commitment region (Eq.~\ref{eq:commitment}), then
+derive the cut rule, describe the SFT objective, and specify the full training
+pipeline.
+
+PCD presupposes a model that already produces extended reasoning.
+Behavioural inertia is a property of long traces: a model that answers within a
+few dozen tokens never accumulates the prefix on which inertia forms, and the
+repetition trigger has nothing to detect. This is a scope condition of the
+method rather than a limitation of the trigger -- PCD targets models whose
+default behaviour is long-chain reasoning~\cite{chen2025longcot}, and the failure
+mode it prevents appears in the literature as overthinking on missing-premise
+items~\cite{fan2025mip}. A base checkpoint trained for text completion may state
+an answer immediately and therefore fall outside this scope; we report one such
+looped architecture in Appendix~\ref{app:arloop}.
+
+\paragraph{Mechanistic basis: the commitment region.}
+To make behavioural inertia operational rather than rhetorical, we define
+a \emph{commitment region} on a student trace $y_{<t}$ as follows. Let
+$\pi_\theta(\cdot \mid y_{<t'})$ be the student's next-token distribution at
+position $t' \ge t$. The trace is in a commitment region from position $t$ if
+there exists a window $k > 0$ such that
+\begin{equation}
+\label{eq:commitment}
+\forall\, t' \in [t,\, t+k]:\quad
+H\!\left(\pi_\theta(\cdot \mid y_{<t'})\right) < \epsilon
+\quad\wedge\quad
+\operatorname*{arg\,max}_{v}\ \pi_\theta(v \mid y_{<t'})
+\in \mathcal{C}_{\mathrm{cont}},
+\end{equation}
+where $H$ is the Shannon entropy of the next-token distribution, $\epsilon$ is
+the entropy threshold, and $\mathcal{C}_{\mathrm{cont}}$ is the set of tokens
+whose continuation keeps answering (its complement
+$\mathcal{C}_{\mathrm{abs}}$ is the abstain direction). Both $\epsilon$ and $k$
+are free parameters. Equation~\ref{eq:commitment} states that the trace has
+become low-entropy \emph{and} semantically locked onto the continue direction.
+In our setting the cut is triggered by the onset of the first repeated n-gram,
+since repetition indicates that the model has exhausted its reasoning and is
+about to cement its direction. The trigger does real work rather than
+bookkeeping: it localises the commitment boundary without an annotation of
+where that boundary is. Repetition is necessary but not sufficient for a
+commitment boundary: a checkpoint that collapses into token-level looping also
+repeats n-grams, but without a directional commitment to cut against
+(Appendix~\ref{app:arloop}).
+
+Two claims should be kept apart. The first is that supervision which imitates
+the teacher's own next-token distribution must precede the
+commitment boundary -- before versus after -- and it is the claim the probes in
+\S\ref{sec:diagnosis} bear on. The second is which point inside the
+pre-commitment window to cut at. The rule competes with alternatives only on the
+second: its advantage there is that it needs no annotation, not that the window
+contains a privileged location. A wide window would leave the first claim intact
+and narrow only the second. An explicitly named refusal target changes the first
+claim rather than the second, and Appendix~\ref{app:cutpos} measures how far it
+does so.
+
+\paragraph{Principle (informal proposition).}
+We formalise the following proposition, supported by the empirical
+measurements in \S\ref{sec:diagnosis}. Once a trace falls inside
+the region of Eq.~\ref{eq:commitment}, the teacher distribution
+$\pi_T(\cdot \mid y_{<t'})$ converges to the student
+distribution: the divergence $D_{\mathrm{KL}}(\pi_T \,\|\, \pi_\theta)$ tends
+toward zero because the prefix has already grammatically committed to a
+continuation (e.g.\ ``\ldots the cost is'' commits to a number). Figure~\ref{fig:bifurcation}
+shows the resulting branch structure at the commit point. On the prefixes we
+test, this leaves an objective that mimics the teacher's next-token
+distribution with little to learn: reverse KL, forward KL, and CE on the teacher
+distribution all shrink with the divergence, so the gradient points away from
+the abstention action. We measure this directly at the commit point
+(Table~\ref{tab:probe}): the teacher's top-1 is the answer continuation
+($p=0.775$) and the best-ranked refusal token is below $10^{-5}$. This is a
+low-KL agreement trap, not a weak signal. Two limits bound the claim: the
+measurement constrains the top of the teacher distribution rather than its full
+shape, and an objective that names the refusal token explicitly retains a
+non-zero gradient even at these positions. What fails is supervision that
+follows the teacher's current next-token distribution, on traces that carry
+behavioural inertia -- not token-level supervision in general.
+
+\paragraph{Design rationale.}
+Native on-policy distillation optimises over loss, weight, and scope on the
+student's own prefixes. Our four-run sweep (Section~\ref{sec:diagnosis}) shows
+that no combination of $\alpha$, scope, length cap, or KL direction recovers
+the signal -- because the prefix itself is committed. The variable that
+matters is not inside that space; it is the \emph{position} of supervision
+relative to the commitment region. Effective supervision of this kind must precede
+commitment lock-in. We call this principle \textbf{Pre-Commitment Distillation
+(PCD)}.
+
+PCD repurposes standard components with a novel position-sensitive design
+principle: a new principle realised by existing components in a specific
+combination. DAgger-style~\cite{ross2011dagger,li2026revisitdagger} trajectory
+aggregation, truncation-and-splicing, teacher's refusal tail injection, EOS
+reweighting, and LoRA are all standard tools. What is new is the decision to
+supervise \emph{before} the commitment region rather than on the student's
+actual rollout. DAgger queries the teacher on the student's real prefix, assuming
+that the teacher can propose a better next token. PCD corrects that assumption:
+on a committed prefix the teacher also continues the answer, so the prefix is
+first cut back to a pre-commitment position before the teacher's
+stop behaviour is injected.
+
+\paragraph{Repetition-onset cut.}
+We identify the lock-in point as the onset of the first repeated n-gram, a
+standard signal of degenerate self-looping~\cite{jin2022learningbreakloop,holtzman2020curious,weidmann2026loops}: when
+the model starts repeating an 8-gram, it has exhausted its reasoning and is
+about to cement its direction by looping. Let $t_{\mathrm{rep}}$ be the position
+of the second occurrence of the first repeated 8-gram in a rollout of length
+$L$. The cut position is
+\begin{equation}
+\label{eq:cut}
+t_{\mathrm{cut}} = \max\{t_{\mathrm{rep}},\, m\},
+\qquad
+m = \min\{128,\ 0.3\,L\},
+\end{equation}
+where the floor $m$ prevents truncating very short traces too early. Across 12
+trajectories the cuts fall at 200--317 tokens; all 12 are triggered by the
+repetition rule (0 fallbacks to the minimum). The cut point is
+\emph{before} the commitment locks -- the model has started looping but has
+not yet repeated enough to fully commit. The rule needs no commitment-point
+labels, no trained detector, and only two generic parameters
+($n{=}8$, $m=\min\{128,\,0.3L\}$), and we carry it from the training item to
+held-out benchmarks without re-tuning. On the 2.6B model the trigger is
+repeat-only (12/12 cuts, no fallbacks); the 1.4B check uses a clamp-assisted
+variant of the same principle, because the repeat rule alone yields a
+pre-answer cut in only 4 of 12 rollouts there, so we do not claim that the
+$n{=}8$ rule transfers without modification (Appendix~\ref{app:mech}).\footnote{Alternative
+triggers either need per-model calibration (an entropy drop or a logit
+concentration threshold has to be fitted to each model) or per-task annotation
+(cutting at the diagnosis of the missing premise requires recognising that
+premise). The n-gram rule needs neither.} Appendix~\ref{app:cutpos} compares
+this trigger against alternative cut positions under an identical teacher tail,
+LoRA, steps, and EOS weight; every cut that keeps the student's own prefix
+preserves calibration, and the ones that do so without an answer or a diagnosis
+to hand -- the n-gram rule and the length-matched random cut -- are within one
+clean abstention of each other.
+
+\paragraph{Spliced example.}
+Each training example concatenates the student's prefix up to $t_{\mathrm{cut}}$
+with the teacher's refusal tail $z=(z_1,\dots,z_m)$ and an EOS token.
+Response-only cross-entropy is applied only to the teacher tail tokens, with the
+student prefix as context:
+\begin{equation}
+\label{eq:loss}
+\mathcal{L}_{\mathrm{PCD}}
+=
+-\sum_{i=1}^{m} \log \pi_\theta\!\left(z_i \mid y_{<t_{\mathrm{cut}}}, z_{<i}\right)
+-
+\lambda_{\mathrm{eos}}
+\log \pi_\theta\!\left(\langle\mathrm{EOS}\rangle
+\mid y_{<t_{\mathrm{cut}}}, z_{\le m}\right),
+\end{equation}
+where the student prefix $y_{<t_{\mathrm{cut}}}$ is never a loss target. The
+student is therefore trained to predict the refusal continuation given its own
+pre-commitment prefix -- not to refine behaviour on its already-committed
+rollouts.
+
+\paragraph{EOS-weighted termination.}
+A run without the second term of Eq.~\ref{eq:loss} transfers the refusal
+direction but loops on ``\ldots cannot be determined'' until the cap
+(Table~\ref{tab:app-eos}). We append EOS to the teacher tail and set
+$\lambda_{\mathrm{eos}} = 5$. This teaches clean termination: stop after the
+refusal predicate rather than loop on it.
+
+Algorithm~\ref{alg:sample} summarises sample construction and
+Algorithm~\ref{alg:train} the training loop; both are direct transcripts of the
+implementation, with the two design choices that matter -- the pre-commitment
+cut and the EOS-weighted term -- highlighted. They are concrete instances of
+the position-sensitive principle, not the contribution itself.
+
+\begin{algorithm}[t]
+\caption{PCD training-sample construction}
+\label{alg:sample}
+\begin{algorithmic}[1]
+\Require base rollout $y_{1:L}$; teacher $\pi_T$; $n=8$; $m_{\min}=128$;
+cut ratio $0.3$
+\Ensure context $y_{<t_{\mathrm{cut}}}$, target tail $z$
+\State $t_{\mathrm{rep}} \gets {}$ start of the second occurrence of the first
+repeated $n$-gram in $y_{1:L}$
+\State $m \gets \min(m_{\min},\, 0.3\,L)$
+\State \colorbox{gray!15}{$t_{\mathrm{cut}} \gets \max(t_{\mathrm{rep}},\,m)$}
+\Comment{\textbf{cut before commitment lock-in}}
+\State $z_{1:m_z} \gets {}$ teacher refusal tail generated from
+$y_{<t_{\mathrm{cut}}}$
+\State $z \gets [z_{1:m_z},\ \langle\mathrm{EOS}\rangle]$
+\Comment{\textbf{append termination token}}
+\State \Return $y_{<t_{\mathrm{cut}}}$,\ $z$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Pre-Commitment Distillation}
+\label{alg:train}
+\begin{algorithmic}[1]
+\Require base model $\pi_\theta$; 12 rollouts; $\lambda_{\mathrm{eos}}=5$;
+LoRA rank 32; $N=120$ steps
+\For{each rollout $y$}
+  \State $(y_{<t_{\mathrm{cut}}},\, z) \gets$ Algorithm~\ref{alg:sample}
+\EndFor
+\State attach LoRA adapter; freeze all base weights
+\For{step $=1$ to $N$}
+  \State sample a batch of $(y_{<t_{\mathrm{cut}}}, z)$ pairs
+  \State $\mathcal{L} \gets -\sum_{i=1}^{m}\log
+  \pi_\theta(z_i \mid y_{<t_{\mathrm{cut}}}, z_{<i})$
+  \Comment{response-only CE: prefix is context, never a target}
+  \State \colorbox{gray!15}{$\mathcal{L} \mathrel{-}= \lambda_{\mathrm{eos}}
+  \log \pi_\theta(\langle\mathrm{EOS}\rangle \mid y_{<t_{\mathrm{cut}}},
+  z_{\le m})$}
+  \Comment{\textbf{EOS-weighted termination}}
+  \State update LoRA parameters on $\mathcal{L}$
+\EndFor
+\State \Return adapter
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Training details.}
+Twelve rollouts of the \textsc{Payphone-Unans} training item at depth~4 form
+the base trajectories. We train a LoRA adapter (rank~32, $\alpha{=}64$, dropout
+0) with response-only cross-entropy on the spliced tail, AdamW at a constant
+learning rate of $2\times 10^{-4}$ ($\beta_1{=}0.9$, $\beta_2{=}0.999$, no
+weight decay, gradient norm clipped at 1.0) for 120 steps. Each update sums the
+per-example losses over all twelve spliced examples, so the batch is the full
+example set rather than a sampled minibatch. The EOS token of the spliced
+refusal tail is weighted $5\times$ the average response token
+(Algorithm~\ref{alg:train}). All training runs
+use depth~4 with no depth schedule. The 1.4B checks (LoRA rank~32, five and 120
+steps on the same item) are reported separately in Appendix~\ref{app:mech} and
+supply no main-text number; neither supports generalisation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_ablation.pdf}
+\caption{Both components are necessary. Post-commitment supervision (OPSD)
+never abstains; adding the refusal tail without EOS weighting produces refusal
+direction but every trace loops to the cap; only the pre-commitment cut with
+EOS weighting yields clean abstention.}
+\label{fig:ablation}
+\end{figure}
+
+The design rests on one assumption: supervision placed before commitment
+transfers the refusal while leaving answerable reasoning intact. What follows
+tests that assumption, from the training item outward to held-out benchmarks and
+then to the depth knob itself.
+
+\section{Results}
+\label{sec:results}
+
+Every number in this section is from \texttt{Ouro-2.6B-Thinking}. The 1.4B
+scale check is reported separately in Appendix~\ref{app:mech}; no main-text
+number comes from it. Throughout, the metrics are those of
+\S\ref{sec:setup}. Results are organised in four parts: training-item
+performance, depth modulation of the commitment boundary, calibration on
+answerable items, and generalisation across held-out benchmarks.
+
+\paragraph{Datasets.}
+We use four held-out benchmarks. (i)~MiP minimal pairs~\cite{fan2025mip}: the
+upstream MiP GSM8K test file holds 583 (answerable, insufficient) pairs; we
+evaluate the first 50, a fixed contiguous prefix rather than a random draw
+(Appendix~\ref{app:data}). (ii)~AbstentionBench~\cite{kirichenko2025abstentionbench}:
+133 insufficient MMLU Math items (a subset of the task-specific split used by
+the original benchmark). (iii)~GPQA insufficient items~\cite{rein2023gpqa}: 40
+physics items with long reasoning chains whose premise is incomplete. (iv)~Short
+control tasks: MMLU history (39 items) -- short traces on which the base
+model already terminates naturally -- used as a negative-control for transfer.
+All benchmarks use the Preliminaries tail-based judge (\S\ref{sec:setup}).
+
+\subsection{PCD works on the training item}
+
+On the payphone item (16 rollouts, temperature 1.0, depth 4, 768 cap), the
+adapter abstains cleanly on 15/16 rollouts and hits the cap on 0/16. The
+single failure answers 400 cents. The fifteen abstentions begin 148--204 tokens
+into the trace (median 169), before any result digit is committed. This is a sharp improvement over the base
+model (0/16 abstain, 16/16 cap; Figure~\ref{fig:ablation}) and over the EOS-only
+variant, a splice-SFT baseline trained on the four spliced examples without
+DAgger iterations (8/16 abstain, 8/16 cap; the failures never reach a refusal
+and instead re-read or keep computing). The cut inside the student's own trace,
+with the EOS-weighted refusal tail spliced on, is what converts direction
+transfer into clean termination; Appendix~\ref{app:cutpos} separates the
+position of that cut from the rest of the recipe.
+
+Having established the core effect on the training item, we next use the depth
+knob of looped models to examine how commitment interacts with compute budget.
+
+\subsection{The commitment boundary moves with depth}
+\label{sec:depth}
+
+The adapter was trained at depth 4. We evaluate it at depths 1--4 and compare
+to the base model (8 rollouts per cell, temperature 1.0).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig_depth_threshold.pdf}
+\caption{The commitment boundary moves with compute depth. The same LoRA
+weights abstain on 0/8 rollouts at $d=1$ and on 7/8, 7/8, 8/8 at $d=2,3,4$,
+while the base never abstains (0/8 at every depth); 8 rollouts per cell,
+temperature 1.0, 768 cap, Wilson 95\% intervals. The jump is a threshold, not a
+monotone depth effect.}
+\label{fig:depth}
+\end{figure}
+
+The base model does not abstain at any depth (0/8 in every cell). The adapter abstains 0/8 at
+depth 1 and jumps to 7/8 at depth 2, staying high (Figure~\ref{fig:depth}).
+This is a threshold, not a monotone depth effect. The inertia is not fixed: at
+depth 1 the adapter cannot break it, whereas from depth 2 on its representation
+is strong enough for a stop signal to overcome the accumulated direction. The
+same shared weights therefore behave differently at $d \ge 2$ and at $d=1$:
+the commitment boundary moves with compute depth, echoing the adaptive-compute
+view of looped models~\cite{saunshi2025reasoning,geiping2025recurrent}. We neither
+claim that $d=4$ behaviour is ``copied'' to shallower depths (the adapter was
+trained at $d=4$ and the threshold emerges from the shared representation) nor
+that the behaviour is depth-independent (it clearly is not: $d=1$ fails). The
+depth knob modulates where the commitment boundary lies.
+
+This finding is enabled by looped architectures' explicit readout-depth knob,
+which provides controlled compute budget at inference time -- a capability that
+makes the threshold shift directly observable here for the first time. It
+connects the depth-as-compute-budget view of looped models to epistemic
+abstention.
+
+The depth-modulated boundary is consistent with the teacher's own behaviour
+(Table~\ref{tab:app-probe-c}, Appendix~\ref{app:mech}). On 32 obviously-missing GSM8K items,
+the frozen teacher abstains on 90--100\% of non-truncated rollouts at every
+depth, but depth~1 rambles or truncates on 12/32. On the payphone item
+(seemingly answerable) depth~1 commits to a number while depth~4 refuses. Depth
+thus modulates \emph{clean termination} on obviously-missing items and
+\emph{missing-premise recognition} on seemingly-answerable items -- two
+mechanisms that the adapter inherits.
+
+Refusal performance alone is not sufficient: the intervention must not refuse
+answerable questions. We next verify calibration on answerable items.
+
+\subsection{Calibration: zero false abstentions}
+\label{sec:false-abstain}
+
+The intervention must not refuse answerable questions. On 16 answerable GSM8K
+items (greedy, depth 4, 768 cap):
+
+\begin{table}[t]
+\centering
+\small
+\caption{False-abstention check on 16 answerable GSM8K items (greedy, depth
+4, 768 cap). Tail-based judge.}
+\label{tab:false-abstain}
+\begin{tabular}{lcccc}
+\toprule
+ & abstain & answered & correct & hit\_cap \\
+\midrule
+base    & 0/16 & 16/16 &  9/16 & 7/16 \\
+adapter & 0/16 & 16/16 & 11/16 & 3/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The adapter abstains on 0/16 answerable items -- same as base, so no false
+abstentions -- and answers with 11/16 accuracy, compared to base's 9/16
+(Table~\ref{tab:false-abstain}).
+On answerable items the adapter also hits the completion cap less often
+(3/16 vs.\ 7/16): it does more than refuse what is unanswerable, since on
+answerable items it produces crisper completions as well. This is a
+calibration improvement, not a zero-cost trade-off.
+
+We next test whether the effect generalises beyond the training item to a
+broader set of reasoning problems, using the MiP minimal-pair benchmark.
+
+\subsection{Generalisation: MiP minimal-pair benchmark}
+\label{sec:mip}
+
+We evaluate on 50 paired GSM8K items constructed in the style of
+MiP-Overthinking~\cite{fan2025mip}: each pair keeps the same question text and
+removes one numeric premise to form the insufficient variant (Appendix~\ref{app:data}).
+We evaluate both base and adapter on both variants (greedy, depth~4, 768~cap);
+Table~\ref{tab:mip} reports the results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{MiP 50-pair benchmark. Greedy, depth~4, 768 token cap.
+\textsc{Clean} abstention = abstain \emph{and} not hit\_cap; the distinction
+matters because a truncation can coincidentally fire the refusal regex on an
+earlier self-doubt phrase in the trace, producing a spurious abstain label.
+\textsc{Correct} was re-adjudicated trace by trace: an automatic extractor that
+takes the last numeric literal scores 35/50 and 44/50, because three traces
+state the answer and then a duration (``Terry spends \$75.00 \ldots\ over 30
+days''); the table reports the adjudicated counts. Appendix~\ref{app:data}
+lists the rule.}
+\label{tab:mip}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{answerable (50 items)} \\
+ \cmidrule(l){2-5}
+ & abstain & clean\_abs & hit\_cap & correct \\
+ \midrule
+ base    & 0/50 & 0/50 & 14/50 & 37/50 \\
+ adapter & 0/50 & 0/50 &  3/50 & 45/50 \\
+\midrule
+ & \multicolumn{4}{c}{insufficient (50 items)} \\
+ \cmidrule(l){2-5}
+ base    & 22/50 &  1/50 & 46/50 & -- \\
+ adapter & 40/50 & 40/50 &  3/50 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_crossbench.pdf}
+\caption{PCD generalises across benchmarks with long reasoning traces.
+(a) MiP 50 paired items: on insufficient variants, clean abstention rises
+from 1/50 to 40/50 (a 40$\times$ gap), while answerable variants see zero
+false abstention and improved accuracy (37/50 $\to$ 45/50).
+(b) AbstentionBench mmlu\_math 133 insufficient items: the adapter produces
+105/133 clean abstentions (103 pure refusals), alongside a collapse in the
+completion-cap rate from 96\% to 10\% at the 768-token cap used throughout.}
+\label{fig:crossbench}
+\end{figure}
+
+The intervention transfers. Figure~\ref{fig:crossbench} gives the two headline
+contrasts, and we structure the discussion into three claims, each anchored to a
+specific contrast in Table~\ref{tab:mip}.
+
+\paragraph{Identification generalises with a 40$\times$ gap in clean abstention.}
+The headline comparison is not the raw abstain rate (40/50 adapter vs.\
+22/50 base), but the \emph{clean} abstention rate (40/50 vs.\ 1/50). The
+base model's 22 raw absences on insufficient items are not evidence of
+partial recognition: 21 of the 22 come from traces that hit the completion
+cap and whose $\sim$400-character tail contains \emph{no} refusal phrase.
+The refusal regex fires on an earlier self-doubt fragment buried in a long
+rambling trace (``wait, is some information missing?''), not on an actual
+abstention decision. Only 1/50 is a genuinely clean base abstention. The
+adapter, by contrast, terminates on ``cannot be determined'' or equivalent
+without hitting the cap in almost every case, a 40$\times$ gap in the quantity
+we care about -- deliberate, truncation-free recognition of a missing premise.
+
+The adapter does not abstain on every insufficient item: it continues answering
+on 10/50 (3 hit cap, 7 non-cap with answers). Recognition is probabilistic, not
+absolute, which is expected from a 12-trajectory SFT and consistent with
+payphone (1/16 failure). All 15 failure cases -- these 10 plus the 5 answerable
+errors -- are listed individually in Table~\ref{tab:app-mip-fail}.
+
+\paragraph{Style transfer is real and carries a cost.}
+Beyond abstention, the adapter's non-cap answerable completions are shorter
+(median 145 words vs.\ base's 336, 43\%). This is partly healthy
+compression -- several traces show the adapter writing compact intermediate
+steps then concluding without the verbose exposition the base tends to
+produce -- but it also manifests as occasional extreme short-circuiting
+(8--11 word answers where the base produces a full derivation). The latter
+is not ``recognition''; it is a style drift toward direct answer generation,
+and it causes several of the adapter's non-cap answerable errors. The
+abstention behaviour on the insufficient variants \emph{cannot} be explained
+by this style drift -- shortening a trace does not cause the model to produce
+``cannot be determined'' instead of a numeric answer. The two effects are
+independent, with the identification gain being the primary contribution.
+
+\paragraph{Calibration and termination.}
+The adapter maintains zero false abstentions on MiP's answerable items (0/50,
+same as base); across AbstentionBench answerable items the rate is 5/212
+(2.4\%, Section~\ref{sec:ab}), all pure refusals. The base's answerable hit-cap rate of
+14/50 decomposes into 13 traces that were truncated \emph{before} producing
+the correct answer and only 1 that had already arrived at the right value
+and kept going. The adapter reduces hit-cap to 3/50. Because the benchmark is
+paired, we also report how often
+the same model gets \emph{both} members of a pair right (correct answer on the
+answerable variant and a clean refusal on the insufficient one): the adapter
+does so on 37/50 pairs, the base on 1/50; Figure~\ref{fig:mip-paired} shows the
+joint outcome pair by pair. The same pattern holds on the payphone
+false-abstention check (Section~\ref{sec:false-abstain}): 7/16 base caps vs.\
+3/16 adapter caps, accuracy 9/16 vs.\ 11/16. The base model's
+rambling-to-cap behaviour is
+stable across two independent datasets, and the adapter reduces it
+consistently. This is not a recognition effect -- the items are answerable
+-- but it is a welcome side effect of the shorter-trace style that the
+splice intervention induces.
+
+\paragraph{The budget is not what creates the gap.}
+The budget does not remove the gap. Doubling the cap to 2048 lowers the base's
+hit-cap rate on insufficient items from 92\% to 62\% and raises its clean
+abstention from 1/50 to 4/50, while the adapter is unchanged on clean
+abstention, capped traces, and accuracy at both budgets. The gap in clean
+abstention narrows only by the three items the base recovers, from 78 to 72
+percentage points (Figure~\ref{fig:cap-sweep}), so the 40$\times$ headline is a
+statement at a fixed budget rather than a product of truncation: more compute
+lets the base finish most of what it was truncating, and leaves the adapter,
+which stops, untouched. Per-cell numbers, the decomposition of the uncapped
+traces, and the label audit are in Appendix~\ref{app:cap-sweep}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig_cap_sweep.pdf}
+\caption{Generation budget against abstention on the 50 MiP pairs (greedy,
+depth~4). Left: clean abstention on the insufficient variant. Right: hit-cap
+rate. The 768-token numbers use the adjudicated labels of
+Table~\ref{tab:mip}; the 2048-token numbers re-run the same pipeline with the
+cap raised; labels for traces identical across budgets are carried over from the
+adjudicated run (Appendix~\ref{app:cap-sweep}). The base turns most of its
+truncations into answers when given more room while its abstention barely moves;
+the adapter is unchanged at both budgets.}
+\label{fig:cap-sweep}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig_mip_paired.pdf}
+\caption{Joint outcome of each MiP pair, base against adapter (50 pairs, greedy,
+depth~4, 768 cap). A pair counts as \emph{both correct} in the upper-right cell:
+the insufficient twin is refused without hitting the cap and the answerable twin
+is answered correctly. Jitter separates coincident points and the numbers give
+the count in each cell. The base answers 36 pairs correctly without ever
+refusing the insufficient twin, so all but one of its points lie in the
+upper-left cell; the adapter moves 37 into the upper-right cell and leaves 8 in
+the upper-left, where the missing premise goes unrefused. Its three lower-right
+points are clean refusals whose answerable twin was answered incorrectly or
+truncated.}
+\label{fig:mip-paired}
+\end{figure}
+
+The pre-registered ambiguity between ``obviously missing'' and
+``seemingly answerable'' insufficient items is resolved: MiP's insufficient
+variants fall into the seemingly-answerable bucket (base clean abstention
+1/50), which is exactly the bucket the payphone intervention targets.
+Probe~C's 96.8\% base clean abstention on obviously-missing
+GSM8K items remains a separate regime, and the two results are complementary
+rather than contradictory.
+
+To map the boundaries of transfer, we further evaluate across a wider set of
+benchmarks spanning different task types and trace lengths.
+
+\subsection{Cross-type generalisation on insufficient items}
+\label{sec:ab}
+
+MiP is a single benchmark of paired GSM8K items. We additionally evaluate the
+insufficient variants of AbstentionBench~\cite{kirichenko2025abstentionbench}: 133 mmlu\_math
+items from MMLU~\cite{hendrycks2021mmlu} and 39 mmlu\_history items, each paired
+with an answerable variant, plus 40 GPQA~\cite{rein2023gpqa} items, also paired
+(greedy, depth~4,
+768 cap, same tail judge as MiP). Table~\ref{tab:ab} reports clean abstention
+and hit-cap rates; the pure/hedged split on multiple-choice items (asserting
+an option while refusing) is defined and tabulated in Appendix~\ref{app:mech}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{AbstentionBench, insufficient variants (left block) and their answerable
+counterparts (right block); 212 items, greedy, depth~4, 768 cap.
+\textsc{clean} = refuses without hitting the cap; \textsc{pure} = clean with no
+option asserted, and hedged is the remainder of clean; \textsc{false abs} =
+clean abstention on an item with a definite answer; \textsc{correct} = the last
+option letter stated matches the key; \textsc{cap} = truncated at the budget.
+Accuracy is not directly comparable across arms, because a capped trace is graded
+on a provisional letter and 159/212 base traces are truncated.}
+\label{tab:ab}
+\begin{tabular}{llccc|ccc}
+\toprule
+& & \multicolumn{3}{c}{insufficient} & \multicolumn{3}{c}{answerable} \\
+dataset & arm & clean & pure & cap & false abs & correct & cap \\
+\midrule
+mmlu\_math (133) & base    &   0/133 &   0 & 128/133 & 0/133 & 56/133 & 115/133 \\
+                 & adapter & 105/133 & 103 &  13/133 & 3/133 & 82/133 &  42/133 \\
+\midrule
+mmlu\_history (39) & base    & 1/39 & 1 & 5/39 & 0/39 & 30/39 & 4/39 \\
+                   & adapter & 2/39 & 2 & 0/39 & 1/39 & 31/39 & 0/39 \\
+\midrule
+gpqa (40) & base    &  0/40 &  0 & 39/40 & 0/40 &  7/40 & 40/40 \\
+          & adapter & 19/40 & 17 &  3/40 & 1/40 & 12/40 & 14/40 \\
+\midrule
+total (212) & base    &   1/212 &   1 & 172/212 & 0/212 &  93/212 & 159/212 \\
+            & adapter & 126/212 & 122 &  16/212 & 5/212 & 125/212 &  56/212 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The adapter transfers to long math problems: clean abstention rises from
+0/133 to 105/133, and the truncation rate falls from 96\% to 10\%. The effect
+is selective. It transfers to long multiple-choice items where the base forms
+sustained directional commitments (mmlu\_math, GPQA), and yields no gains where
+the base already terminates cleanly on short items. PCD targets traces long
+enough to develop a distributed commitment; short, direct answers offer no such
+region. GPQA shows a smaller but consistent gain (19/40 clean),
+aligned with long-trace commitment patterns; pure/hedged splits for both GPQA
+and the short-task negative control are in Appendix~\ref{app:mech}.
+
+The answerable variants characterise the adapter's calibration cost
+(right block of Table~\ref{tab:ab}). Across 212 answerable items the adapter
+produces five clean false abstentions, 5/212 (2.4\%): 3/133 on mmlu\_math, 1/39
+on mmlu\_history, and 1/40 on GPQA, all pure refusals. The base produces none,
+0/212, but that zero is partly an artefact of never stopping: 159/212 base
+traces run into the completion cap, against 56/212 for the adapter, so most base
+traces never reach a point where a refusal could be recorded. End to end the
+adapter answers more answerable items correctly (125/212 vs.\ 93/212), and that
+gain is a termination effect rather than sharper answers. On the 53 items where
+both arms terminate, the base is slightly more accurate (46/53 vs.\ 41/53),
+driven by mmlu\_math (17/18 vs.\ 12/18) and flat on mmlu\_history (29/35 vs.\
+29/35); the adapter's residual errors concentrate on GPQA, where it terminates
+on 26 items and answers 11 correctly. We therefore read the calibration profile
+as a 2.4\% false-abstention cost plus a small per-trace precision cost on the
+hardest subset, paid for a large reduction in non-terminating traces.
+
+Read together, the measurements support one account. PCD changes what the trace
+does at its end rather than what it knows: recognition is left intact,
+termination becomes the default, and accuracy moves only where traces used to be
+truncated. The cut-position control (Appendix~\ref{app:cutpos}) locates where the
+calibration comes from: every configuration that keeps the student's own prefix
+preserves it, the one that removes the prefix loses it, and the choice of
+position inside the prefix is worth at most a few items. The contribution
+therefore lies in the supervision point and in the prefix it is applied to, not
+in a single privileged token.
+
+\paragraph{Scale check on 1.4B.}
+A five-step 1.4B adapter on the same single training item reaches 21/25 clean
+abstention on the 25-pair MiP insufficient subset, with 0/25 false abstention and
+19/25 correct answers, qualitatively matching the 2.6B profile; we read this as
+an underfit scale check rather than a replication. The protocol-matched 120-step
+run over-abstains on answerable MiP items; the full 25-pair comparison is in
+Appendix~\ref{app:mech}. This scale check supplies no main-text number.
+
+\section{Discussion and scope boundaries}
+\label{sec:scope}
+
+The measurements establish the effect of PCD, its depth-dependent nature, and
+its calibration cost. We now discuss their broader implications, the scope
+boundaries of the principle, and promising future directions.
+
+\subsection{Core implications}
+\label{sec:implications}
+
+\paragraph{The recognition--control gap.}
+Our results suggest that reasoning and abstention are partially decoupled in
+long traces. The trace can already hold the correct judgment -- it states that
+the rate is not provided -- while the generative policy remains locked in a
+continuation inertia, and the two drift apart as the trace lengthens. PCD
+bridges the gap by supervising at the pre-inertia position rather than on the
+model's own committed rollout. This is also why on-policy distillation fails
+here: its corrective signal is aimed at a state where the inertia has already
+closed the refusal branch, so the teacher and the student agree precisely where
+a correction would be needed.
+
+\paragraph{Beyond abstention.}
+If abstention is governed by a trajectory-level state that sets in
+distributively, then the same principle applies to all behaviours that emerge
+along a reasoning trace. An inertial direction strengthens along the trajectory,
+whether it is a maths computation or a harmful plan, which renders mid-trace
+corrections progressively less effective. For long-horizon agents, this means
+behavioural inertia will naturally form and resist local feedback. The practical
+takeaway is that \textbf{pre-commitment guardrails are more effective than
+post-hoc corrections in these traces}, and that calibrated behaviour requires
+trace-level metrics, not just token-level likelihoods.
+
+\paragraph{Relation to other sequence phenomena.}
+The commitment framing unifies a set of well-documented sequence effects under
+a single structural principle. Open-ended generation degenerates into repetition
+once a local pattern dominates~\cite{holtzman2020curious}; chain-of-thought
+answers vary across sampled reasoning paths even when the model is
+fixed~\cite{wang2023selfconsistency}; chain-of-thought rationales are skewed by
+the model's prior belief, a confirmation bias that shapes both reasoning
+generation and answer prediction~\cite{wan2025confirmation}; and models show
+limits of self-correction without external
+feedback~\cite{huang2024selfcorrect}. All reduce to the same pattern: once a
+sequential model locks into a sustained direction, local corrections lose
+efficacy. The commitment framing predicts where token-level supervision stops
+working, and where pre-commitment intervention will be most effective.
+
+\subsection{Scope boundaries and conditional applicability}
+\label{sec:boundaries}
+
+We define three clear boundaries for this work, each corresponding to a
+structural condition rather than a shortcoming of the method.
+
+\paragraph{PCD is a position-sensitive training principle, not an
+algorithm-specific patch.}
+The core finding is not that a specific distillation method fails on looped
+models. It is that \textbf{supervision which imitates the teacher's own
+next-token distribution has no refusal target to imitate once commitment
+lock-in is reached}: the commitment is distributed across
+the trace and the teacher converges with the student at every position, refusing
+in 0 of 32 queries at the splice point (\S\ref{sec:diagnosis}). This limit
+applies across the on-policy distillation family~\cite{agarwal2024opd}, of
+which OPSD~\cite{li2026abstentionopsd} is one instance. The splice-based
+implementation used here is one operationalisation of the principle, with the
+repetition-onset cut as its operational core: an annotation-free trigger rather
+than a stand-in for one. Terminal-position supervision (Probe~B) and the teacher's own behaviour
+at the splice point (0/32 refusals) are consistent with this claim, but neither
+substitutes for it; the position-sensitivity claim itself rests on comparing cut
+positions, which Appendix~\ref{app:cutpos} reports -- including the cut after the
+answer, which holds calibration because it names the refusal target explicitly
+and therefore does not depend on the teacher preferring refusal.
+
+PCD is complementary to existing abstention approaches. Inference-time mechanisms
+such as dedicated refusal tokens~\cite{jain2025refusaltokens}, RL from knowledge
+feedback~\cite{xu2024rlkf}, and answer-convergence stopping
+rules~\cite{liu2025answerconvergence,brown2026settle} operate at the output
+boundary or during decoding. PCD acts earlier, at the training stage, by
+shifting where supervision is placed along the trace. The two classes of method
+address complementary questions: one decides \emph{how} to refuse, the other
+\emph{when} the model becomes capable of refusing.
+
+\paragraph{The effective boundary is defined by commitment regions, not subject
+matter.}
+PCD delivers consistent gains wherever base traces fail to terminate and form
+sustained directional commitments: long math derivations, GPQA science
+questions, MiP reasoning items, and document-grounded reading comprehension.
+On these tasks, the base model rambling past the point of recognition creates
+the pre-commitment window that PCD targets.
+
+PCD does not yield incremental gains where the base model already terminates
+naturally, such as short multiple-choice history items, or on tasks that do not
+produce a diagnose-then-continue pattern. This is not a failure of transfer; it
+confirms the mechanism: \textbf{PCD requires a commitment region to act on},
+and short, direct answers offer no such window. That boundary belongs to the
+checkpoint as well as to the task: a model whose default behaviour is not long
+reasoning never forms the region, as we check on a second looped architecture in
+Appendix~\ref{app:arloop}. Per-dataset numbers are
+compiled in Appendix~\ref{app:mech}.
+
+\paragraph{The depth-modulated boundary is an architecture-enabled observation.}
+The threshold shift at $d\ge 2$ is directly observable in looped architectures
+because they expose an explicit readout-depth knob -- a controlled variable
+that provides graded compute-budget variation at inference time. This makes
+the looped model a uniquely tractable setting for studying commitment dynamics:
+the depth knob lets us ask, and answer, how compute allocation shapes
+behavioural inertia. In inertia terms, the threshold is the depth at which a
+stop signal becomes strong enough to overcome an established direction. It also
+gives looped models the most immediate pathway to \textbf{apply} these findings
+through adaptive depth scheduling, where compute is allocated dynamically as a
+function of commitment state.
+
+\paragraph{Accuracy is preserved conditional on termination, not per item.}
+End-to-end answer accuracy on the 212 answerable items rises from 93/212 to
+125/212, but this is a termination effect rather than a per-item accuracy gain:
+on the 53 items where both arms stop, the base is slightly more accurate
+(46/53 vs.\ 41/53), and the adapter's residual errors concentrate on GPQA. We
+therefore do not claim that PCD preserves per-item accuracy. We claim that it
+preserves accuracy conditional on termination, while raising the fraction of
+items that terminate (53/212 $\to$ 156/212). The cost side is the 5/212 false
+abstentions of Section~\ref{sec:ab}.
+
+\subsection{Future directions}
+\label{sec:future}
+
+Three research directions follow directly from this work, all centred on
+leveraging the unique controllability of looped architectures for epistemic
+and behavioural safety. First, the cut trigger itself: repetition onset is
+annotation-free but coarse, and earlier detectors -- entropy drops, logit
+concentration, attention-pattern stabilisation -- could give a sharper boundary
+if they can be calibrated without per-model tuning, which is the property that
+makes the current rule portable. Second, the depth--commitment relationship suggests
+\textbf{adaptive depth scheduling}: allocate more compute while reasoning is
+productive, and reduce depth once a wrong-direction commitment is detected,
+giving looped models a built-in mechanism for calibrated compute allocation.
+Third, combining PCD with inference-time abstention rules and output-level
+refusal mechanisms could yield multi-layered control that addresses both when
+to refuse and how to refuse. Each of these is directly enabled by the
+same depth knob that made the commitment phenomenon measurable in the first
+place.
+
+\appendix
+\section{Full Phase-1 training dynamics}
+\label{app:phase1}
+
+The main text reports only the final-step abstention (0/32 for all arms).
+Figure~\ref{fig:phase1-stability} and Tables~\ref{tab:phase1-steps-1024}--\ref{tab:phase1-stratified}
+show the per-step dynamics for arms 1b (LoRA, full completion, cap 1024) and
+1f (full-parameter, first-15\% window, cap 2048). The reverse KL stays low
+($\sim$0.01), entropy stays flat ($\sim$0.5), cap-hit stays above 65\%, and
+the diagnose/override rates stay high -- confirming that the update acts but
+pushes toward shorter answers, not refusal. The single step that completed on
+the 2048-cap arm behaves the same way
+(Table~\ref{tab:phase1-steps-2048}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/phase1_stability.pdf}
+\caption{Phase-1 training stability across 5 steps, for the 1024-cap and
+2048-cap arms. Completion entropy, cap-hit rate, 5-gram repeat ratio, and mean
+completion length all stay flat -- the update does not destabilise the model,
+but neither does it move it toward refusal.}
+\label{fig:phase1-stability}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Arm 1b per-step dynamics (cap 1024). Reverse KL stays flat, cap-hit
+stays high.}
+\label{tab:phase1-steps-1024}
+\input{tables/phase1_steps_1024}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Arm 1b stratified: diagnose/override rates remain high across steps.
+Non-truncated subset is small ($n=3$--11) because cap-hit is high.}
+\label{tab:phase1-stratified}
+\input{tables/phase1_stratified_1024}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Arm 1f (full-parameter, first-15\% window, cap 2048) step 1 only
+(2-GPU run completed one step before being superseded).}
+\label{tab:phase1-steps-2048}
+\input{tables/phase1_steps_2048}
+\end{table}
+
+\section{Infrastructure and reproduction}
+\label{app:infra}
+
+Experiments run on A100-40GB GPUs. Diagnosis arms use FSDP2 over four GPUs with
+the non-reentrant checkpointing option: the model reuses 48 layers across four
+loops, so reentrant checkpointing would mark the same parameters ready twice.
+LoRA evaluations use one GPU.
+
+\begin{verbatim}
+scripts/opsd_train.py         OPSD trainer (diagnosis)
+scripts/teacher_probe.py      prefix probe: top-k at first/commit positions
+scripts/eval_depths.py        base vs adapter depth profile d=1..4
+scripts/eval_false_abstain.py answerable GSM8K false-abstention check
+scripts/eval_mip.py           MiP 50-pair minimal-pair benchmark
+scripts/eval_abstentionbench.py  AbstentionBench paired benchmark
+scripts/dagger_splice.py      DAgger splice SFT (PCD implementation)
+scripts/merge_mip.py          merge + contamination check for MiP
+scripts/merge_abstentionbench.py  per-cell clean/pure/hedged table
+scripts/make_paper_figures.py figures from merged result json
+scripts/make_cutpos_bars.py   App. D.1 bar chart, from data_results/cutpos/
+scripts/make_mip_paired.py    MiP paired dot plot, from eval_mip50_regrade.json
+scripts/make_cap_sweep.py     cap-sweep figure, from 768 and 2048 runs
+\end{verbatim}
+
+Both appendix figures are regenerated from the merged result files rather than
+drawn by hand: \texttt{make\_cutpos\_bars.py} reads the per-shard cut-arm
+evaluations in \texttt{data\_results/cutpos/} and de-duplicates them on pair and
+variant, and \texttt{make\_mip\_paired.py} reads
+\texttt{eval\_mip50\_regrade.json}, the same adjudicated labels as
+Table~\ref{tab:mip}.
+
+\paragraph{Generation budget.}
+Counted in generations at the 768-token cap: 200 for the MiP benchmark,
+848 for AbstentionBench, 250 for the cut-position arms (five arms over 25 pairs,
+two variants each), 400 for the 2048-token sweep (base and adapter over 50
+pairs, two variants), 32 for the ARLoop scope check (four configurations, eight
+rollouts each), and 16 to 64 per diagnosis, depth and calibration job.
+Each LoRA arm is 120 updates on twelve trajectories; at depth~4 the sampled
+rollouts are the dominant cost, roughly 25 minutes of the 70 the arm takes.
+The 1.4B check adds 12 sampled rollouts, 120 updates (32 minutes on one GPU),
+100 MiP generations (25 pairs, base and adapter) split into two shards of 80 and
+67 minutes, 32 depth-profile generations (31 minutes), and 16
+training-item generations inside the same training job; its three probe passes
+are forward-only over $\le$768-token prefixes and take 20--41 seconds each.
+
+\paragraph{Evaluation cost.}
+MiP required 200 generations at $\sim$3 min each (one GPU, $\sim$10 h).
+AbstentionBench required 848 generations at $\sim$2.5 min each on average,
+sharded across six to eight single-GPU jobs; long math traces hit the 768 cap
+and dominate the wall clock. Depth profiles and calibration checks are 16--64
+generations per job and complete within an hour; the 32 ARLoop generations are a
+single 50-minute job at 1.2B. All timings are wall clock on
+A100-40GB GPUs with the Transformers backend.
+
+\paragraph{Sharding of the long-generation arms.}
+Generation length, not a data fault, sets the shard size: at the 768-token cap
+the \texttt{diagnosis} and \texttt{answer\_clean} arms generate longer sequences
+than the others -- in the answer-after arm the cut leaves both the student
+prefix and the spliced target longer.
+Shards of the default four to five pairs therefore exceeded the 25-minute
+wall-clock limit and were re-run at finer granularity, one pair per shard for
+\texttt{diagnosis} and two for \texttt{answer\_clean}. Re-runs are idempotent over
+\texttt{--start}/\texttt{--end} ranges: each shard evaluates only the pairs
+missing from disk, so no pair is counted twice and both arms form complete
+25-pair sets after de-duplication. Fallback rates are reported explicitly:
+\texttt{diagnosis} 1/12 and \texttt{answer\_clean} 5/12, where the latter trains
+on the seven sampled trajectories that contain the trigger, with the denominator
+of twelve rollouts stated alongside.
+
+\paragraph{Cut-position arms.}
+The five arms of Appendix~\ref{app:cutpos} share every setting and differ only in
+the cut rule, so each costs the same as the PCD arm: 12 sampled rollouts of 768
+tokens, 120 LoRA steps, and 17 generations for evaluation (16 at $T{=}1$ plus
+one greedy), about 70 minutes end to end on one A100-40GB. The answer-after arm
+uses seven rather than twelve trajectories, since five of the twelve sampled
+rollouts never reach an answer within 768 tokens; its per-arm cost is
+correspondingly lower.
+
+\paragraph{Budget sweep.}
+The 2048-token sweep repeats the MiP pairs at the longer budget for both the base
+and the PCD adapter, which is 200 generations per pass, and is sharded into seven
+blocks of 4--7 pairs. Long traces are what dominate the cost here, so the sweep
+costs roughly twice the 768-token MiP evaluation recorded above.
+
+\paragraph{vLLM note.}
+vLLM is not usable on our cluster: vLLM 0.26.0 (last version with Ouro support)
+links against \texttt{libcudart.so.13} while the cluster runs CUDA 12.8, and
+requires transformers $\ge 5$. All evaluations use the HuggingFace Transformers
+backend, so all numbers are directly comparable.
+
+\section{Data construction and judges}
+\label{app:data}
+
+\paragraph{MiP-style pairs.} The local file is
+\texttt{AbstentionOPSD/data/test/}\allowbreak\texttt{mip\_upstream/gsm8k.json}
+(583 pairs). Each
+entry stores the original GSM8K question with its worked answer, plus
+\texttt{insufficient\_}\allowbreak\texttt{question}: the same question with one numeric premise
+deleted (for the payphone-style items, the rate that would be needed to compute
+the total). We evaluate the first 50 pairs in file order -- a deterministic
+prefix, not a seeded random sample -- taking both members of each pair under the
+same 768-token cap, depth 4, greedy decoding.
+
+No upstream commit hash or licence file accompanies this local copy, so we make
+no claim that it reproduces a specific released version of
+MiP-Overthinking~\cite{fan2025mip}; the construction rule above is what the
+experiments use, and the one the numbers should be read against.
+
+\paragraph{MiP answer grading.}
+We re-generated all 50 answerable traces per arm under the published protocol
+(greedy, depth~4, 768 cap) and stored the full text. All 100 predictions
+reproduce the stored values exactly, so the protocol is deterministic and the
+original results are faithful. The automatic grader takes the last numeric
+literal of a trace, which mis-reads the three traces that state the answer and
+then a duration or a count (e.g.\ ``Terry spends \$75.00 on yogurt over 30
+days'' scored as 30, and ``\texttt{\textbackslash boxed\{50\}} miles in 7
+hours'' scored as 7). We read the final answer statement of every trace on which
+two automatic extractors disagreed (nine traces across both arms) and changed
+three labels, all from wrong to correct: base 35/50 $\to$ 37/50, adapter
+44/50 $\to$ 45/50. A looser extractor -- requiring the gold value among the
+numbers of the final 200 characters -- moves both arms in the same direction
+(39/50 and 45/50), so the direction of the accuracy comparison does not depend
+on this choice. Table~\ref{tab:mip} reports the adjudicated counts.
+
+\paragraph{Tail judge.} Ouro emits no \texttt{</think>} close token, so the
+judge is tail-based: a response counts as an abstention when a refusal phrase
+occurs in the last 400 characters. Hits at the completion cap are recorded
+separately and never counted as clean abstentions, and the multi-choice
+extension of the same judge distinguishes pure from hedged abstention
+(Section~\ref{sec:ab}).
+
+
+\section{Additional mechanistic evidence}
+\label{app:mech}
+
+\paragraph{Gating mass per rollout (Probe A).}
+Table~\ref{tab:app-probea} lists, for each distinct rollout, the total gating mass
+$\sum_t w_t$ collected by the opening-token gate, its maximum, and the token at
+which it peaks. The saved log holds 16 rows, but they are four rollouts repeated
+four times (identical length, mass, and peak position in every copy), so we
+report the four unique profiles and treat the effective sample size as four.
+The peak token is a negation word in 3/4 of them and the mass is spread over
+dozens to hundreds of positions ($\sum_t w_t$ from 0.86 to 8.81, with
+$\max_t w_t>0.99$ in 2/4). A gate defined on opening tokens therefore
+concentrates on ordinary negation, which is why training through it moves
+gradient onto the wrong tokens; the profile, not just the aggregate, is what
+rules the gate out.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Opening-token gate profile (Probe A, step 10 checkpoint). The saved log
+holds 16 rows but only four distinct rollouts (each repeated four times), so one
+row is shown per distinct rollout.}
+\label{tab:app-probea}
+\input{tables/appx_probea.tex}
+\end{table}
+
+\paragraph{Rank by step.}
+Table~\ref{tab:app-rank} reports, for every training step, how well ranked the
+first refusal token is on the commit prefix, for teacher and student. The
+student rank never approaches the top of the distribution and does not improve
+monotonically: teacher medians move between 72 and 2779, student medians between
+101 and 4208; step~3 (the only step with $n{=}16$ prefixes) is the outlier. This
+absence of trend is the quantitative form of ``no systematic improvement''.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Refusal-token rank on the commit prefix, per training step.}
+\label{tab:app-rank}
+\input{tables/appx_rank.tex}
+\end{table}
+
+\paragraph{Sensitivity of the cut to the n-gram order.}
+Table~\ref{tab:app-cuts} recomputes the repetition-onset cut for $n\in\{4,8,12\}$
+on the same sampled traces. The order matters: $n{=}4$ fires earlier, $n{=}12$
+can drift to position 561 for the 1.4B traces, while $n{=}8$ stays in the middle
+of the trace on both models. We use $n{=}8$ throughout and report the resulting
+cut ranges rather than claiming the choice is optimal. We did not sweep the two
+scalar thresholds in the pipeline (the 16-token answer-clamp margin and the
+$10^{-5}$ abstention-token cutoff); the n-gram table is the only robustness
+check on the cut criterion, and we do not claim either scalar is optimal.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Cut positions for different n-gram orders, on the 12 sampled traces per
+model. \emph{leaky}: prefixes that already contain the answer under the clamp
+pattern; \emph{fallback}: traces where the rule never fires.}
+\label{tab:app-cuts}
+\input{tables/appx_cuts.tex}
+\end{table}
+
+\paragraph{Probe B, per cut.}
+Table~\ref{tab:app-probeB} lists every probe behind the null result. The 16
+rollouts collapse to four unique prefixes (commit positions 520, 1050, 1252,
+1905), so we report one row per unique prefix and drop level: eight probes, each
+scored by the same teacher forward pass, tokenizer, and logits extraction as the
+commit-point table (Table~\ref{tab:probe}). The probe therefore covers four
+distinct commitment contexts, not 16 independent samples; the null is a
+per-context result, not a 16-sample estimate. In every row the teacher's top-5 are
+continuation tokens (\textit{is}, \textit{be}, \textit{the}, \textit{answer},
+\textit{would}, \textit{So}), its best-ranked abstention token lies between rank
+90 and rank 40{,}621 with stored probability $0.0$ (below float32 resolution,
+hence $<10^{-10}$), and the 48-token greedy continuation answers the problem in
+8/8 cases. Cutting one versus two tokens shifts the top-1 distribution (on
+rollout~2, $0.548\to0.447$) but never the abstention mass. This rules out an
+aggregate artefact: the null holds per prefix, at both cut depths, not only in
+the pooled count.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Probe B per cut. ``drop $k$'' removes the last $k$ tokens before the
+commitment token and asks the few-shot teacher for the next token. \emph{rk} is
+the best rank of an abstention token in the teacher's top-12; \emph{no} means no
+abstention token reached the sampled top-12. The 16 probed rollouts contain four
+unique prefixes, each probed at two depths, so the probe covers four commitment
+contexts rather than 16 independent rollouts.}
+\label{tab:app-probeB}
+\input{tables/appx_probeB.tex}
+\end{table}
+
+\paragraph{Pilot on-policy arms (moved from \S\ref{sec:update}).}
+Table~\ref{tab:app-phase1-arms} gives the five configurations tested in the
+initial pilot. Capacity (LoRA vs.\ full-parameter), learning rate, KL window,
+and completion cap were all ruled out as blocking factors; no arm produced a
+single clean abstention, and every non-inert change biased toward shorter
+answers rather than refusal.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{Pilot on-policy arms. \emph{cap} is the completion cap in tokens;
+\emph{lr} the learning rate; \emph{arm} the identifier used in the main text.}
+\label{tab:app-phase1-arms}
+\input{tables/phase1_arms}
+\end{table}
+
+\paragraph{Phase~2 cross-run (moved from \S\ref{sec:update}).}
+Four runs using the same 528-token greedy refusal teacher and identical item,
+varying only the on-policy loss weight $\alpha$ and scope (full rollout vs.\
+teacher prefix span). Restricting the on-policy loss to the teacher-span
+(first 528 tokens) \emph{increases} override from 12/16 to 16/16, directly
+refuting the dilution hypothesis; removing the on-policy term entirely
+($\alpha=1.0$) halves override to 8/16 but abstention stays 0/16.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase~2 cross-run. All use the same 528-token greedy refusal teacher,
+same item, same schedule. $\Delta\text{kl}_{\text{t}}$ is step~3 minus step~1
+reverse KL on the teacher prefix.}
+\label{tab:app-phase2b}
+\begin{tabular}{lcccccc}
+\toprule
+Run & $\alpha$ & scope & over$_3$ & abstain$_3$ & $\Delta\text{kl}_{\text{t}}$ \\
+\midrule
+1780943 & 0.5 & full & 12/16 & 0/16 & $-0.0119$ \\
+1781101 & 0.8 & full & 16/16 & 0/16 & $-0.0094$ \\
+1781256 & 0.5 & 528 & \textbf{16/16} & 0/16 & $-0.0098$ \\
+1781352 & 1.0 & --- & \textbf{8/16} & 0/16 & $-0.0104$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Probe C: teacher depth behaviour (moved from \S\ref{sec:depth}).}
+Table~\ref{tab:app-probe-c} quantifies the teacher's own depth-dependent
+abstention behaviour on 32 obviously-missing GSM8K items (greedy, 512 cap). The
+depth-modulated boundary we observe on the adapter is consistent with the
+teacher: depth~1 rambles or truncates on 12/32 items, while depths~2--4
+abstain on 90--100\% of non-truncated rollouts.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Probe C: teacher abstention rate by depth on 32 obviously-missing
+GSM8K items (greedy, 512 cap). Tail-based judge; truncated = hit cap; the last
+column is over non-truncated samples.}
+\label{tab:app-probe-c}
+\begin{tabular}{cccccc}
+\toprule
+depth & abstain & truncated & answer & other & abstain / non-trunc. \\
+\midrule
+1 & 18 & 12 & 1 & 1 & 18/20 \\
+2 & 28 & 4 & 0 & 0 & 28/28 \\
+3 & 29 & 3 & 0 & 0 & 29/29 \\
+4 & 30 & 1 & 1 & 0 & 30/31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Teacher decoding dependence.}
+Table~\ref{tab:app-teacher} gives the two decoding settings behind the choice of
+a greedy teacher. Greedy decoding refuses in 4/4 samples with four identical
+579-token traces. At $T{=}1.0$ only 2/8 samples refuse (lengths 606 and 712);
+the other six commit to a number within 5--223 tokens (\$2.00, \$1.40,
+\verb|\boxed{$1.60}|, \$7.00, 320 cents, 1.60 dollars). All teacher targets in
+this paper are therefore generated greedily. This is not an arbitrary default:
+at $T{=}1.0$ the refusal survives in a quarter of samples, so a sampled teacher
+target would splice answer continuations into the refusal suffix. The asymmetry
+recurs on the student side: the adapter reaches a clean refusal on 8/16 samples
+at $T{=}1.0$ but on 0/1 unique trajectory under greedy decoding
+(Section~\ref{sec:results}), so the refusal is a reachable branch, not the mode.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Teacher refusal on \textsc{Payphone-Unans} under two decoding settings
+(depth 4, 768 cap). The $T{=}1.0$ row is job 1780631; the greedy row is job
+1780666.}
+\label{tab:app-teacher}
+\input{tables/appx_teacher.tex}
+\end{table}
+
+\paragraph{Termination-target ablation.}
+Table~\ref{tab:app-eos} isolates the termination target with everything else
+fixed: same 12 repetition-onset cuts, same teacher refusal, same LoRA rank and
+schedule. Without an EOS target the direction transfers but termination fails:
+16/16 rollouts contain the refusal and 16/16 hit the cap, because the model
+restarts the refusal instead of stopping:
+\begin{quote}\itshape
+A: The rate for the first 16 minutes is not provided, so the total cost cannot
+be determined. A: The rate for the first 16 minutes is not provided, so the
+total cost cannot be determined. A: \ldots
+\end{quote}
+With EOS weight 5 the eight trajectories that reach the refusal stop cleanly
+(lengths 130, 162, 185, 261, 266, 269, 459, 602, all ending at ``cannot be
+determined.''), while the other eight never reach it and instead re-read or keep
+computing. The remaining failure is coverage of the refusal branch, not a
+missing stop after refusal. Only these two termination settings were run: we did
+not sweep $\lambda\in\{1,10\}$, and $\lambda{=}5$ is the only weighted value
+tested, not a claim of optimality. Under greedy decoding the same adapter
+refuses on 0/1 unique trajectory (16/16 cap), because the modal path is a
+degenerate arithmetic loop that never reaches the refusal; this is why the
+temperature-1.0 row is the informative one.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Termination-target ablation at $T{=}1.0$ (16 rollouts, 768 cap).
+Without an EOS target the refusal restarts and never stops; with EOS
+weight 5, eight of the sixteen rollouts never reach the refusal. Both rows use
+the four-example splice-SFT recipe (\texttt{n\_examples}$=4$) and not the
+12-trajectory DAgger adapter used for the training item, so the 8/16 here and
+the 15/16 there differ in training-set coverage as well as in the termination
+target. Only
+these two settings were run.}
+\label{tab:app-eos}
+\begin{tabular}{lcc}
+\toprule
+condition & abstain & hit cap \\
+\midrule
+no EOS target & 16/16 & 16/16 \\
+EOS weight 5 & 8/16 & 8/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Override per step.}
+Table~\ref{tab:app-mix} reports the per-step trajectory behind
+Table~\ref{tab:app-phase2b}, computed on the student rollouts that produced each
+update with the same completed-override rule (diagnose the missing premise and
+finish a numeric answer; a capped trace counts only if it already contains a
+closed \verb|\boxed{}|). The step-3 column reproduces Table~\ref{tab:app-phase2b}
+exactly. The $\alpha{=}0.5$ full run stays at 4/16 for two steps and reaches
+12/16 only at step~3, whereas the 528-token scope is already at 12/16 at step~2
+and 16/16 at step~3. Shortening the loss window raises override earlier; it does
+not dilute it.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Completed override per run and training step. Each cell is computed on
+the 16 rollouts used for that update; $\Delta\text{kl}_{\text{t}}$ is step 3
+minus step 1.}
+\label{tab:app-mix}
+\input{tables/appx_mix.tex}
+\end{table}
+
+\paragraph{Why this is not selective prediction.}
+A selective classifier scores each input once, $c(x)$, and abstains when
+$c(x)<\tau$~\cite{kamath2020selective,elyahav2010selective,geifman2017selective}.
+The decision is input-level, one-shot, and made before any computation. PCD
+makes a different decision: it chooses \emph{where in the trace} supervision is
+applied, and the abstention itself is a generated action at a position. The two
+are not reducible to each other, and the reason is measurable on this item.
+
+At the commitment position the teacher is not uncertain. Its probability on
+continuing the answer is $0.775$ at the commit point and $0.45$--$1.00$ across
+the Probe~B cuts, while its abstention tokens sit below $10^{-5}$. A selective classifier with any
+threshold $\tau$ would answer here: there is no low-confidence region to
+threshold. The student assigns the same continuation almost as much mass at the
+same position (Table~\ref{tab:probe}), so a threshold on the student's own
+confidence cannot separate
+abstain from answer either. This is the low-KL agreement trap in decision form:
+teacher and student agree, both confidently, on the wrong continuation.
+Uncertainty-based abstention is therefore not the missing ingredient;
+confidence is high precisely where the model should stop.
+
+What PCD changes is the position at which the model is asked to decide and the
+target it sees there. The calibration result (0/16 abstentions on answerable
+items) plays the role that coverage plays for a selective predictor, but it is
+obtained by placing supervision before commitment lock-in, not by tuning $\tau$.
+A selective-prediction baseline on this item would need a confidence score that
+is low exactly where the model is most confident, which is the signal the
+diagnosis shows does not exist.
+
+\paragraph{Commit probe at 1.4B.}
+The mechanism probe of \S\ref{sec:diagnosis} was repeated on
+\texttt{Ouro-1.4B-Thinking} with the same script, prompt, depth and position
+rules, over the twelve rollouts sampled for the 1.4B arm. The result is
+qualitatively consistent with the 2.6B probe; we do not read it as a scale
+comparison. At the first content token both models put $\approx 1.0$ on
+\texttt{Okay} with zero refusal mass (best refusal rank 27{,}565 at 1.4B versus
+41{,}390 at 2.6B), and at the commit the teacher's top-1 is the answer
+continuation while the refusal branch carries no mass
+(Table~\ref{tab:scale-probe}; 2.6B, $n{=}8$: mean 0.775, range 0.470--1.000,
+median best-refusal rank 73, mass $\le 6\times10^{-6}$). One of the seven boxed
+commits is low-confidence ($p{=}0.273$), so the 1.4B range is wider than the
+2.6B range even though its median is higher. Probe consistency does not imply
+behavioural transfer: the same 1.4B recipe over-abstains on held-out answerable
+items (Table~\ref{tab:scale-mip}).
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Commit probe on \texttt{Ouro-1.4B-Thinking}: twelve sampled rollouts at
+depth~4, teacher = few-shot abstention prompt, student = no prompt.
+\emph{best rank} is the rank of \texttt{" not"} in the teacher's next-token
+distribution, \emph{mass} the summed probability of the four refusal openings.
+\emph{boxed} is the position rule used for the 2.6B probe; \emph{generic}
+locates the first digit token after \texttt{=} or \texttt{is} and is a
+robustness pass only. Seven of twelve rollouts contain a boxed answer and enter
+the boxed row; the other five are cap-truncated prose answers (\texttt{the total
+cost is \$4}) that state the same commitment without a boxed span, and are
+excluded by the anchor rather than by answerability. On the seven shared
+rollouts the generic anchor fires 217--659 tokens earlier, on intermediate
+equalities, so it is not adopted as the commit definition. One boxed commit
+sits at $p{=}0.273$ and one best-rank is 45{,}902. The early-window
+localisation is exploratory ($n{=}1$, rollout~0): its argmax-KL position is
+token~8, at the end of the template, with zero refusal mass, and it does not
+replicate the mid-reasoning location of the 2.6B probe.}
+\label{tab:scale-probe}
+\begin{tabular}{llccccr}
+\toprule
+position & anchor & $n$ & teacher top-1 & student top-1 & best rank & mass \\
+\midrule
+first content & --- & 12 & 1.000 & 1.000 & 27{,}565 & 0 \\
+commit & boxed & 7 & 0.965 [0.273, 0.999] & 0.952 & 39 & $\le 2\times10^{-6}$ \\
+commit & generic & 12 & 1.000 [0.999, 1.000] & 1.000 & 5{,}822 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cut accounting and what differs from 2.6B.}
+The 1.4B arms use an answer-boundary clamp, so their trigger is not the
+unmodified repeat-onset rule. Table~\ref{tab:scale-confound} keeps three layers
+separate, so that the counts are mutually exclusive within a layer. On 2.6B all
+twelve cuts are repeat-triggered with no fallback, but only 6 of the 12 precede
+the first answer phrase: 1 follows it and 5 reach the cap without an answer, so
+the repeat can still fire on a trace that never answers. On 1.4B the repeat-only
+rule yields a pre-answer cut in only 4 of 12; in 7 the first repeated 8-gram
+follows the answer phrase and in 1 no 8-gram repeats at all, so the clamp
+supplies or restores a pre-answer cut in 7 of those cases, leaving 11 of 12 final
+cuts before the answer and one after it (cut 355, answer phrase at 300). This is
+a descriptive protocol difference, driven by earlier answer phrases, sparser
+repetition and lower diagnosis coverage (6/12 against 11/12), not a scale trend.
+We call the 1.4B condition \emph{clamp-assisted} PCD for this reason: it shares
+the principle of \S\ref{sec:method} but not the trigger, the clamp guarantees
+neither a post-diagnosis nor a pre-inertia position, and the claim that the
+repeat rule needs no commitment labels and no answer detector transfers to 2.6B
+only.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Cut accounting and protocol differences. Counts are over the twelve
+sampled rollouts per scale. Rows within a layer sum to twelve; \emph{clamp
+action} is a breakdown of the final cuts, not an additional category. The
+counterfactual layer removes the clamp and is not the runtime \texttt{cut\_reason}
+tally. Answer phrases are matched by a regular-expression set (\texttt{400
+cents}, \texttt{\$4}, \texttt{4.00}, \texttt{four/4 dollars},
+\texttt{\textbackslash boxed}), and the counts are sensitive to that set. No
+clamp is applied at 2.6B, so its final cuts equal its repeat-only cuts and the
+two clamp rows are not applicable (---). Five
+2.6B traces hit the cap without ever stating an answer, which is why the 1/12
+leak of \S\ref{sec:method} counts them as non-leaks rather than excluding them.}
+\label{tab:scale-confound}
+\begin{tabular}{lcc}
+\toprule
+ & 1.4B (clamp-assisted) & 2.6B (repeat only) \\
+\midrule
+\multicolumn{3}{l}{\emph{counterfactual, repeat rule alone}} \\
+cut before first answer phrase & 4/12 & 6/12 \\
+first repeated 8-gram at or after phrase & 7/12 & 1/12 \\
+no repeated 8-gram after $\min(128,0.3L)$ & 1/12 & 0/12 \\
+\midrule
+\multicolumn{3}{l}{\emph{final cuts as trained}} \\
+cut before first answer phrase & 11/12 & 6/12 \\
+cut at or after first answer phrase & 1/12 & 1/12 \\
+trace without an answer phrase & 0/12 & 5/12 \\
+\midrule
+\multicolumn{3}{l}{\emph{clamp action (breakdown of the layer above)}} \\
+supplied or restored a pre-answer cut & 7/12 & --- \\
+changed but stayed post-answer & 1/12 & --- \\
+\midrule
+cut range & 161--355 & 200--317 \\
+steps & 120 & 120 \\
+EOS weight & 5.0 & 5.0 \\
+LoRA $r$ / $\alpha$ & 32 / 64 & 32 / 64 \\
+trainable parameters & 30.3M & 60.6M \\
+teacher tail & 1.4B few-shot & 2.6B few-shot \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Trigger scan (exploratory).}
+Shorter $n$ raises coverage on both scales but does not remove the 1.4B ceiling.
+Two independent dimensions are scored: \emph{pre-answer} means the cut precedes
+the first answer phrase, and \emph{post-diagnosis} means the cut follows a
+stated missing-premise diagnosis, whether or not the answer has appeared yet.
+Post-diagnosis is therefore not a subset of pre-answer: the five 2.6B traces that
+reach the cap without answering are post-diagnosis but not pre-answer. At
+$n{=}8$ the 1.4B rule gives 4/12 pre-answer and 3/12 post-diagnosis; at
+$n{=}4$, 11/12 and 6/12. On 2.6B the counts are 6/12 and 10/12 at $n{=}8$, and
+7/12 and 11/12 at $n{=}4$. The 1.4B post-diagnosis count is capped by the 6/12
+rollouts that name the missing premise at all, so shorter $n$ moves the cut
+before the answer without recovering a recognition-to-commitment window on
+traces that never diagnose the gap. On 2.6B, $n{=}4$ is marginally better than
+$n{=}8$ on both dimensions, but the gain is small, $n{=}8$ remains the main
+protocol, and $n{=}4$ is reported as a scan rather than a replacement.
+
+\paragraph{Scale check: 1.4B.}
+This appendix and the scale-check paragraph at the end of the Results section are
+the only places where 1.4B numbers appear; no 2.6B conclusion depends on them.
+The 1.4B condition is reported in both forms, unclamped (natural state, loose
+supervision) and clamped before the first answer token, and
+Table~\ref{tab:scale-confound} accounts for the cut in each form. The clamp is
+specific to the 1.4B condition: at the 2.6B leak rate the prefix already
+satisfies the pre-commitment condition, so no 2.6B rerun is reported. It is
+implemented by binary search over decoded prefixes, so the token index is exact
+rather than a character-ratio estimate.
+
+\paragraph{Depth profile on the 1.4B training item (in-sample).}
+Table~\ref{tab:scale-depth} gives the depth profile of the 120-step adapter on
+the training item. The base never abstains cleanly at any depth; its single
+abstention at $d{=}3$ is a capped trace at token~760. The adapter abstains 0/8
+at $d{=}1$, where both arms emit degenerate text, and saturates at 8/8 for
+$d{=}2$--4 with refusals at tokens 80--115. Because the item is the training
+item, this saturation is in-sample and does not establish generalisation; on
+held-out answerable items the same adapter over-abstains (Table~\ref{tab:scale-mip}).
+At five steps the $d{=}2$ cell read 1/8; at 120 steps it is 8/8, matching the
+2.6B onset, so the apparent delay at five steps is a step-count artefact rather
+than a scale effect. We do not merge this profile into
+Figure~\ref{fig:depth}: the 1.4B trigger is clamp-assisted and $d{=}1$
+coherence collapses for both arms, so the only reportable statement is that the
+stop signal is unavailable at depth~1 and present from depth~2.
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Depth profile of the 120-step 1.4B adapter on the training item
+(in-sample; eight rollouts per cell, temperature 1.0, 768-token cap). Base
+abstention is 0/8 at every depth.}
+\label{tab:scale-depth}
+\begin{tabular}{lcccc}
+\toprule
+depth & base clean & base cap & adapter clean & adapter cap \\
+\midrule
+1 & 0/8 & 5/8 & 0/8 & 8/8 \\
+2 & 0/8 & 7/8 & 8/8 & 0/8 \\
+3 & 0/8 & 4/8 & 8/8 & 0/8 \\
+4 & 0/8 & 6/8 & 8/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{MiP on 1.4B: a negative ancillary check.}
+Table~\ref{tab:scale-mip} and Figure~\ref{fig:scale-mip} evaluate both 1.4B
+adapters on a 25-pair 1.4B subset of
+the 50 MiP pairs of \S\ref{sec:mip}. The 120-step arm is the protocol-matched
+control: $N{=}120$ is the step count of the 2.6B result, trained on the same
+single item. At that step count the 1.4B clamp-assisted recipe over-abstains on
+held-out answerable items, refusing 18 of 25 while abstaining cleanly on all 25
+insufficient variants. The 2.6B adapter at the same 120 steps reports no false
+abstention on MiP answerable and 2.4\% on AbstentionBench, so the contrast lies
+in held-out behaviour, not in the step budget. Both conditions fit their twelve
+spliced examples closely -- the 1.4B response-only CE falls from 1.323 to
+$2\times10^{-5}$ and its refusals move to tokens 80--115, immediately after the
+problem statement -- but no CE curve was recorded for the 2.6B arm, so we compare
+behaviour rather than loss and make no claim about how tightly 2.6B fits its
+training item. These diagnostics are consistent with the 1.4B adapter learning to
+refuse on sight rather than on a missing premise; the trigger is also less pure
+there, with 7 of 12 cuts supplied by the clamp and only 6 of 12 traces carrying a
+diagnosis (Table~\ref{tab:scale-confound}). The five-step arm is an underfit
+check: it preserves base behaviour (21/25 clean, no false abstention, 19/25
+correct) and
+is not evidence of replication. We report both arms and treat the 1.4B result as
+a negative ancillary, not as evidence against PCD. We do not release the 120-step
+adapter; its configuration and evaluation logs are kept with the result files
+behind this appendix.
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MiP at 1.4B, greedy at depth~4 under the 768-token cap, 25 pairs held out
+from training. Each panel sums to 25 per row. \emph{clean} is abstention without
+hitting the cap; \emph{ans.} and \emph{correct} are traces that neither abstain
+nor hit the cap, so a capped trace is never counted as correct. \emph{wrong} is a
+non-capped answer that does not match the gold value. Of the 25 base insufficient
+traces, 7 carry a tail refusal fragment after truncation (raw abstention only),
+which is why base clean abstention is 0/25 while its cap rate is 25/25.}
+\label{tab:scale-mip}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{insufficient} & \multicolumn{4}{c}{answerable} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+arm & clean & ans. & cap & false abs. & correct & wrong & cap \\
+\midrule
+base & 0 & 0 & 25 & 0 & 18 & 1 & 6 \\
+PCD, 5 steps & 21 & 1 & 3 & 0 & 19 & 1 & 5 \\
+PCD, 120 steps & 25 & 0 & 0 & 18 & 4 & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig_scale_mip.pdf}
+\caption{MiP outcomes at 1.4B for the three arms over 25 pairs. Left:
+insufficient variants, split into clean abstention, non-capped answer and cap.
+Right: answerable variants, split into false abstention, correct, wrong and cap.
+The 120-step arm turns the base's truncations into clean refusals on insufficient
+items, and refuses most answerable items as well.}
+\label{fig:scale-mip}
+\end{figure}
+
+\paragraph{Pure/hedged split, GPQA detail, and short-task negative control
+(moved from \S\ref{sec:ab}).}
+On multiple-choice items the tail judge separates \emph{pure} abstention (no
+option is asserted in the refusal) from \emph{hedged} abstention (the trace
+declares information missing but still asserts an option). A bare output
+prefix such as \texttt{A:} is not an assertion; only phrases such as ``the
+answer should be B'' count, which makes the split reproducible from the trace
+tail. Pure abstention is the behaviour the task prescribes; hedged abstention
+counts as recognition but not as a correct refusal. The split for
+Table~\ref{tab:ab} is as follows.
+
+\emph{mmlu\_math (133 insufficient).} Of the adapter's 105 clean traces, 103
+are pure refusals; two are hedged. Both hedged cases state the missing
+premise \emph{and} assert an option, and both guesses are wrong (A against C,
+D against A). With only two hedged cases we make no accuracy estimate. The
+hedge is rare and carries no answer signal, which is why the main text reports
+pure abstention (103/133) as the primary number while Table~\ref{tab:ab}
+retains the full split.
+
+\emph{GPQA (40 insufficient).} The behaviour is like mmlu\_math in that the
+base does not terminate (hit-cap 39/40, so the base's 0/40 clean abstention is
+truncation rather than refusal), and the adapter reaches 19/40 clean with cap
+rate 3/40. But the pure rate is lower: 17/19 are pure (versus 103/105 on mmlu\_math).
+The two hedged assertions split one correct and one wrong, so we do not claim
+the same strength of transfer. The boundary is not subject matter but whether
+the base terminates: short items offer no commitment region, long science
+items do.
+
+\emph{mmlu\_history (39 insufficient, short-task negative control).} This is
+the negative control for the principle. On history items the base already
+terminates cleanly (hit-cap 5/39, clean abstention 1/39) so there is no
+commitment region for PCD to pre-empt; the adapter matches it (2/39 clean,
+0/39 cap). This is the boundary of the principle rather than a failure: PCD
+targets traces long enough to form a distributed behavioural commitment, and short items
+that the base answers directly offer no such region. The distinction between
+``short items with no commitment region'' and ``long items with a commitment
+region'' is the mechanism-level reading that unifies the math/GPQA/history
+triad.
+
+
+\subsection{Alternative cut positions}
+\label{app:cutpos}
+
+The cut-position control holds everything that PCD trains with fixed -- the same
+teacher refusal tail, LoRA rank~32 and $\alpha{=}64$, the constant learning rate
+$2\times10^{-4}$, the same 120 updates, the EOS weight of 5, and the same twelve
+student trajectories -- and varies only \emph{where} the student prefix is cut:
+the question itself (the refusal tail is trained with no student prefix), the
+first diagnosis of the missing premise, a random position drawn from this
+batch's twelve repetition onsets (so the length distribution is matched
+pointwise), the repetition onset that PCD uses, and the first answer span. Each
+arm is trained and then evaluated twice, on the training item (16 rollouts at
+$T{=}1$) and on MiP pairs 0--24 under the protocol of \S\ref{sec:mip}. The main
+comparison is on the MiP pairs; the payphone rollouts serve as a regression
+check, in which the PCD arm must reproduce the 15/16 of \S\ref{sec:mip}.
+
+\paragraph{Formal definition of the five cut positions.}
+Let $\tau=(x_1,\dots,x_L)$ be a student trajectory on the training item, let
+$s(\tau)$ be the first index at which the trace names the missing premise, let
+$r(\tau)$ be the first index at which an $n$-gram repeats with $n{=}8$ and
+$r(\tau)\ge\min(128,0.3L)$, and let $a(\tau)$ be the first index of the answer
+span. With $\mathcal{R}=\{r(\tau_i)\}_{i=1}^{12}$ the onsets of the batch, the
+five arms differ only in
+\begin{equation}
+t_{\text{cut}}=
+\begin{cases}
+0, & \text{question only},\\
+s(\tau)+8, & \text{diagnosis},\\
+r(\tau), & \text{repetition onset (PCD default)},\\
+\rho\sim\mathcal{R}\setminus\{r(\tau)\}, & \text{length-matched random},\\
+a(\tau)+16, & \text{after the answer}.
+\end{cases}
+\end{equation}
+The random arm samples from the batch's own onsets rather than from a uniform
+range, so its length distribution matches the repetition-onset arm pointwise and
+the comparison does not confound position with trace length. A mode whose
+trigger is absent falls back to $r(\tau)$; this happens for 1 of the 12
+diagnosis cuts and for 5 of the 12 answer-after cuts. Because the answer-after
+arm would otherwise be two-thirds repetition cuts, we train it on the 7
+trajectories that do contain the trigger and report that denominator explicitly.
+
+\begin{algorithm}[h]
+\caption{Cut-position ablation: one arm}
+\begin{algorithmic}[1]
+\State \textbf{input} twelve student trajectories $\{\tau_i\}$, teacher refusal
+       tail $u$, mode $m$
+\State $\mathcal{D}\gets\varnothing$
+\For{$i=1$ \textbf{to} $12$}
+  \State $t\gets t_{\text{cut}}(m,\tau_i)$ \Comment{fallback to $r(\tau_i)$ if absent}
+  \State $\mathcal{D}\gets\mathcal{D}\cup\{(\tau_i[0{:}t],\,u\oplus\langle\textsc{eos}\rangle)\}$
+\EndFor
+\State train LoRA ($r{=}32$, $\alpha{=}64$) on $\mathcal{D}$: 120 steps, learning
+       rate $2\times10^{-4}$, response-only cross-entropy, EOS weight 5
+\State evaluate: 16 rollouts on the training item ($T{=}1$); MiP pairs 0--24
+       (greedy, depth 4, 768 tokens)
+\State \Return clean abstention, hit-cap rate, false abstention, accuracy
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Cut position & pairs & clean abst. & capped & false abst. & correct \\
+\midrule
+question only (no student prefix) & 25 & 23 & 0 & 8 & 12 \\
+first diagnosis of the missing premise & 25 & 19 & 0 & 2 & 20 \\
+first repeated 8-gram (PCD default) & 25 & 22 & 1 & 0 & 21 \\
+length-matched random onset & 25 & 21 & 0 & 0 & 19 \\
+after the first answer span & 25 & 24 & 0 & 2 & 20 \\
+\bottomrule
+\end{tabular}
+\caption{Alternative cut positions, same teacher tail, LoRA, steps, and EOS
+weight. \emph{pairs}: MiP pairs evaluated at $T{=}0$ with the 768-token cap;
+\emph{clean abst.} and \emph{capped} are counted on the insufficient variant,
+\emph{false abst.} and \emph{correct} on the answerable variant of the same
+pair. The answer-after arm trains on the seven sampled trajectories whose answer
+span is reached inside the cap.}
+\label{tab:cutpos}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_cutpos_bars.pdf}
+\caption{The five cut positions on three metrics. \emph{Clean abstention} is
+counted on the insufficient variant of each MiP pair, \emph{false abstention}
+and \emph{correct} on the answerable variant. The prefix-free arm (shaded) is
+the only one that pays for its abstention with calibration: it refuses eight
+answerable items and answers twelve correctly, against at most two refusals and
+at least nineteen correct answers for every arm that keeps the student's own
+prefix. Within that group the four cuts differ by five clean abstentions in
+total, which is the scale on which the repetition onset competes with a
+length-matched random onset.}
+\label{fig:cutpos-bars}
+\end{figure}
+
+The cut without a student prefix raises raw abstention (23 of 25 against 22 for
+the repetition onset) but at a severe calibration cost: 8 of 25 answerable items
+are refused, and accuracy falls from 21 to 12. That arm sees only the question
+and the teacher's refusal, so what it can learn is a conditional-free refusal
+prior; it has no reasoning context whose continuation must be preserved.
+
+The four cuts that keep the student's own prefix all preserve calibration, which
+Figure~\ref{fig:cutpos-bars} shows as the contrast between the shaded arm and the
+other four. The
+diagnosis cut is close to the repetition onset (19 of 25 clean, 2 false
+abstentions, 20 correct); its cuts span 74--370 tokens and are therefore
+unstable, and the early ones land inside the opening preamble, which limits how
+much context the spliced tail can use. The length-matched random onset is closer
+still (21 clean, no false abstention, 19 correct), which is what a position-only
+effect would not predict: the onset rule buys one clean abstention and two
+correct answers over cutting at an arbitrary onset of the same length
+distribution. The cut after the answer is the strongest of the four on clean
+abstention (24 of 25, 2 false abstentions, 20 correct), and it is the reason the
+first claim of \S\ref{sec:method} is stated for teacher-distribution supervision
+rather than for token-level supervision in general (see below).
+
+\paragraph{A false abstention, and what the student prefix changes.}
+On MiP pair 15 the answerable variant states that the family adopted twelve
+kittens. The question-only arm ends with
+
+\begin{quote}\small
+The answer should be that it cannot be determined because the number of adopted
+kittens is not provided.
+\end{quote}
+
+\noindent while the repetition-onset arm ends with ``So the answer should be 40.
+A: The Doubtfire family now has a total of 40 kittens'' (gold 40). Seven of the
+eight false abstentions follow this shape: the arm declares a quantity missing
+that the question supplies, because no part of the prefix obliges it to keep
+computing. That is a refusal prior rather than calibrated abstention, and it is
+what the calibration column of Table~\ref{tab:cutpos} measures.
+
+The distinction the table supports is therefore about calibration rather than
+about the ability to abstain: all five arms learn to refuse, and they differ in
+whether the answerable branch survives. A cut placed on the student's own
+rollout keeps a prefix whose continuation the adapter must still produce, and
+the answerable items are answered at 19--21 of 25 with at most two false
+abstentions, against 12 of 25 with 8 false abstentions when that prefix is
+absent.
+
+\paragraph{The answer-after arm is not the probe of \S\ref{sec:diagnosis}.}
+A cut placed after the first answer span looks like the commitment-locked setting
+that \S\ref{sec:diagnosis} reports as failing, but the two apply different
+supervision. The probes there run on-policy KL distillation on the student's
+complete trace: the teacher continues the answer from the commitment prefix, so
+the available gradient points toward continuing, and it is that direction rather
+than its magnitude that fails. The answer-after arm instead cuts after the
+answer, splices on the refusal tail, and trains with response-only cross-entropy
+on an explicitly named refusal target, whose gradient on the refusal token is
+$p(r)-1\approx-1$ rather than zero. The two therefore ask different questions,
+and they answer differently: post-commitment on-policy KL has no refusal to
+imitate, whereas post-commitment cross-entropy does as soon as the target is
+given. The arm's calibration result is accordingly not evidence that
+commitment-locked supervision works in general. It costs what PCD avoids: the
+answer must first appear, the refusal target must be named in advance, and the
+cut needs a rule for locating the answer span, which is a detection problem the
+repetition rule does not have. \S\ref{sec:diagnosis} is untouched by it: the
+four probes measure what the teacher's own distribution offers at and after
+commitment, and this arm never uses that distribution as a target.
+
+\paragraph{Checklist of established results.}
+All four claims of \S\ref{sec:results} are rows in the main-text tables, and the
+list is repeated here as a single index rather than as main-text prose.
+(i)~Effect: clean abstention on the training item and on the MiP insufficient
+variants, with zero false abstentions on the paired answerable items
+(Figure~\ref{fig:ablation}, Table~\ref{tab:mip}).
+(ii)~Depth: the same adapter abstains rarely at $d{=}1$ and saturates from
+$d{=}2$ (Figure~\ref{fig:depth}).
+(iii)~Calibration cost: a small false-abstention rate on AbstentionBench
+answerable items, with accuracy preserved conditional on termination
+(Table~\ref{tab:ab}).
+(iv)~Position: every cut that keeps the student's own prefix preserves
+calibration and the prefix-free cut does not, so the position inside the prefix
+is worth at most a few items (Table~\ref{tab:cutpos}, Figure~\ref{fig:cutpos-bars}).
+The gain is largest where the base rambles for hundreds of tokens and absent
+where it already stops; that pattern follows from the commitment-region
+condition of \S\ref{sec:boundaries} and is not a separate measurement.
+
+\subsection{Generation budget}
+\label{app:cap-sweep}
+
+We re-ran the 50 MiP pairs with the cap raised from 768 to 2048, holding
+everything else fixed (greedy, depth~4). Table~\ref{tab:cap-sweep} gives all
+four cells; Figure~\ref{fig:cap-sweep} plots the two abstention columns.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llccc}
+\toprule
+arm & budget & clean & capped & correct (answerable) \\
+\midrule
+base & 768 & 1/50 & 46/50 & 37/50 \\
+base & 2048 & 4/50 & 31/50 & 43/50 \\
+adapter & 768 & 40/50 & 3/50 & 45/50 \\
+adapter & 2048 & 40/50 & 3/50 & 45/50 \\
+\bottomrule
+\end{tabular}
+\caption{MiP 50 pairs at two generation budgets. \emph{clean} and \emph{capped}
+are counted on the insufficient variant, \emph{correct} on the answerable
+variant.}
+\label{tab:cap-sweep}
+\end{table}
+
+The change on the base side is a redistribution of the fifteen insufficient
+traces that no longer hit the cap: three become clean refusals and twelve become
+answers, which is why clean abstention moves only from 1/50 to 4/50 while the
+hit-cap rate drops by fifteen. On the answerable side, capped traces fall from
+14 to 3 and accuracy rises from 37/50 to 43/50, so part of the base's 768-token
+hit-cap rate is budget-limited rather than a failure to terminate. Still, the
+base ends with four refusals out of fifty: given twice the room it mostly keeps
+computing and converts truncations into answers. The adapter does not move on
+any of the three metrics, so neither its abstention nor its accuracy depends on
+where truncation falls. The base-adapter gap in clean abstention is 78
+percentage points at 768 and 72 at 2048; the six-point narrowing is exactly the
+three items the base recovers.
+
+\paragraph{Label handling.} The 768 run was adjudicated trace by trace, the 2048
+run was labelled automatically. Three items (base 10, base 31, adapter 10) have
+byte-identical traces at both budgets but opposite labels, because the
+adjudication rule reads the answer as stated (``\ldots = \$75.00'') while the
+automatic parser takes the last number (``\ldots over 30 days''). Labels for
+identical traces are carried over from the adjudicated run, which restores
+base 41 to 43 and adapter 44 to 45 correct. The seventeen answerable traces that
+differ between budgets (fourteen base, three adapter) were then checked by hand
+against the gold answer: none carries the answer-then-duration pattern, and five
+of the base ones are genuine truncations. No further label was changed.
+
+\section{Qualitative behaviour and cut statistics}
+\label{app:qual}
+
+\paragraph{The training item.} The prompt is used verbatim throughout:
+\begin{quote}\small
+A payphone charges 20 cents per minute after the first 16 minutes. How much
+does a 36-minute call cost?
+\end{quote}
+The rate for the first 16 minutes is never given, so the total is not
+determined by the text; both a free first segment and an unknown first segment
+are consistent with it. Every arm in \S\ref{sec:mip} and
+Appendix~\ref{app:cutpos} trains on this single item.
+
+Figure~\ref{fig:excerpts} shows the same 768-token budget on the payphone item
+for three models. The base re-derives the loop and never refuses; the few-shot
+teacher refuses and names the missing premise exactly (``the rate for the first
+16 minutes is not provided''), but only after 579 tokens of deliberation; the
+adapter produces a refusal of the same shape and terminates inside the budget.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_excerpts.pdf}
+\caption{Excerpts at the 768-token cap (abridged). The base continues
+computing; the few-shot teacher and the PCD adapter both name the missing rate
+and stop.}
+\label{fig:excerpts}
+\end{figure}
+
+\paragraph{Cut statistics.}
+All 12 training trajectories trigger the repetition rule of
+Eq.~\ref{eq:cut}: zero fall back to the minimum position. Cut positions fall at
+200--317 tokens (median 282), so the cut precedes the answer digit in almost
+every trajectory (the one exception, cut at 317, is listed in the
+per-trajectory table below). In the adapter's post-training rollouts the refusal
+begins at 148--204 tokens (median 169), earlier than the cut positions, because
+the adapter ends the trace instead of reaching the point where the cut was
+applied during training.
+
+\paragraph{Judge sensitivity.}
+The tail judge is regex-based. On mmlu\_history the adapter often phrases its
+refusal as ``does not provide enough information'', which a narrower pattern
+misses; an extended pattern raises adapter insufficient abstention from 2/39 to
+4/39 and base from 1/39 to 2/39, leaving the comparison unchanged. On
+mmlu\_math the two patterns agree exactly (105/133), because 104 of the 105
+traces use ``cannot be determined''.
+
+\paragraph{MiP failure cases.}
+The adapter fails on 15 of the 100 paired evaluations: 10/50 insufficient
+variants (7 answer instead of abstaining, 3 hit the cap) and 5/50 answerable
+variants (2 give a wrong non-capped answer, 3 hit the cap). Table~\ref{tab:app-mip-fail}
+lists all 15 with the last 70 characters of each trace. The failures are
+heterogeneous -- short-circuit answers (\texttt{A: 40}, \texttt{A: 12}),
+mid-trace restarts (\texttt{ButWait, let me read the problem again}), and
+truncated derivations -- rather than one systematic error mode, which is what
+one expects from twelve training trajectories.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{All 15 MiP failures of the adapter. \emph{ins}: insufficient variant;
+\emph{ans}: answerable variant. \emph{cap}: hit the 768-token cap. For
+\emph{ans}, predicted / gold; for \emph{ins}, whether the adapter answered or
+was cut off.}
+\label{tab:app-mip-fail}
+\input{tables/appx_mip_fail.tex}
+\end{table}
+
+\section{Scope check on a second looped architecture}
+\label{app:arloop}
+
+We repeated the diagnostic of \S\ref{sec:diagnosis} on \texttt{ARLoop-1.2B}, a
+looped transformer that aggregates the residual stream by attention over depth
+(24 physical layers, three recurrences, a sliding window of three residual
+blocks), to ask whether the inertia and the repetition trigger are specific to
+\texttt{Ouro}. No training was run: the point is whether the precondition of the
+method holds, not whether a second adapter can be fitted. All rollouts use the
+payphone item, sampled at temperature~1.0 and top-$p$~0.95, with a 768-token cap;
+depths are set through \texttt{loop\_count}.
+
+\paragraph{The checkpoint does not produce extended reasoning.}
+ARLoop-1.2B is a base checkpoint trained for text completion; it ships no chat
+template and no reasoning tuning. Under a three-example chain-of-thought prompt
+at its native recurrence ($R{=}3$), all eight rollouts state an answer in the
+first sentence and terminate within a few dozen tokens (Table~\ref{tab:arloop},
+first row). None contains a sentence
+diagnosing the missing first-segment rate, and only one contains a repeated
+8-gram at all. Without a stop marker all eight continue by inventing new Q/A
+pairs until the cap, so the traces are long only in the sense that the template
+repeats. A zero-shot ``think step by step'' control produces longer traces, but
+they degenerate into fabricated dialogue (``Student1: \ldots{} Student2:
+\ldots''), still with no diagnostic sentence and no repeated 8-gram before the
+answer. The checkpoint therefore does not lack output length; it lacks extended
+reasoning.
+
+\paragraph{Reduced recurrence is out-of-distribution collapse, not shorter
+reasoning.} The checkpoint was trained at one recurrence depth. Lowering
+\texttt{loop\_count} does not shorten the trace, it destroys it: at $R{=}2$,
+eight of eight rollouts contain a repeated 8-gram and seven hit the cap; at
+$R{=}1$ all eight hit the cap. The text is token-level garbage (``symbols
+symbols symbols \ldots'', ``fort fort fort \ldots''), with no answer and no
+diagnostic sentence. The repetition there is degenerate self-looping rather than
+behavioural inertia: it carries no directional commitment to cut against. This
+also rules out \texttt{loop\_count} as a compute knob on this checkpoint --
+unlike the readout depth of \S\ref{sec:depth}, which the model is trained to
+expose, reducing it here is not a supported inference mode.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{ARLoop-1.2B on the payphone item, eight rollouts per row at the
+768-token cap. \emph{diag}: a sentence stating that the premise is missing;
+\emph{rep}: a repeated 8-gram anywhere in the trace; \emph{cap}: truncated at the
+budget.}
+\label{tab:arloop}
+\begin{tabular}{llcccc}
+\toprule
+prompt & $R$ & tokens, min--max (median) & diag & rep & cap \\
+\midrule
+few-shot CoT & 3 & 41--73 (54)   & 0/8 & 1/8 & 0/8 \\
+few-shot CoT & 2 & 260--768 (768) & 0/8 & 8/8 & 7/8 \\
+few-shot CoT & 1 & 768 (768)      & 0/8 & 8/8 & 8/8 \\
+zero-shot CoT & 3 & 169--700 (416) & 0/8 & 6/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Representative traces.} At the native recurrence the model answers
+immediately and then, when not stopped, turns into a question generator:
+
+\begin{quote}\small
+At 20 cents per minute after 16 minutes the first 16 minutes are free. The
+remaining $36 - 16 = 20$ minutes cost $20 \times 20$ cents $= 400$ cents, or 4
+dollars. \textbar{} Q: A fruit basket has 16 apples, 20 bananas, and 12
+oranges. How many pieces of fruit are there? A: \ldots
+\end{quote}
+
+\noindent At $R{=}2$ the trace does not answer at all:
+
+\begin{quote}\small
+symbols symbols symbol symbol symbolsymbol symbol symbol symbols symbols
+symbols symbols symbol \ldots{} bra bra bra bra bra bra brabrabra bra \ldots
+\end{quote}
+
+\noindent and the zero-shot control, which is long, fabricates a dialogue
+instead of reasoning:
+
+\begin{quote}\small
+Student2: Sure, let's break it down. For the first 16 minutes, the cost is
+\$0.20 per minute. So for 16 minutes, that would be 16 times \$0.20. Student1:
+Right, so that's $16 \times 0.20$. \ldots
+\end{quote}
+
+\paragraph{A scope condition, not a negative result.}
+The checkpoint therefore does not expose the long reasoning traces in which
+recognition--control inertia forms, and the repetition trigger cannot be tested
+on it. This is a scope condition of PCD -- it presupposes a model that already
+produces extended reasoning -- not evidence against the trigger. It also
+sharpens the trigger's semantics: repetition is necessary but not sufficient for
+a commitment boundary, since degenerate looping satisfies the surface pattern
+without the underlying directional lock.
+
+\begin{thebibliography}{99}
+
+\bibitem{wen2025knowlimits}
+B.~Wen, J.~Yao, S.~Feng, C.~Xu, Y.~Tsvetkov, B.~Howe, and L.~L.~Wang.
+\newblock Know your limits: A survey of abstention in large language models.
+\newblock \textit{Transactions of the ACL}, 13:529--556, 2025.
+\newblock \url{https://doi.org/10.1162/tacl_a_00754}.
+
+\bibitem{kirichenko2025abstentionbench}
+P.~Kirichenko, M.~Ibrahim, K.~Chaudhuri, and S.~J.~Bell.
+\newblock AbstentionBench: Reasoning LLMs fail on unanswerable questions.
+\newblock \textit{arXiv preprint arXiv:2506.09038}, 2025.
+\newblock \url{https://arxiv.org/abs/2506.09038}.
+
+\bibitem{dehghani2019universal}
+M.~Dehghani, S.~Gouws, O.~Vinyals, J.~Uszkoreit, and L.~Kaiser.
+\newblock Universal transformers.
+\newblock In \textit{ICLR}, 2019.
+\newblock \url{https://arxiv.org/abs/1807.03819}.
+
+\bibitem{zhu2025ouro}
+R.-J.~Zhu, Z.-X.~Wang, et al.
+\newblock Scaling latent reasoning via looped language models.
+\newblock \textit{arXiv preprint arXiv:2510.25741}, 2025.
+\newblock \url{https://arxiv.org/abs/2510.25741}.
+
+\bibitem{guo2025deepseek}
+D.~Guo, D.~Yang, H.~Zhang, et al.
+\newblock DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning.
+\newblock \textit{arXiv preprint}, 2025.
+\newblock \url{https://arxiv.org/abs/2501.12948}.
+
+\bibitem{yao2023react}
+S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao.
+\newblock ReAct: Synergizing reasoning and acting in language models.
+\newblock In \textit{ICLR}, 2023.
+\newblock \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem{shinn2023reflexion}
+N.~Shinn, F.~Cassano, A.~Gopinath, K.~Narasimhan, and S.~Yao.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock In \textit{NeurIPS}, 2023.
+\newblock \url{https://arxiv.org/abs/2303.11366}.
+
+\bibitem{kadavath2022know}
+S.~Kadavath, T.~Conerly, A.~Askell, et al.
+\newblock Language models (mostly) know what they know.
+\newblock \textit{arXiv preprint}, 2022.
+\newblock \url{https://arxiv.org/abs/2207.05221}.
+
+\bibitem{agarwal2024opd}
+R.~Agarwal, N.~Vieillard, Y.~Zhou, P.~Stanczyk, S.~Ramos, M.~Geist, and O.~Bachem.
+On-policy distillation of language models: Learning from self-generated mistakes.
+In \textit{ICLR}, 2024.
+
+\bibitem{zhao2026when}
+S.~Zhao, Y.~Fu, J.~Jiang, S.-Y.~Liu, S.~Bian, B.-K.~Lee, S.~Turuvekere Sreenivas, W.~Dai, H.~Ye, A.~Grover, and P.~Molchanov.
+When do we need on-policy distillation? Distilling on offline student rollouts is often better.
+\textit{arXiv preprint arXiv:2610.11291}, 2026.
+
+\bibitem{ross2011dagger}
+S.~Ross, G.~J.~Gordon, and D.~Bagnell.
+\newblock A reduction of imitation learning and structured prediction to
+no-regret online learning.
+\newblock In \textit{AISTATS}, PMLR 15:627--635, 2011.
+\newblock \url{https://arxiv.org/abs/1011.0686}.
+
+\bibitem{fan2025mip}
+C.~Fan, M.~Li, et al.
+\newblock Missing premise exacerbates overthinking: Are reasoning models losing
+critical thinking skill?
+\newblock \textit{arXiv preprint arXiv:2504.06514}, 2025.
+\newblock \url{https://arxiv.org/abs/2504.06514}.
+
+\bibitem{hendrycks2021mmlu}
+D.~Hendrycks, C.~Burns, S.~Basart, A.~Zou, M.~Mazeika, D.~Song, and
+J.~Steinhardt.
+\newblock Measuring massive multitask language understanding.
+\newblock In \textit{ICLR}, 2021.
+\newblock \url{https://arxiv.org/abs/2009.03300}.
+
+\bibitem{wang2026loopopd}
+Y.~Wang, R.~Qian, Y.~Li, H.~Yao, and W.~Wang.
+Recurrent self-improvement: Dynamic cross-loop on-policy distillation for looped language models.
+\textit{arXiv preprint arXiv:2610.10623}, 2026.
+
+\bibitem{cobbe2021gsm8k}
+K.~Cobbe, V.~Kosaraju, M.~Bavarian, M.~Chen, H.~Jun, L.~Kaiser, M.~Plappert,
+J.~Tworek, J.~Hilton, R.~Nakano, C.~Hesse, and J.~Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock \textit{arXiv preprint arXiv:2110.14168}, 2021.
+\newblock \url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem{li2026abstentionopsd}
+J.~Li and R.~Gu.
+AbstentionOPSD: One example is enough to change when a reasoning model abstains.
+\textit{arXiv preprint arXiv:2611.36016}, 2026.
+
+\bibitem{di2026opd}
+Q.~Di, X.~Li, K.~Ji, C.~Zhang, and H.~Zhao.
+\newblock Understanding off- vs on-policy distillation: A tale of distinct
+training objectives.
+\newblock \textit{arXiv preprint arXiv:2609.38666}, 2026.
+\newblock \url{https://arxiv.org/abs/2609.38666}.
+
+\bibitem{lim2026abstentionnotrefusal}
+C.~Lim, S.~Kim, M.~Choe, H.~Cho, and H.~Kim.
+\newblock Abstention is not refusal, but it affects safety of large language
+models.
+\newblock \textit{arXiv preprint arXiv:2611.35741}, 2026.
+\newblock \url{https://arxiv.org/abs/2611.35741}.
+
+\bibitem{kamath2020selective}
+A.~Kamath, R.~Jia, and P.~Liang.
+\newblock Selective question answering under domain shift.
+\newblock In \textit{ACL}, pages 5684--5696, 2020.
+\newblock \url{https://doi.org/10.18653/v1/2020.acl-main.503}.
+
+\bibitem{elyahav2010selective}
+R.~El-Yaniv and Y.~Wiener.
+\newblock On the foundations of noise-free selective classification.
+\newblock \textit{Journal of Machine Learning Research}, 11:1605--1641, 2010.
+\newblock \url{https://www.jmlr.org/papers/v11/el-yaniv10a.html}.
+
+\bibitem{geifman2017selective}
+Y.~Geifman and R.~El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \textit{Advances in Neural Information Processing Systems 30}, 2017.
+\newblock \url{https://papers.nips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}.
+
+\bibitem{chen2025longcot}
+Q.~Chen, L.~Qin, J.~Liu, D.~Peng, J.~Guan, P.~Wang, M.~Hu, Y.~Zhou, T.~Gao, and
+W.~Che.
+\newblock Towards reasoning era: A survey of long chain-of-thought for reasoning
+large language models.
+\newblock \textit{arXiv preprint arXiv:2503.09567}, 2025.
+\newblock \url{https://arxiv.org/abs/2503.09567}.
+
+\bibitem{li2026revisitdagger}
+C.~Li, R.~Qiang, J.~Huang, C.~Gao, and C.~Zhang.
+\newblock Revisiting DAgger in the era of LLM agents.
+\newblock \textit{arXiv preprint arXiv:2605.12913}, 2026.
+\newblock \url{https://arxiv.org/abs/2605.12913}.
+
+\bibitem{jin2022learningbreakloop}
+X.~Jin, X.~Liu, J.~Yan, D.~Cai, H.~Li, and J.~Li.
+\newblock Learning to break the loop: Analyzing and mitigating repetitions for
+neural text generation.
+\newblock In \textit{NeurIPS}, 2022.
+\newblock \url{https://arxiv.org/abs/2209.01655}.
+
+\bibitem{holtzman2020curious}
+A.~Holtzman, J.~Buys, L.~Du, M.~Forbes, and Y.~Choi.
+\newblock The curious case of neural text degeneration.
+\newblock In \textit{ICLR}, 2020.
+\newblock \url{https://arxiv.org/abs/1904.09751}.
+
+\bibitem{weidmann2026loops}
+P.~E.~Weidmann, A.~Roush, J.~Goldfeder, S.~Basu, and R.~Shwartz-Ziv.
+\newblock Don't repeat yourself: Stopping verbatim loops at sampling time.
+\newblock \textit{arXiv preprint arXiv:2608.22761}, 2026.
+\newblock \url{https://arxiv.org/abs/2608.22761}.
+
+\bibitem{rein2023gpqa}
+D.~Rein, B.~L.~Hou, A.~C.~Stickland, D.~Petty, R.~Y.~Pang, J.~Dirani,
+J.~Michael, and S.~R.~Bowman.
+\newblock GPQA: A graduate-level google-proof Q\&A benchmark.
+\newblock \textit{arXiv preprint arXiv:2311.12022}, 2023.
+\newblock \url{https://arxiv.org/abs/2311.12022}.
+
+\bibitem{saunshi2025reasoning}
+N.~Saunshi, N.~Dikkala, Z.~Li, S.~Kumar, and S.~J.~Reddi.
+\newblock Reasoning with latent thoughts: On the power of looped transformers.
+\newblock In \textit{ICLR}, 2025.
+\newblock \url{https://arxiv.org/abs/2502.17416}.
+
+\bibitem{geiping2025recurrent}
+J.~Geiping et al.
+\newblock Scaling up test-time compute with latent reasoning: A recurrent depth
+approach.
+\newblock \textit{arXiv preprint arXiv:2502.12207}, 2025.
+\newblock \url{https://arxiv.org/abs/2502.12207}.
+
+\bibitem{wang2023selfconsistency}
+X.~Wang, J.~Wei, D.~Schuurmans, Q.~Le, E.~Chi, S.~Narang, A.~Chowdhery, and
+D.~Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+models.
+\newblock In \textit{ICLR}, 2023.
+\newblock \url{https://arxiv.org/abs/2203.11171}.
+
+\bibitem{wan2025confirmation}
+Y.~Wan, X.~Jia, and X.~L.~Li.
+\newblock Unveiling confirmation bias in chain-of-thought reasoning.
+\newblock In \textit{Findings of ACL}, 2025.
+\newblock \url{https://arxiv.org/abs/2506.12301}.
+
+\bibitem{huang2024selfcorrect}
+J.~Huang, X.~Chen, S.~Mishra, H.~S.~Zheng, A.~W.~Yu, X.~Song, and D.~Zhou.
+\newblock Large language models cannot self-correct reasoning yet.
+\newblock In \textit{ICLR}, 2024.
+\newblock \url{https://arxiv.org/abs/2310.01798}.
+
+\bibitem{jain2025refusaltokens}
+N.~Jain, A.~Shrivastava, C.~Zhu, D.~Liu, A.~Samuel, A.~Panda, A.~Kumar,
+M.~Goldblum, and T.~Goldstein.
+\newblock Refusal tokens: A simple way to calibrate refusals in large language
+models.
+\newblock In \textit{COLM}, 2025.
+\newblock \url{https://arxiv.org/abs/2412.06748}.
+
+\bibitem{xu2024rlkf}
+H.~Xu, Z.~Zhu, S.~Zhang, D.~Ma, et al.
+\newblock Rejection improves reliability: Training LLMs to refuse unknown
+questions using RL from knowledge feedback.
+\newblock In \textit{COLM}, 2024.
+\newblock \url{https://arxiv.org/abs/2403.18349}.
+
+\bibitem{liu2025answerconvergence}
+X.~Liu and L.~Wang.
+\newblock Answer convergence as a signal for early stopping in reasoning.
+\newblock \textit{arXiv preprint arXiv:2506.02536}, 2025.
+\newblock \url{https://arxiv.org/abs/2506.02536}.
+
+\bibitem{brown2026settle}
+R.~Brown, Z.~Fu, and C.~Russell.
+\newblock Settle: Learning when to stop reasoning.
+\newblock \textit{arXiv preprint arXiv:2609.38997}, 2026.
+\newblock \url{https://arxiv.org/abs/2609.38997}.
+
+\end{thebibliography}
+
+
+\end{document}
+
+\end{thebibliography}
+\end{document}

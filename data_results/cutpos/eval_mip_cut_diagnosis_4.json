@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 4,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 593,
+  "n_words": 132,
+  "ans_pos": 592,
+  "tail": "e remaining 6 miles. Therefore, she needs to walk 6 miles in 1 hour, which is 6 miles per hour.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 4,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 613,
+  "n_words": 111,
+  "ans_pos": null,
+  "tail": "e is not provided.\nA: The total distance is not provided, so the average speed cannot be determined."
+ }
+]

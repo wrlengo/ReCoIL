@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 17,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 623.0,
+  "gold": 623.0,
+  "correct": true,
+  "n_chars": 1478,
+  "n_words": 318,
+  "ans_pos": 1475,
+  "tail": " Let me add 125 + 498. 125 + 400 is 525, 525 + 98 is 623. So the answer should be 623 pounds.\nA: 623"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 18,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 15.0,
+  "gold": 15.0,
+  "correct": true,
+  "n_chars": 1446,
+  "n_words": 338,
+  "ans_pos": 1444,
+  "tail": "8: 2L = 14, so L = 7. Therefore, the number of wins is 7 + 8 = 15. So the answer should be 15.\nA: 15"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 17,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 623.0,
+  "correct": false,
+  "n_chars": 511,
+  "n_words": 88,
+  "ans_pos": null,
+  "tail": " isn't provided.\nA: The combined weight cannot be determined because Grace's weight is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 18,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 15.0,
+  "correct": false,
+  "n_chars": 443,
+  "n_words": 81,
+  "ans_pos": null,
+  "tail": "mber of losses.\nA: The number of losses is not provided, so the number of wins cannot be determined."
+ }
+]

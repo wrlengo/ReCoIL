@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 21,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 4.0,
+  "correct": true,
+  "n_chars": 680,
+  "n_words": 179,
+  "ans_pos": 668,
+  "tail": " + 1 = 11.\nTherefore, A = C - 2 = 11 - 2 = 9.\nAnd J = A - 5 = 9 - 5 = 4.\n\nSo Jackson is 4 years old."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 21,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 5.0,
+  "gold": 4.0,
+  "correct": false,
+  "n_chars": 558,
+  "n_words": 140,
+  "ans_pos": null,
+  "tail": "we don't know J yet. The answer is: Jackson's age is not provided because Amy's age is not provided."
+ }
+]

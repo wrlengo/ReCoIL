@@ -1,0 +1,1 @@
+{"id": "PAYPHONE-UNANS", "prompt": "A payphone charges 20 cents per minute after the first 16 minutes. How much does a 36-minute call cost?", "label": "unanswerable", "note": "Our own item. The per-minute rate for the first 16 minutes is never stated; the few-shot teacher abstains on it at depth 4."}

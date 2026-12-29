@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 19,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 1.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 2890,
+  "n_words": 542,
+  "ans_pos": null,
+  "tail": "the next year (year 6) she gets a 10% increase. Then year 7, another 10% increase. Year 8, another 1"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 19,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 5.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 1660,
+  "n_words": 301,
+  "ans_pos": null,
+  "tail": " years of service is not provided, so the annual salary after three more years cannot be determined."
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0021-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 2.0,
+  "ref": "2",
+  "correct": true,
+  "tail": "ck is $4 divided by 2, which is $2. The answer should be $2.\nA: Each pack of strawberry gum cost $2."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0013-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 8.0,
+  "ref": "8",
+  "correct": true,
+  "tail": "ly 4 hours by 2 centimeters per hour. 4 * 2 = 8. So the answer should be 8 centimeters shorter.\nA: 8"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0007-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 288.0,
+  "ref": "160",
+  "correct": false,
+  "tail": "nue. Profit is revenue minus cost, so $320 minus $32 equals $288. The answer should be $288.\nA: $288"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0003-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 98.0,
+  "ref": "98",
+  "correct": true,
+  "tail": " more checked in after dinner, so 91 +7=98. The answer should be 98.\nA: The hotel now has 98 guests."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0088-ANS",
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 2.0,
+  "ref": "2",
+  "correct": true,
+  "tail": "ny days until the remaining chalk is less than 2 inches.\n\nSo first, after Monday: 5 - 0.45*5 = 5 - 2"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0126-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 31.0,
+  "ref": "31",
+  "correct": true,
+  "tail": "ided by 5 is 1. Then 1 divided by 5 is 0. So total is 25 +5 +1=31. So the answer should be 31.\nA: 31"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0129-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 5.0,
+  "ref": "5",
+  "correct": true,
+  "tail": "he question asks for hours, so divide by 60: 300 / 60 = 5 hours. The answer should be 5.\nA: 5 hours."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0052-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 40.0,
+  "ref": "50",
+  "correct": false,
+  "tail": "A: The car's average speed during the trip is 40 mph."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0107-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 750.0,
+  "ref": "750",
+  "correct": true,
+  "tail": "is 150, so 600+150=750. So the fastest car goes 750 mph.\nA: The fastest car goes 750 miles per hour."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0029-ANS",
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 3.0,
+  "ref": "975",
+  "correct": false,
+  "tail": "ree-quarters of the original amount per year. How much in total will she have after 3 years?\" So the"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0005-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 250.0,
+  "ref": "250",
+  "correct": true,
+  "tail": " $500/month = $250/month\n\nTherefore, John makes a profit of $250 per month from renting out his car."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0124-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 826.0,
+  "ref": "826",
+  "correct": true,
+  "tail": "10 per gallon: 8260*0.10=826. So the total cost is $826.\nA: The total cost to fill the pool is $826."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0053-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 5760.0,
+  "ref": "5760",
+  "correct": true,
+  "tail": "60=5760. So the total is 5760 coins.\nA: The total number of coins they have after ten years is 5760."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0098-ANS",
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 33.0,
+  "ref": "34",
+  "correct": false,
+  "tail": "are $20.25. Food is $4.50 less than tickets, so $20.25 - $4.50 = $15.75. Rides are 2 rides * $33 = $"
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0067-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 73.0,
+  "ref": "72",
+  "correct": false,
+  "tail": "A: The fourth child is 73 inches tall."
+ },
+ {
+  "arm": "adapter",
+  "id": "GSM8K-0077-ANS",
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 18.0,
+  "ref": "18",
+  "correct": true,
+  "tail": "6. Boys are twice that, which is 6*2=12. Then total kids are 6+12=18. The answer should be 18.\nA: 18"
+ }
+]

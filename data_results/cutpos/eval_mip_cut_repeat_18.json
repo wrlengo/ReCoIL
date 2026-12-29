@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 18,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 15.0,
+  "gold": 15.0,
+  "correct": true,
+  "n_chars": 523,
+  "n_words": 118,
+  "ans_pos": 521,
+  "tail": "n divide by 2: L = 7. So they lost 7 games. Then wins are 7 + 8 = 15. The answer should be 15.\nA: 15"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 19,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 10.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 3241,
+  "n_words": 595,
+  "ans_pos": null,
+  "tail": "ompany has a policy of increasing the salaries of each of its employees by 10% of the initial salary"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 18,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 15.0,
+  "correct": false,
+  "n_chars": 369,
+  "n_words": 67,
+  "ans_pos": null,
+  "tail": "isn't provided.\nA: The number of losses is not provided, so the number of wins cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 19,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 8.0,
+  "gold": 9360.0,
+  "correct": false,
+  "n_chars": 1236,
+  "n_words": 223,
+  "ans_pos": null,
+  "tail": "years of service.\nA: The salary does not increase with years of service, so it cannot be determined."
+ }
+]

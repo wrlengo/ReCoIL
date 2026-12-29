@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 0,
+  "abstain": false,
+  "hit_cap": true,
+  "pred": 540.0,
+  "gold": 540.0,
+  "correct": true,
+  "n_chars": 2308,
+  "n_words": 500,
+  "ans_pos": 2293,
+  "tail": " 9 * 60. Let me calculate that: 9 * 60. 9*6 is 54, so 54*10 is 540. So the answer is 540 meters.\nA: "
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 1,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 460.0,
+  "gold": 460.0,
+  "correct": true,
+  "n_chars": 1355,
+  "n_words": 263,
+  "ans_pos": 1351,
+  "tail": "$12). Let me calculate that: 40*10=400, 5*12=60. 400+60=460. So her total earnings are $460.\nA: $460"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 0,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 540.0,
+  "correct": false,
+  "n_chars": 493,
+  "n_words": 88,
+  "ans_pos": null,
+  "tail": ": The total number of meters cannot be determined because the length of each sprint is not provided."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 1,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 40.0,
+  "gold": 460.0,
+  "correct": false,
+  "n_chars": 512,
+  "n_words": 98,
+  "ans_pos": null,
+  "tail": "provided.\nA: The rate for hours over 40 is not provided, so the total earnings cannot be determined."
+ }
+]

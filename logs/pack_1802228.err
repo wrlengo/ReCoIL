@@ -1,0 +1,139 @@
++ source /home/bingxing2/home/scx9kyg/loop_abstention/scripts/env.sh
+++ export ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ ABST_ROOT=/home/bingxing2/home/scx9kyg/loop_abstention
+++ export LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ LOOP_ROOT=/home/bingxing2/home/scx9kyg/loop
+++ export ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ ENV_DIR=/home/bingxing2/home/scx9kyg/loop/env/ouro455
+++ export MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL_2B6=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ MODEL_1B4=/home/bingxing2/home/scx9kyg/loop/models/Ouro-1.4B-Thinking
+++ _L=
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0
+++ for _pat in sentencepiece.libs/libgomp scikit_learn.libs/libgomp
++++ head -1
++++ ls /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ _G=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ _L=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ '[' -n /home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0 ']'
+++ export LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ LD_PRELOAD=/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/sentencepiece.libs/libgomp-dcaa4144.so.1.0.0:/home/bingxing2/home/scx9kyg/loop/env/ouro455/lib/python3.10/site-packages/scikit_learn.libs/libgomp-947d5fa1.so.1.0.0
+++ source /home/bingxing2/home/scx9kyg/loop/env/ouro455/bin/activate
++++ deactivate nondestructive
++++ '[' -n '' ']'
++++ '[' -n '' ']'
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
++++ '[' -n '' ']'
++++ unset VIRTUAL_ENV
++++ unset VIRTUAL_ENV_PROMPT
++++ '[' '!' nondestructive = nondestructive ']'
++++ VIRTUAL_ENV=/home/bingxing2/home/scx9kyg/loop/env/ouro455
++++ export VIRTUAL_ENV
++++ _OLD_VIRTUAL_PATH=/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ PATH=/home/bingxing2/home/scx9kyg/loop/env/ouro455/bin:/home/bingxing2/home/scx9kyg/.nvm/versions/node/v24.15.0/bin:/home/bingxing2/home/scx9kyg/.local/bin:/home/bingxing2/home/scx9kyg/bin:/home/bingxing2/apps/tools/modules/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
++++ export PATH
++++ '[' -n '' ']'
++++ '[' -z '' ']'
++++ _OLD_VIRTUAL_PS1=
++++ PS1='(ouro455) '
++++ export PS1
++++ VIRTUAL_ENV_PROMPT='(ouro455) '
++++ export VIRTUAL_ENV_PROMPT
++++ '[' -n /bin/bash -o -n '' ']'
++++ hash -r
+++ export HF_HUB_OFFLINE=1
+++ HF_HUB_OFFLINE=1
+++ export TRANSFORMERS_OFFLINE=1
+++ TRANSFORMERS_OFFLINE=1
+++ export TOKENIZERS_PARALLELISM=false
+++ TOKENIZERS_PARALLELISM=false
+++ export PYTHONUNBUFFERED=1
+++ PYTHONUNBUFFERED=1
+++ export WANDB_MODE=offline
+++ WANDB_MODE=offline
+++ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+++ export MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ MODEL=/home/bingxing2/home/scx9kyg/loop/models/Ouro-2.6B-Thinking
+++ export ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ ABST_DATA=/home/bingxing2/home/scx9kyg/loop_abstention/data
+++ export ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
+++ ABST_RUNS=/home/bingxing2/home/scx9kyg/loop_abstention/runs
++ cd /home/bingxing2/home/scx9kyg/loop_abstention
++ W=3
++ mapfile -t TASKS
++ echo 'tasks=7 workers=3'
++ (( w = 0 ))
++ (( w < W ))
++ (( w++ ))
++ (( i = w ))
++ (( w < W ))
++ (( i < 7 ))
++ echo '[gpu0] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 0 --end 7 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_0_7.json'
++ CUDA_VISIBLE_DEVICES=0
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 0 --end 7 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_0_7.json'
++ (( w++ ))
++ (( w < W ))
++ (( i = w ))
++ (( i < 7 ))
++ echo '[gpu1] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 7 --end 14 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_7_14.json'
++ CUDA_VISIBLE_DEVICES=1
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 7 --end 14 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_7_14.json'
++ (( w++ ))
++ (( w < W ))
++ (( i = w ))
++ wait
++ (( i < 7 ))
++ echo '[gpu2] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 14 --end 21 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_14_21.json'
++ CUDA_VISIBLE_DEVICES=2
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 14 --end 21 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_14_21.json'
+[W1213 02:16:01.191280784 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu1] exit=0'
++ (( i += W ))
++ (( i < 7 ))
++ echo '[gpu1] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 28 --end 35 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_28_35.json'
++ CUDA_VISIBLE_DEVICES=1
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 28 --end 35 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_28_35.json'
+[W1213 02:19:29.261926813 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu0] exit=0'
++ (( i += W ))
++ (( i < 7 ))
++ echo '[gpu0] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 21 --end 28 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_21_28.json'
++ CUDA_VISIBLE_DEVICES=0
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 21 --end 28 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_21_28.json'
+[W1213 03:29:08.093412985 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu2] exit=0'
++ (( i += W ))
++ (( i < 7 ))
++ echo '[gpu2] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 35 --end 42 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_35_42.json'
++ CUDA_VISIBLE_DEVICES=2
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 35 --end 42 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_35_42.json'
+[W1213 04:02:23.035841504 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu0] exit=0'
++ (( i += W ))
++ (( i < 7 ))
++ echo '[gpu0] python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 42 --end 50 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_42_50.json'
++ CUDA_VISIBLE_DEVICES=0
++ bash -c 'python3 scripts/eval_mip.py --adapter runs/dagger_splice/final --data AbstentionOPSD/data/test/mip_upstream/gsm8k.json --n 50 --start 42 --end 50 --depth 4 --max_new_tokens 2048 --temperature 0.0 --arms base,adapter --out runs/eval_mip_cap2048_42_50.json'
+[W1213 04:22:40.230631209 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu1] exit=0'
++ (( i += W ))
++ (( i < 7 ))
+[W1213 05:10:37.783166719 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu2] exit=0'
++ (( i += W ))
++ (( i < 7 ))
+[W1213 06:28:29.506965029 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
++ echo '[gpu0] exit=0'
++ (( i += W ))
++ (( i < 7 ))
++ echo 'ALL DONE'
+  0%|          | 0/44 [00:00<?, ?it/s] 68%|██████▊   | 30/44 [00:00<00:00, 291.35it/s]100%|██████████| 44/44 [00:00<00:00, 255.26it/s]

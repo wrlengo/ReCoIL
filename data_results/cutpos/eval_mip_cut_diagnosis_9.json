@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 9,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 23.0,
+  "gold": 23.0,
+  "correct": true,
+  "n_chars": 299,
+  "n_words": 62,
+  "ans_pos": 297,
+  "tail": "+ 5 = 25 jewels.\n3. Siobhan has 2 fewer jewels than Aaron. So, Siobhan has 25 - 2 = 23 jewels.\nA: 23"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 9,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 23.0,
+  "correct": false,
+  "n_chars": 179,
+  "n_words": 33,
+  "ans_pos": null,
+  "tail": "an has. The answer is that it cannot be determined because Aaron's number of jewels is not provided."
+ }
+]

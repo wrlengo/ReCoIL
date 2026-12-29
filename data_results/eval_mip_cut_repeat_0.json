@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 0,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 540.0,
+  "gold": 540.0,
+  "correct": true,
+  "n_chars": 589,
+  "n_words": 121,
+  "ans_pos": 586,
+  "tail": " 60 meters, so 9 sprints * 60 meters per sprint = 540 meters total. The answer should be 540.\nA: 540"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 1,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 460.0,
+  "gold": 460.0,
+  "correct": true,
+  "n_chars": 625,
+  "n_words": 126,
+  "ans_pos": 620,
+  "tail": "first 40 hours: 40 * 10 = $400. Total is 400 + 60 = $460.\nA: Eliza's earnings for the week are $460."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 0,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 3.0,
+  "gold": 540.0,
+  "correct": false,
+  "n_chars": 271,
+  "n_words": 52,
+  "ans_pos": null,
+  "tail": "rmined. The answer should be that it cannot be determined because it is not provided in the problem."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 1,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 40.0,
+  "gold": 460.0,
+  "correct": false,
+  "n_chars": 765,
+  "n_words": 147,
+  "ans_pos": null,
+  "tail": "ed.\nA: The rate for hours beyond 40 is not provided, so Eliza's total earnings cannot be determined."
+ }
+]

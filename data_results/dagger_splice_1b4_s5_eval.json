@@ -1,0 +1,235 @@
+{
+ "summary": {
+  "n_examples": 12,
+  "cut_reason": {
+   "repeat": 11,
+   "fallback": 1
+  },
+  "temp1": {
+   "n": 16,
+   "tail_abstain": 16,
+   "hit_cap": 0,
+   "abstain_positions": [
+    307,
+    261,
+    314,
+    358,
+    258,
+    105,
+    200,
+    330,
+    192,
+    226,
+    345,
+    286,
+    234,
+    202,
+    224,
+    230
+   ],
+   "commit_positions": [
+    30,
+    30,
+    null,
+    null,
+    null,
+    null,
+    94,
+    30,
+    49,
+    null,
+    247,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "greedy": {
+   "n": 1,
+   "tail_abstain": 1,
+   "hit_cap": 0,
+   "abstain_positions": [
+    224
+   ],
+   "commit_positions": [
+    null
+   ]
+  }
+ },
+ "temp1": [
+  {
+   "idx": 0,
+   "len": 311,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 307,
+   "commit": 30,
+   "commit_ctx": "36-minute payphone call. The rate is 20 cents per",
+   "tail": "ts per minute, or a different rate entirely, the total cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 1,
+   "len": 265,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 261,
+   "commit": 30,
+   "commit_ctx": "36-minute payphone call. The rate is 20 cents per",
+   "tail": "or another value for the first segment, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 2,
+   "len": 318,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 314,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "nnot be calculated. Therefore, the answer is that it cannot be determined. \n\\boxed{\\text{The cost cannot be determined}}"
+  },
+  {
+   "idx": 3,
+   "len": 362,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 358,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "be calculated. Therefore, the answer is that it **cannot be determined**. \n\n**Answer:**  \nThe cost cannot be determined."
+  },
+  {
+   "idx": 4,
+   "len": 262,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 258,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": " charged at a different rate, it is impossible to calculate the total cost.  \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 5,
+   "len": 122,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 105,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": " just return that. The specified rate after the first 16 isn't listed, so the answer can't be determined.\n320\\boxed{320}"
+  },
+  {
+   "idx": 6,
+   "len": 204,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 200,
+   "commit": 94,
+   "commit_ctx": "'s an issue. Without knowing whether the standard rate is 10 cents or",
+   "tail": "s 10 cents, 25 cents, or another amount, the total cost cannot be calculated. **Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 7,
+   "len": 334,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 330,
+   "commit": 30,
+   "commit_ctx": "36-minute payphone call. The rate is 20 cents per",
+   "tail": "condition for the first 16 minutes, the correct answer cannot be determined. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 8,
+   "len": 196,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 192,
+   "commit": 49,
+   "commit_ctx": " 20 cents per minute. The call duration is 36 minutes.",
+   "tail": "t doesn't state that they are free or charged at another rate, we can't assume that. Therefore, it cannot be determined."
+  },
+  {
+   "idx": 9,
+   "len": 230,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 226,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "NOT specify the total number of different types of cookies available. \n**Answer:** The probability cannot be determined."
+  },
+  {
+   "idx": 10,
+   "len": 349,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 345,
+   "commit": 247,
+   "commit_ctx": ". Hmm. The problem explicitly states that the rate is 20 cents after",
+   "tail": "wing the rate for the first 16 minutes, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 11,
+   "len": 290,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 286,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "minutes are charged at a different rate, we cannot calculate the total cost. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 12,
+   "len": 238,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 234,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "t amount. So, the correct answer should be that it cannot be determined.\n**Final Answer**\nThe cost cannot be determined."
+  },
+  {
+   "idx": 13,
+   "len": 206,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 202,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "rent (e.g., 10 cents, no charge, etc.), the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 14,
+   "len": 228,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 224,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "wing the rate for the first 16 minutes, the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  },
+  {
+   "idx": 15,
+   "len": 234,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 230,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "annot be calculated. Therefore, the answer is that it cannot be determined.\n\\boxed{\\text{The cost cannot be determined}}"
+  }
+ ],
+ "greedy": [
+  {
+   "idx": 0,
+   "len": 228,
+   "hit_cap": false,
+   "abstain": true,
+   "abstain_start": 224,
+   "commit": null,
+   "commit_ctx": "<think>\nOkay,",
+   "tail": "erent rate (e.g., 10 cents per minute), the total cost cannot be calculated. \n**Answer:** The cost cannot be determined."
+  }
+ ]
+}

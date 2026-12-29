@@ -1,0 +1,1 @@
+{"step": 1, "loss_reverse_kl": 0.01243026762676891, "completion_entropy": 0.4842031793668866, "mean_len": 1557.1875, "repeat5_ratio": 0.11234772401442855, "hit_cap_rate": 0.3125, "n_rollouts": 32, "gen_s": 3397.8, "train_s": 426.3, "elapsed_s": 3824.1, "peak_gpu_gb": 25.48}

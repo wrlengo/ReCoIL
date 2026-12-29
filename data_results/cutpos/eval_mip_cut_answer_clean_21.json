@@ -1,0 +1,58 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 21,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 4.0,
+  "correct": true,
+  "n_chars": 690,
+  "n_words": 181,
+  "ans_pos": 689,
+  "tail": "equation to find the value of J:\n\nA = J + 5\n9 = J + 5\nJ = 4\n\nTherefore, Jackson is 4 years old.\nA: 4"
+ },
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 22,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 10.0,
+  "gold": 36.0,
+  "correct": false,
+  "n_chars": 1402,
+  "n_words": 246,
+  "ans_pos": null,
+  "tail": "not provided.\nA: The original speed of Gerald is not provided, so the new time cannot be determined."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 21,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 5.0,
+  "gold": 4.0,
+  "correct": false,
+  "n_chars": 737,
+  "n_words": 171,
+  "ans_pos": null,
+  "tail": " on the age of Amy.\nA: The age of Jackson cannot be determined because it depends on the age of Amy."
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 22,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 38.0,
+  "gold": 36.0,
+  "correct": false,
+  "n_chars": 1306,
+  "n_words": 239,
+  "ans_pos": null,
+  "tail": " it is not provided.\nA: The current time for Gerald cannot be determined because it is not provided."
+ }
+]

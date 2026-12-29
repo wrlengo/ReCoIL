@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 24,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 6.0,
+  "gold": 6.0,
+  "correct": true,
+  "n_chars": 811,
+  "n_words": 176,
+  "ans_pos": 810,
+  "tail": " so 39-15=24 pages left. He has 4 days left. So 24 divided by 4 is 6. The average per day is 6.\nA: 6"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 24,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 4.0,
+  "gold": 6.0,
+  "correct": false,
+  "n_chars": 787,
+  "n_words": 150,
+  "ans_pos": null,
+  "tail": "l number of pages is not provided, so the average number of pages read per day cannot be determined."
+ }
+]

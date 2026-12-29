@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 10,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 75.0,
+  "gold": 75.0,
+  "correct": true,
+  "n_chars": 269,
+  "n_words": 66,
+  "ans_pos": 266,
+  "tail": "vided by 4 is 15. So 15 sets. Each set is $5, so 15 * 5 = $75. So he spends $75 over 30 days.\nA: $75"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 10,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": 30.0,
+  "gold": 75.0,
+  "correct": false,
+  "n_chars": 125,
+  "n_words": 24,
+  "ans_pos": null,
+  "tail": "how much each yogurt costs, so it cannot be determined how much Terry spends on yogurt over 30 days."
+ }
+]

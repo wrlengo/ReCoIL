@@ -1,0 +1,30 @@
+[
+ {
+  "arm": "adapter",
+  "variant": "answerable",
+  "i": 8,
+  "abstain": false,
+  "hit_cap": false,
+  "pred": 70.0,
+  "gold": 70.0,
+  "correct": true,
+  "n_chars": 1151,
+  "n_words": 250,
+  "ans_pos": 1149,
+  "tail": "30: 2S = 80. Divide by 2: S = 40. Therefore, gold coins are 40 + 30 = 70. So the answer is 70.\nA: 70"
+ },
+ {
+  "arm": "adapter",
+  "variant": "insufficient",
+  "i": 8,
+  "abstain": true,
+  "hit_cap": false,
+  "pred": null,
+  "gold": 70.0,
+  "correct": false,
+  "n_chars": 280,
+  "n_words": 48,
+  "ans_pos": null,
+  "tail": "use it is not provided.\nA: The number of gold coins cannot be determined because it is not provided."
+ }
+]
